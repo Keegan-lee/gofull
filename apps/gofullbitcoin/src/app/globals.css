@@ -1,0 +1,19 @@
+@import 'tailwindcss';
+
+:root {
+  --header-height: 64px;
+  --accent: #f59e0b;
+  --accent-dark: #d97706;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
+h2[id], h3[id], h4[id] {
+  scroll-margin-top: calc(var(--header-height) + 1.5rem);
+}

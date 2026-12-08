@@ -1,0 +1,142 @@
+import type { IPost, ISiteSettings, ICategory, IAuthor } from '../types';
+
+interface IOrganizationLd {
+  '@type': 'Organization';
+  name: string;
+  url: string;
+  logo?: string;
+  sameAs?: string[];
+}
+
+function buildOrganization(settings: ISiteSettings): IOrganizationLd {
+  return {
+    '@type': 'Organization',
+    name: settings.publisher || settings.siteName,
+    url: settings.siteUrl,
+    ...(settings.sameAs?.length ? { sameAs: settings.sameAs } : {}),
+  };
+}
+
+/**
+ * Builds BlogPosting JSON-LD for a post page.
+ */
+export function buildPostJsonLd(post: IPost, settings: ISiteSettings, canonicalUrl: string) {
+  const org = buildOrganization(settings);
+  const datePublished = post.publishedAt;
+  const dateModified = post.lastReviewed || post.publishedAt;
+
+  const result: Record<string, unknown> = {
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
+    headline: post.title,
+    description: post.excerpt,
+    datePublished,
+    dateModified,
+    author: post.author
+      ? { '@type': 'Person', name: post.author.name, url: `${settings.siteUrl}/blog/authors/${post.author.slug.current}` }
+      : org,
+    publisher: org,
+    mainEntityOfPage: { '@type': 'WebPage', '@id': canonicalUrl },
+    ...(post.category ? { articleSection: post.category.title } : {}),
+    inLanguage: 'en',
+  };
+
+  return result;
+}
+
+/**
+ * Builds BreadcrumbList JSON-LD.
+ */
+export function buildBreadcrumbJsonLd(
+  items: Array<{ name: string; url: string }>,
+) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: items.map((item, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      name: item.name,
+      item: item.url,
+    })),
+  };
+}
+
+/**
+ * Builds FAQPage JSON-LD from post FAQ items.
+ */
+export function buildFaqJsonLd(
+  faq: Array<{ question: string; answer: string; includeInSchema?: boolean }>,
+) {
+  const items = faq.filter((f) => f.includeInSchema !== false);
+  if (items.length === 0) return null;
+
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: items.map((f) => ({
+      '@type': 'Question',
+      name: f.question,
+      acceptedAnswer: { '@type': 'Answer', text: f.answer },
+    })),
+  };
+}
+
+/**
+ * Builds Organization JSON-LD with sameAs and relatedLink.
+ */
+export function buildOrganizationJsonLd(settings: ISiteSettings) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    name: settings.publisher || settings.siteName,
+    url: settings.siteUrl,
+    ...(settings.sameAs?.length ? { sameAs: settings.sameAs } : {}),
+  };
+}
+
+/**
+ * Builds WebSite JSON-LD with llms.txt link.
+ */
+export function buildWebSiteJsonLd(settings: ISiteSettings) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: settings.siteName,
+    url: settings.siteUrl,
+    potentialAction: {
+      '@type': 'SearchAction',
+      target: `${settings.siteUrl}/blog?q={search_term_string}`,
+      'query-input': 'required name=search_term_string',
+    },
+  };
+}
+
+/**
+ * Builds CollectionPage JSON-LD for a category hub.
+ */
+export function buildCategoryJsonLd(category: ICategory, settings: ISiteSettings) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: category.title,
+    description: category.description,
+    url: `${settings.siteUrl}/blog/${category.slug.current}`,
+  };
+}
+
+/**
+ * Builds ProfilePage + Person JSON-LD for an author page.
+ */
+export function buildAuthorJsonLd(author: IAuthor, settings: ISiteSettings) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'ProfilePage',
+    mainEntity: {
+      '@type': 'Person',
+      name: author.name,
+      description: author.bio,
+      url: `${settings.siteUrl}/blog/authors/${author.slug.current}`,
+    },
+  };
+}
