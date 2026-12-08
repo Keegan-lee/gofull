@@ -1,0 +1,20 @@
+@import 'tailwindcss';
+
+:root {
+  --header-height: 64px;
+  --accent: #10b981;
+  --accent-dark: #059669;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* Heading scroll margin for sticky header */
+h2[id], h3[id], h4[id] {
+  scroll-margin-top: calc(var(--header-height) + 1.5rem);
+}
