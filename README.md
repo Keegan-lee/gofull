@@ -30,6 +30,7 @@ Both apps share `@gofull/blog` for schemas, components, and utilities but mainta
 
 - Node.js 20+
 - pnpm 10+
+- [Doppler CLI](https://docs.doppler.com/docs/install-cli) (for the per-site scripts below)
 
 ### Setup
 
@@ -37,15 +38,48 @@ Both apps share `@gofull/blog` for schemas, components, and utilities but mainta
 # Install dependencies
 pnpm install
 
-# Copy env files and fill in tokens
+# Optional fallback without Doppler — copy env files and fill in tokens
 cp apps/gofullcrypto/.env.example apps/gofullcrypto/.env.local
 cp apps/gofullbitcoin/.env.example apps/gofullbitcoin/.env.local
 
-# Start both apps in dev mode
+# Start both apps in dev mode (no Doppler mapping; each app needs its own .env.local)
 pnpm dev
 ```
 
 GoFullCrypto runs on `http://localhost:3000`, GoFullBitcoin on `http://localhost:3001`.
+
+### Local dev with Doppler
+
+Both sites share Doppler project `gofull` / config `prd`. Secrets there are **site-prefixed**; `scripts/with-doppler-env.sh` maps them onto the unprefixed names the Next apps expect.
+
+| Doppler (shared `prd` config) | Mapped for the app |
+|---|---|
+| `GOFULLCRYPTO_SANITY_PROJECT_ID` / `_DATASET` / `_READ_TOKEN` / `_WRITE_TOKEN` | `NEXT_PUBLIC_SANITY_*` / `SANITY_API_*` |
+| `GOFULLBITCOIN_SANITY_PROJECT_ID` / `_DATASET` / `_READ_TOKEN` / `_WRITE_TOKEN` | same unprefixed names |
+
+```bash
+# One-time CLI setup
+brew install dopplerhq/cli/doppler
+doppler login
+
+# Per-site scripts (wrapper → pnpm --filter …)
+pnpm dev:crypto      # localhost:3000
+pnpm dev:bitcoin     # localhost:3001
+pnpm build:crypto
+pnpm build:bitcoin
+pnpm seed:crypto
+pnpm seed:bitcoin
+```
+
+Run both sites side by side in two terminals (`pnpm dev:crypto` and `pnpm dev:bitcoin`). Each process maps only its own prefixed secrets.
+
+**Why `--filter`, not `turbo`:** Turbo’s strict env mode drops `SANITY_API_READ_TOKEN` (and other non-`NEXT_PUBLIC_` secrets) unless they are allowlisted, so these scripts call `pnpm --filter <app> …` directly.
+
+**`DOPPLER_TOKEN`:** If set, the Doppler CLI uses that service token instead of an interactive login — useful in CI or shared machines.
+
+**`.env.local` fallback:** If the Doppler CLI is missing, the wrapper prints install/login instructions. You can still run each app with unprefixed vars in `apps/<site>/.env.local` (see `.env.example`).
+
+**Vercel:** Deployments use the **unprefixed** names (`NEXT_PUBLIC_SANITY_PROJECT_ID`, etc.) as project env vars — not the Doppler site prefixes.
 
 ### Build
 
@@ -65,6 +99,8 @@ pnpm typecheck  # Type-check all apps
 | `SANITY_API_WRITE_TOKEN` | Sanity write token (seed script only) | For seeding |
 | `NEXT_PUBLIC_SITE_URL` | Canonical site URL | Yes |
 
+Local Doppler names are the same keys with a `GOFULLCRYPTO_` or `GOFULLBITCOIN_` prefix (and `SANITY_READ_TOKEN` / `SANITY_WRITE_TOKEN` instead of `SANITY_API_*`). Vercel keeps the unprefixed names above.
+
 ### Sanity Projects
 
 | Site | Project ID | Datasets |
@@ -74,17 +110,18 @@ pnpm typecheck  # Type-check all apps
 
 ## Seeding Data
 
-The seed script creates Canada-specific partners, a default CTA, and the country document. Run it manually with a write token — never in CI:
+The seed script creates Canada-specific partners, a default CTA, and the country document. Prefer the Doppler-backed scripts — never run seeding in CI:
 
 ```bash
-# GoFullCrypto
-SANITY_API_WRITE_TOKEN=<token> npx tsx scripts/seed.ts --project e4q5r5bt --dataset production
+pnpm seed:crypto
+pnpm seed:bitcoin
 
-# GoFullBitcoin
-SANITY_API_WRITE_TOKEN=<token> npx tsx scripts/seed.ts --project y0d5k4bx --dataset production
+# Or manually (project/dataset fall back to NEXT_PUBLIC_SANITY_* when omitted)
+SANITY_API_WRITE_TOKEN=<token> pnpm exec tsx scripts/seed.ts --project e4q5r5bt --dataset production
+SANITY_API_WRITE_TOKEN=<token> pnpm exec tsx scripts/seed.ts --project y0d5k4bx --dataset production
 
 # Dry run (no changes)
-SANITY_API_WRITE_TOKEN=<token> npx tsx scripts/seed.ts --project e4q5r5bt --dataset dev --dry-run
+SANITY_API_WRITE_TOKEN=<token> pnpm exec tsx scripts/seed.ts --project e4q5r5bt --dataset dev --dry-run
 ```
 
 ### Seeded Partners (Canada)

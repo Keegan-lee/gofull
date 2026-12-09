@@ -3,12 +3,20 @@
   "private": true,
   "scripts": {
     "dev": "turbo dev",
+    "dev:crypto": "./scripts/with-doppler-env.sh crypto -- pnpm --filter gofullcrypto dev",
+    "dev:bitcoin": "./scripts/with-doppler-env.sh bitcoin -- pnpm --filter gofullbitcoin dev",
     "build": "turbo build",
+    "build:crypto": "./scripts/with-doppler-env.sh crypto -- pnpm --filter gofullcrypto build",
+    "build:bitcoin": "./scripts/with-doppler-env.sh bitcoin -- pnpm --filter gofullbitcoin build",
+    "seed:crypto": "./scripts/with-doppler-env.sh crypto -- pnpm exec tsx scripts/seed.ts",
+    "seed:bitcoin": "./scripts/with-doppler-env.sh bitcoin -- pnpm exec tsx scripts/seed.ts",
     "lint": "turbo lint",
     "typecheck": "turbo typecheck",
     "clean": "turbo clean"
   },
   "devDependencies": {
+    "@sanity/client": "8.18.0",
+    "tsx": "^4.20.5",
     "turbo": "^2.5.4",
     "typescript": "^5.8.3"
   },
