@@ -1,12 +1,16 @@
 /**
  * Seed script for Canada partners, country, and default CTAs.
  *
- * Run manually with a write token — never in CI:
- *   SANITY_API_WRITE_TOKEN=<token> npx tsx scripts/seed.ts --project <projectId> --dataset <dataset>
+ * Prefer the Doppler-backed scripts (never run in CI):
+ *   pnpm seed:crypto
+ *   pnpm seed:bitcoin
+ *
+ * Or manually with a write token:
+ *   SANITY_API_WRITE_TOKEN=<token> pnpm exec tsx scripts/seed.ts --project <projectId> --dataset <dataset>
  *
  * Args:
- *   --project  Sanity project ID (required)
- *   --dataset  Dataset name (default: "production")
+ *   --project  Sanity project ID (falls back to NEXT_PUBLIC_SANITY_PROJECT_ID)
+ *   --dataset  Dataset name (falls back to NEXT_PUBLIC_SANITY_DATASET, then "production")
  *   --dry-run  Print mutations without applying
  */
 
@@ -21,8 +25,11 @@ function getArg(name: string, fallback?: string): string {
 }
 
 const dryRun = args.includes('--dry-run');
-const projectId = getArg('project');
-const dataset = getArg('dataset', 'production');
+const projectId = getArg('project', process.env.NEXT_PUBLIC_SANITY_PROJECT_ID);
+const dataset = getArg(
+  'dataset',
+  process.env.NEXT_PUBLIC_SANITY_DATASET ?? 'production',
+);
 const token = process.env.SANITY_API_WRITE_TOKEN;
 
 if (!token) {
