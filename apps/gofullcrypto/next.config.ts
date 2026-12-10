@@ -2,6 +2,10 @@ import type { NextConfig } from 'next';
 
 const nextConfig: NextConfig = {
   transpilePackages: ['@gofull/blog'],
+  experimental: {
+    // Keep agent-driven upgrade reminders on the security policy after the 16.5.1 bump.
+    agentUpgrade: 'security',
+  },
   images: {
     remotePatterns: [
       { protocol: 'https', hostname: 'cdn.sanity.io' },
