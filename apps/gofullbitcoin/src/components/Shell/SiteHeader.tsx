@@ -1,32 +1,25 @@
-import Link from 'next/link';
-import { SITE_NAME, SISTER_SITE } from '@/lib/constants';
+import { SiteHeader as SharedSiteHeader } from '@gofull/blog/components';
+import { allCategoriesQuery } from '@gofull/blog/lib/queries';
+import { categoryHref, type IPillarCategory } from '@gofull/blog/lib/pillars';
+import { sanityFetch } from '@/lib/sanity/client';
+import { COMPARISONS_CATEGORY_SLUGS, WALLETS_CATEGORY_SLUGS } from '@/lib/pillars';
+import { SISTER_SITE } from '@/lib/constants';
+import { Wordmark } from './Wordmark';
 
-export function SiteHeader() {
+export async function SiteHeader() {
+  const categories = await sanityFetch<IPillarCategory[]>(allCategoriesQuery).catch(() => []);
+
   return (
-    <header
-      className="sticky top-0 z-40 border-b border-gray-800 bg-gray-950/95 backdrop-blur"
-      style={{ height: 'var(--header-height)' }}
-    >
-      <div className="mx-auto flex h-full max-w-7xl items-center justify-between px-4 sm:px-6">
-        <Link href="/" className="text-xl font-extrabold tracking-tight text-amber-500">
-          ₿ {SITE_NAME}
-        </Link>
-        <nav className="flex items-center gap-6 text-sm font-medium">
-          <Link href="/blog" className="text-gray-300 hover:text-amber-500">
-            Blog
-          </Link>
-          <Link href="/disclosures" className="text-gray-300 hover:text-amber-500">
-            Disclosures
-          </Link>
-          <a
-            href={SISTER_SITE.url}
-            className="text-gray-500 hover:text-amber-500"
-            rel="noopener"
-          >
-            {SISTER_SITE.name} &rarr;
-          </a>
-        </nav>
-      </div>
-    </header>
+    <SharedSiteHeader
+      wordmark={<Wordmark />}
+      nav={[
+        { label: 'The path', href: '/#path' },
+        { label: 'Wallets', href: categoryHref(categories, WALLETS_CATEGORY_SLUGS) },
+        { label: 'Comparisons', href: categoryHref(categories, COMPARISONS_CATEGORY_SLUGS) },
+        { label: 'Stack', href: '/#stack' },
+        { label: 'Disclosures', href: '/disclosures' },
+      ]}
+      sister={{ label: `Wider crypto: ${SISTER_SITE.name}`, href: SISTER_SITE.url }}
+    />
   );
 }

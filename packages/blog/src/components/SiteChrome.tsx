@@ -80,7 +80,7 @@ export function SiteFooter({ siteName, siteUrl, publisher, sister }: ISiteFooter
     <footer className="mt-28 bg-ink text-paper">
       <div className="mx-auto max-w-page px-4 py-12 sm:px-6 lg:px-8">
         <p className="max-w-[60ch] font-serif text-lg leading-relaxed">
-          {siteName} is published by {publisher}. Some links pay us a commission.{' '}
+          {siteName} is published by {publisher.replace(/\.$/, '')}. Some links pay us a commission.{' '}
           <Link href="/disclosures" className="link">
             See disclosures.
           </Link>

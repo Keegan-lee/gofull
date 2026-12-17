@@ -1,13 +1,21 @@
+import Image from 'next/image';
 import { PortableText } from '@portabletext/react';
 import type { PortableTextBlock } from 'next-sanity';
+import type { ISanityImage } from '@gofull/blog/types';
+import { imageFor } from '@/lib/sanity/image';
 
 interface IPostBodyProps {
   body: PortableTextBlock[];
 }
 
+/**
+ * Renders the Portable Text body inside the shared .post-body stylesheet.
+ * Sections are numbered with CSS counters (a guide is a sequence), so heading
+ * ids are unchanged.
+ */
 export function PostBody({ body }: IPostBodyProps) {
   return (
-    <div className="prose prose-invert max-w-none prose-headings:scroll-mt-24 prose-a:text-amber-500 prose-a:no-underline hover:prose-a:underline">
+    <div className="post-body" data-numbered="">
       <PortableText
         value={body}
         components={{
@@ -23,6 +31,24 @@ export function PostBody({ body }: IPostBodyProps) {
             h4: ({ children, value }) => {
               const id = generateId(value);
               return <h4 id={id}>{children}</h4>;
+            },
+          },
+          types: {
+            image: ({ value }: { value: ISanityImage & { alt?: string; caption?: string } }) => {
+              const image = imageFor(value, 1400);
+              if (!image) return null;
+              return (
+                <figure>
+                  <Image
+                    src={image.src}
+                    alt={image.alt}
+                    width={image.width}
+                    height={image.height}
+                    sizes="(min-width: 1024px) 70ch, 92vw"
+                  />
+                  {value.caption && <figcaption>{value.caption}</figcaption>}
+                </figure>
+              );
             },
           },
           marks: {
