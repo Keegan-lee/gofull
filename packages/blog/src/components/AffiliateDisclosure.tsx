@@ -1,31 +1,33 @@
 interface IAffiliateDisclosureProps {
   partnerNames?: string[];
+  /** Site-specific risk sentence, e.g. "Bitcoin's price can fall fast and you can lose money." */
+  riskLine: string;
   className?: string;
 }
 
+function joinNames(names: string[]): string {
+  if (names.length <= 1) return names[0] ?? '';
+  return `${names.slice(0, -1).join(', ')} and ${names[names.length - 1]}`;
+}
+
 /**
- * Affiliate disclosure banner shown on every post that contains partner links.
- * Also shows a financial/not-advice disclaimer.
+ * Affiliate disclosure note shown on every post that contains partner links,
+ * followed by the site's risk line.
  */
-export function AffiliateDisclosure({ partnerNames = [], className = '' }: IAffiliateDisclosureProps) {
+export function AffiliateDisclosure({ partnerNames = [], riskLine, className = '' }: IAffiliateDisclosureProps) {
   if (partnerNames.length === 0) return null;
 
   return (
     <aside
-      className={`rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900 dark:border-amber-800 dark:bg-amber-950 dark:text-amber-200 ${className}`}
+      className={`max-w-[70ch] rounded-panel border border-rule bg-surface px-5 py-4 font-ui text-[15px] leading-relaxed text-ink-muted ${className}`}
       role="note"
       aria-label="Affiliate disclosure"
     >
-      <p className="font-semibold">Affiliate Disclosure</p>
-      <p className="mt-1">
-        This article contains affiliate links to{' '}
-        {partnerNames.join(', ')}. If you sign up or purchase through these links, we may earn a
-        commission at no extra cost to you. This does not influence our editorial opinions.
+      <p>
+        We earn a commission if you sign up with {joinNames(partnerNames)} through links on this page. It
+        costs you nothing extra and doesn&rsquo;t change what we write.
       </p>
-      <p className="mt-2 text-xs text-amber-700 dark:text-amber-400">
-        <strong>Not financial advice.</strong> Cryptocurrency involves risk. Do your own research
-        before making any investment decisions.
-      </p>
+      <p className="mt-1 text-ink">{riskLine}</p>
     </aside>
   );
 }

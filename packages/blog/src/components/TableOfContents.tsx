@@ -6,16 +6,21 @@ import type { IHeading } from '../types';
 interface ITableOfContentsProps {
   headings: IHeading[];
   className?: string;
-  accentColor?: string;
+  /**
+   * numbered: sections are numbered and the active item is underlined in the
+   * link colour (GoFullBitcoin). highlight: the active item gets the highlight
+   * background (GoFullCrypto).
+   */
+  variant?: 'numbered' | 'highlight';
 }
 
 const SCROLL_OFFSET = 96;
 
 /**
- * Sticky "On this page" card. Tracks the heading currently in view with an
- * IntersectionObserver and highlights it; level-3+ headings are indented.
+ * Sticky "On this page" list. Tracks the heading currently in view with an
+ * IntersectionObserver and marks it; level-3+ headings are indented.
  */
-export function TableOfContents({ headings, className = '', accentColor = 'text-emerald-600' }: ITableOfContentsProps) {
+export function TableOfContents({ headings, className = '', variant = 'highlight' }: ITableOfContentsProps) {
   const [activeId, setActiveId] = useState<string | null>(headings[0]?.id ?? null);
 
   useEffect(() => {
@@ -67,30 +72,31 @@ export function TableOfContents({ headings, className = '', accentColor = 'text-
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
+  const numbered = variant === 'numbered';
+  const activeClass = numbered
+    ? 'text-link underline decoration-1 underline-offset-4'
+    : 'bg-highlight text-on-highlight';
+
   return (
     <nav
       aria-label="Table of contents"
-      className={`sticky top-24 max-h-[calc(100dvh-8rem)] overflow-y-auto rounded-xl border border-gray-200 bg-white p-5 shadow-sm dark:border-gray-700 dark:bg-gray-900 ${className}`}
+      className={`sticky top-24 max-h-[calc(100dvh-8rem)] overflow-y-auto font-ui ${className}`}
     >
-      <h2 className="mb-3 text-xs font-bold uppercase tracking-widest text-gray-500">
-        On this page
-      </h2>
-      <ul className="flex flex-col gap-0.5">
+      <h2 className="mb-3 text-[15px] font-semibold text-ink">On this page</h2>
+      <ol className="toc-list flex flex-col gap-0.5" data-numbered={numbered ? '' : undefined}>
         {headings.map((heading) => {
           const active = heading.id === activeId;
           return (
-            <li key={heading.id}>
+            <li key={heading.id} data-level={heading.level}>
               <a
                 href={`#${heading.id}`}
                 onClick={(e) => jumpTo(e, heading.id)}
                 aria-current={active ? 'location' : undefined}
                 data-level={heading.level}
                 className={[
-                  'block border-l-2 py-1.5 text-sm leading-snug transition-colors',
-                  heading.level >= 3 ? 'pl-6' : 'pl-3',
-                  active
-                    ? `border-current font-semibold ${accentColor}`
-                    : 'border-transparent font-medium text-gray-700 hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-200',
+                  'rounded-control py-1.5 pr-2 text-[15px] leading-snug transition-colors',
+                  numbered ? '' : heading.level >= 3 ? 'block pl-5' : 'block pl-2',
+                  active ? activeClass : 'text-ink-muted hover:text-ink',
                 ].join(' ')}
               >
                 {heading.text}
@@ -98,13 +104,12 @@ export function TableOfContents({ headings, className = '', accentColor = 'text-
             </li>
           );
         })}
-      </ul>
+      </ol>
       <a
         href="#"
         onClick={backToTop}
-        className={`mt-3 flex items-center gap-1.5 border-t border-gray-200 pt-3 text-xs font-semibold dark:border-gray-700 ${accentColor}`}
+        className="link mt-4 inline-block border-t border-rule pt-3 text-sm text-ink-muted"
       >
-        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 19V5" /><path d="m5 12 7-7 7 7" /></svg>
         Back to top
       </a>
     </nav>
