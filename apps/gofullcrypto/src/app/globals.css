@@ -1,20 +1,48 @@
 @import 'tailwindcss';
+@import '../../../../packages/blog/src/styles/blog.css';
+
+/* Tailwind v4 does not scan workspace packages reached through node_modules. */
+@source '../../../../packages/blog/src';
+
+/*
+ * GoFullCrypto tokens: cool paper, navy ink, a mixed indigo for links and
+ * buttons, and a lime highlight kept for the active TOC item and ::selection.
+ * The stock Tailwind palette is switched off so only these colours exist.
+ */
+@theme {
+  --color-*: initial;
+  --color-paper: #f3f5f8;
+  --color-surface: #fbfcfd;
+  --color-ink: #141a2e;
+  --color-ink-muted: #4b546b;
+  --color-rule: #d6dbe4;
+  --color-brand: #3b2fd6;
+  --color-brand-hover: #2f24b4;
+  --color-on-brand: #fbfcfd;
+  --color-link: #3b2fd6;
+  --color-highlight: #c9f24e;
+  --color-on-highlight: #141a2e;
+  --color-selection: #c9f24e;
+  --color-on-selection: #141a2e;
+  --color-focus: #3b2fd6;
+
+  --font-display: var(--font-familjen), ui-sans-serif, system-ui, sans-serif;
+  --font-ui: var(--font-familjen), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-source-serif), Georgia, 'Times New Roman', serif;
+
+  --radius-*: initial;
+  --radius-control: 4px;
+  --radius-panel: 8px;
+  --radius-image: 12px;
+
+  --shadow-*: initial;
+  --inset-shadow-*: initial;
+  --drop-shadow-*: initial;
+
+  --container-page: 76rem;
+}
 
 :root {
-  --header-height: 64px;
-  --accent: #10b981;
-  --accent-dark: #059669;
-}
-
-html {
-  scroll-behavior: smooth;
-}
-
-body {
-  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-}
-
-/* Heading scroll margin for sticky header */
-h2[id], h3[id], h4[id] {
-  scroll-margin-top: calc(var(--header-height) + 1.5rem);
+  --header-height: 60px;
+  --focus-offset: 2px;
 }

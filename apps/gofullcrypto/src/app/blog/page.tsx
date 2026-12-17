@@ -2,74 +2,60 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { sanityFetch } from '@/lib/sanity/client';
 import { allLivePostsQuery, allCategoriesQuery } from '@gofull/blog/lib/queries';
+import { PostList } from '@gofull/blog/components';
+import { slugOf } from '@gofull/blog/lib/slug';
+import { toPostListItem, type IListPost } from '@gofull/blog/lib/postList';
+import { imageFor } from '@/lib/sanity/image';
 import { SITE_NAME, SITE_URL } from '@/lib/constants';
-import type { IPost, ICategory } from '@gofull/blog/types';
+import type { ICategory } from '@gofull/blog/types';
+
+const DESCRIPTION = `Crypto guides from ${SITE_NAME}: buying and trading, wallets and security, using crypto day to day, and tax records in Canada.`;
 
 export const metadata: Metadata = {
   title: 'Blog',
-  description: `Crypto guides, news, and reviews from ${SITE_NAME}.`,
+  description: DESCRIPTION,
   openGraph: {
     title: `Blog | ${SITE_NAME}`,
-    description: `Crypto guides, news, and reviews from ${SITE_NAME}.`,
+    description: DESCRIPTION,
     url: `${SITE_URL}/blog`,
   },
   twitter: {
     title: `Blog | ${SITE_NAME}`,
-    description: `Crypto guides, news, and reviews from ${SITE_NAME}.`,
+    description: DESCRIPTION,
   },
 };
 
 export default async function BlogIndexPage() {
   const [posts, categories] = await Promise.all([
-    sanityFetch<IPost[]>(allLivePostsQuery).catch(() => []),
+    sanityFetch<IListPost[]>(allLivePostsQuery).catch(() => []),
     sanityFetch<ICategory[]>(allCategoriesQuery).catch(() => []),
   ]);
 
   const visibleCategories = categories.filter((c) => !c.railHidden);
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6">
-      <h1 className="text-3xl font-extrabold tracking-tight text-gray-900 dark:text-gray-100">
-        Blog
-      </h1>
+    <div className="mx-auto max-w-page px-4 py-16 sm:px-6 lg:px-8">
+      <h1 className="font-display text-5xl font-extrabold leading-tight text-ink">Guides</h1>
 
       {visibleCategories.length > 0 && (
-        <nav className="mt-6 flex flex-wrap gap-2" aria-label="Categories">
-          {visibleCategories.map((cat) => (
-            <Link
-              key={cat._id}
-              href={`/blog/${cat.slug.current}`}
-              className="rounded-full border border-gray-200 px-4 py-1.5 text-sm font-medium text-gray-700 transition-colors hover:border-emerald-500 hover:text-emerald-600 dark:border-gray-700 dark:text-gray-300"
-            >
-              {cat.title}
-            </Link>
-          ))}
+        <nav className="mt-6" aria-label="Categories">
+          <ul className="flex flex-wrap gap-x-6 gap-y-2 font-ui text-[15px]">
+            {visibleCategories.map((cat) => (
+              <li key={cat._id}>
+                <Link href={`/blog/${slugOf(cat.slug)}`} className="link text-link">
+                  {cat.title}
+                </Link>
+              </li>
+            ))}
+          </ul>
         </nav>
       )}
 
-      {posts.length > 0 ? (
-        <div className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
-          {posts.map((post) => (
-            <article key={post._id} className="group">
-              <Link href={`/blog/${post.slug}`} className="block">
-                <h2 className="text-lg font-semibold text-gray-900 group-hover:text-emerald-600 dark:text-gray-100">
-                  {post.title}
-                </h2>
-                <p className="mt-2 line-clamp-2 text-sm text-gray-600 dark:text-gray-400">
-                  {post.excerpt}
-                </p>
-                <p className="mt-3 text-xs text-gray-500">
-                  {post.publishedAt} · {post.category?.title}
-                </p>
-              </Link>
-            </article>
-          ))}
-        </div>
-      ) : (
-        <p className="mt-10 text-gray-500">
-          No articles published yet.
-        </p>
-      )}
+      <PostList
+        className="mt-12"
+        items={posts.map((post) => toPostListItem(post, (c) => imageFor(c, 1200)))}
+        lead
+      />
     </div>
   );
 }

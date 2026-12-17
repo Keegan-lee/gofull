@@ -1,16 +1,20 @@
+import Image from 'next/image';
 import { PortableText } from '@portabletext/react';
 import type { PortableTextBlock } from 'next-sanity';
+import type { ISanityImage } from '@gofull/blog/types';
+import { imageFor } from '@/lib/sanity/image';
 
 interface IPostBodyProps {
   body: PortableTextBlock[];
 }
 
 /**
- * Renders PortableText body with IDs on headings for the table of contents.
+ * Renders the Portable Text body inside the shared .post-body stylesheet,
+ * with ids on headings for the table of contents.
  */
 export function PostBody({ body }: IPostBodyProps) {
   return (
-    <div className="prose prose-gray max-w-none dark:prose-invert prose-headings:scroll-mt-24 prose-a:text-emerald-600 prose-a:no-underline hover:prose-a:underline">
+    <div className="post-body">
       <PortableText
         value={body}
         components={{
@@ -26,6 +30,24 @@ export function PostBody({ body }: IPostBodyProps) {
             h4: ({ children, value }) => {
               const id = generateId(value);
               return <h4 id={id}>{children}</h4>;
+            },
+          },
+          types: {
+            image: ({ value }: { value: ISanityImage & { alt?: string; caption?: string } }) => {
+              const image = imageFor(value, 1400);
+              if (!image) return null;
+              return (
+                <figure>
+                  <Image
+                    src={image.src}
+                    alt={image.alt}
+                    width={image.width}
+                    height={image.height}
+                    sizes="(min-width: 1024px) 70ch, 92vw"
+                  />
+                  {value.caption && <figcaption>{value.caption}</figcaption>}
+                </figure>
+              );
             },
           },
           marks: {

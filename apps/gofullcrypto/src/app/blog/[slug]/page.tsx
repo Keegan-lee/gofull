@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
+import Image from 'next/image';
 import Link from 'next/link';
 import { sanityFetch } from '@/lib/sanity/client';
 import {
@@ -12,8 +13,20 @@ import {
 import { extractHeadings } from '@gofull/blog/lib/extractHeadings';
 import { resolveCta, resolveSidebarCta } from '@gofull/blog/lib/resolveCta';
 import { buildPostJsonLd, buildBreadcrumbJsonLd, buildFaqJsonLd } from '@gofull/blog/lib/jsonLd';
-import { TableOfContents, PostSidebar, BlogCTA, AffiliateDisclosure, JsonLdScript } from '@gofull/blog/components';
+import {
+  TableOfContents,
+  PostSidebar,
+  BlogCTA,
+  AffiliateDisclosure,
+  JsonLdScript,
+  PostList,
+} from '@gofull/blog/components';
+import { formatDate } from '@gofull/blog/lib/formatDate';
+import { slugOf } from '@gofull/blog/lib/slug';
+import { toPostListItem, type IListPost } from '@gofull/blog/lib/postList';
 import { PostBody } from '@/components/Blog/PostBody';
+import { imageFor } from '@/lib/sanity/image';
+import { RISK_LINE, areaForCategory } from '@/lib/pillars';
 import { SITE_NAME, SITE_URL, PUBLISHER } from '@/lib/constants';
 import type { IPost, ICta, ISiteSettings, ICategory } from '@gofull/blog/types';
 
@@ -25,7 +38,7 @@ interface IPageProps {
 
 export async function generateMetadata({ params }: IPageProps): Promise<Metadata> {
   const { slug } = await params;
-  if (RESERVED_SLUGS.includes(slug)) return { title: 'Not Found' };
+  if (RESERVED_SLUGS.includes(slug)) return { title: 'Not found' };
 
   const post = await sanityFetch<IPost | null>(postBySlugQuery, { slug });
   if (post) {
@@ -60,7 +73,7 @@ export async function generateMetadata({ params }: IPageProps): Promise<Metadata
     };
   }
 
-  return { title: 'Not Found' };
+  return { title: 'Not found' };
 }
 
 export default async function BlogSlugPage({ params }: IPageProps) {
@@ -101,10 +114,16 @@ async function PostView({ post, slug }: { post: IPost; slug: string }) {
   const sidebarCta = resolveSidebarCta(post.category?.sidebarCta, resolvedCta);
   const partnerNames = (post.partnerLinks ?? []).map((p) => p.name);
 
+  const categorySlug = slugOf(post.category?.slug);
+  const categoryUrl = `/blog/${categorySlug}`;
+  const authorSlug = slugOf(post.author?.slug);
+  const updated = post.lastReviewed || post.publishedAt;
+  const cover = post.cover?.asset ? imageFor(post.cover, 1600) : null;
+
   const breadcrumbs = [
     { name: SITE_NAME, url: SITE_URL },
     { name: 'Blog', url: `${SITE_URL}/blog` },
-    ...(post.category ? [{ name: post.category.title, url: `${SITE_URL}/blog/${post.category.slug.current}` }] : []),
+    ...(post.category ? [{ name: post.category.title, url: `${SITE_URL}/blog/${categorySlug}` }] : []),
     { name: post.title, url: canonicalUrl },
   ];
 
@@ -118,76 +137,98 @@ async function PostView({ post, slug }: { post: IPost; slug: string }) {
       <JsonLdScript data={breadcrumbJsonLd} />
       {faqJsonLd && <JsonLdScript data={faqJsonLd} />}
 
-      <article className="mx-auto max-w-7xl px-4 py-12 sm:px-6">
-        <div className="mb-4 text-sm text-gray-500">
-          <nav aria-label="Breadcrumb" className="flex flex-wrap gap-1">
+      <article className="mx-auto max-w-page px-4 pt-8 pb-12 sm:px-6 lg:px-8">
+        <nav aria-label="Breadcrumb" className="font-ui text-sm text-ink-muted">
+          <ol className="flex flex-wrap gap-x-2 gap-y-1">
             {breadcrumbs.map((item, i) => (
-              <span key={item.url}>
-                {i > 0 && <span className="mx-1">/</span>}
+              <li key={item.url} className="flex gap-2">
+                {i > 0 && <span aria-hidden="true">/</span>}
                 {i < breadcrumbs.length - 1 ? (
-                  <a href={item.url} className="hover:text-emerald-600">{item.name}</a>
+                  <a href={item.url} className="link-quiet">
+                    {item.name}
+                  </a>
                 ) : (
-                  <span className="text-gray-900 dark:text-gray-100">{item.name}</span>
+                  <span aria-current="page" className="text-ink">
+                    {item.name}
+                  </span>
                 )}
-              </span>
+              </li>
             ))}
-          </nav>
-        </div>
+          </ol>
+        </nav>
 
-        <header className="mb-8">
-          <h1 className="text-3xl font-extrabold tracking-tight text-gray-900 dark:text-gray-100 sm:text-4xl">
+        <header className="mt-12 max-w-[48rem]">
+          {post.category && (
+            <p className="font-ui text-[15px]">
+              <Link href={categoryUrl} className="link text-link">
+                {post.category.title}
+              </Link>
+            </p>
+          )}
+          <h1 className="mt-3 font-display text-[clamp(2.25rem,4.5vw,3.5rem)] font-extrabold leading-[1.05] text-ink">
             {post.title}
           </h1>
-          <p className="mt-3 text-lg text-gray-600 dark:text-gray-400">{post.excerpt}</p>
-          <div className="mt-4 flex flex-wrap items-center gap-4 text-sm text-gray-500">
+          <p className="mt-5 max-w-[60ch] font-serif text-xl leading-relaxed text-ink-muted">{post.excerpt}</p>
+          <p className="mt-5 font-ui text-[15px] text-ink-muted">
             {post.author && (
-              <a href={`/blog/authors/${post.author.slug.current}`} className="font-medium hover:text-emerald-600">
-                {post.author.name}
-              </a>
+              <>
+                By{' '}
+                <a href={`/blog/authors/${authorSlug}`} className="link text-ink">
+                  {post.author.name}
+                </a>
+                .{' '}
+              </>
             )}
-            <time dateTime={post.publishedAt}>{post.publishedAt}</time>
-            {post.lastReviewed && <span>Reviewed {post.lastReviewed}</span>}
-          </div>
+            {updated && (
+              <>
+                {post.lastReviewed ? 'Updated' : 'Published'} <time dateTime={updated}>{formatDate(updated)}</time>.
+              </>
+            )}
+          </p>
         </header>
 
-        <AffiliateDisclosure partnerNames={partnerNames} className="mb-8" />
+        {cover && (
+          <Image
+            src={cover.src}
+            alt={cover.alt}
+            width={cover.width}
+            height={cover.height}
+            priority
+            sizes="(min-width: 1216px) 76rem, 92vw"
+            className="mt-10 h-auto w-full rounded-image"
+          />
+        )}
 
-        <div className="flex flex-col gap-10 lg:flex-row">
-          <div className="hidden lg:block lg:w-56 lg:shrink-0">
-            <TableOfContents headings={headings} accentColor="text-emerald-600" />
+        <AffiliateDisclosure partnerNames={partnerNames} riskLine={RISK_LINE} className="mt-10" />
+
+        <div className="mt-12 grid gap-12 lg:grid-cols-[minmax(0,1fr)_18rem] lg:gap-8 xl:grid-cols-[15rem_minmax(0,1fr)_18rem]">
+          <div className="hidden xl:block">
+            <TableOfContents headings={headings} variant="highlight" />
           </div>
 
-          <div className="min-w-0 flex-1">
+          <div className="min-w-0">
             <PostBody body={post.body} />
 
             {post.faq && post.faq.length > 0 && (
-              <section className="mt-12">
-                <h2 id="faq" className="text-2xl font-bold text-gray-900 dark:text-gray-100">
-                  Frequently Asked Questions
+              <section className="mt-18 max-w-[70ch]">
+                <h2 id="faq" className="font-display text-[1.75rem] font-bold leading-tight text-ink">
+                  Questions people ask
                 </h2>
-                <dl className="mt-6 space-y-6">
+                <dl className="mt-6 border-t border-rule">
                   {post.faq.map((item, i) => (
-                    <div key={i}>
-                      <dt className="text-base font-semibold text-gray-900 dark:text-gray-100">{item.question}</dt>
-                      <dd className="mt-2 text-sm text-gray-700 dark:text-gray-300">{item.answer}</dd>
+                    <div key={i} className="border-b border-rule py-5">
+                      <dt className="font-display text-lg font-bold text-ink">{item.question}</dt>
+                      <dd className="mt-2 font-serif text-lg leading-relaxed text-ink">{item.answer}</dd>
                     </div>
                   ))}
                 </dl>
               </section>
             )}
 
-            <BlogCTA cta={resolvedCta} accentBg="bg-emerald-900" />
+            <BlogCTA cta={resolvedCta} />
           </div>
 
-          <div className="lg:w-72 lg:shrink-0">
-            <PostSidebar
-              cta={sidebarCta}
-              slug={slug}
-              title={post.title}
-              accentColor="bg-emerald-600"
-              accentBg="bg-emerald-50"
-            />
-          </div>
+          <PostSidebar cta={sidebarCta} slug={slug} title={post.title} siteUrl={SITE_URL} />
         </div>
       </article>
     </>
@@ -195,34 +236,28 @@ async function PostView({ post, slug }: { post: IPost; slug: string }) {
 }
 
 async function CategoryView({ category, slug }: { category: ICategory; slug: string }) {
-  const posts = await sanityFetch<IPost[]>(postsByCategory, { category: slug }).catch(() => []);
+  const posts = await sanityFetch<IListPost[]>(postsByCategory, { category: slug }).catch(() => []);
+  const area = areaForCategory(slug);
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6">
-      <h1 className="text-3xl font-extrabold tracking-tight text-gray-900 dark:text-gray-100">
-        {category.title}
-      </h1>
+    <div className="mx-auto max-w-page px-4 py-16 sm:px-6 lg:px-8">
+      {area && (
+        <p className="font-ui text-[15px]">
+          <Link href="/#areas" className="link text-link">
+            Your crypto life: {area.name}
+          </Link>
+        </p>
+      )}
+      <h1 className="mt-3 font-display text-5xl font-extrabold leading-tight text-ink">{category.title}</h1>
       {category.description && (
-        <p className="mt-3 max-w-2xl text-lg text-gray-600 dark:text-gray-400">{category.description}</p>
+        <p className="mt-4 max-w-[60ch] font-serif text-xl leading-relaxed text-ink-muted">{category.description}</p>
       )}
 
-      {posts.length > 0 ? (
-        <div className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
-          {posts.map((post) => (
-            <article key={post._id} className="group">
-              <Link href={`/blog/${post.slug}`} className="block">
-                <h2 className="text-lg font-semibold text-gray-900 group-hover:text-emerald-600 dark:text-gray-100">
-                  {post.title}
-                </h2>
-                <p className="mt-2 line-clamp-2 text-sm text-gray-600 dark:text-gray-400">{post.excerpt}</p>
-                <p className="mt-3 text-xs text-gray-500">{post.publishedAt}</p>
-              </Link>
-            </article>
-          ))}
-        </div>
-      ) : (
-        <p className="mt-10 text-gray-500">No articles in this category yet.</p>
-      )}
+      <PostList
+        className="mt-12"
+        items={posts.map((post) => toPostListItem(post, (c) => imageFor(c, 1200)))}
+        lead
+      />
     </div>
   );
 }
