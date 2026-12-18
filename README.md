@@ -46,7 +46,7 @@ cp apps/gofullbitcoin/.env.example apps/gofullbitcoin/.env.local
 pnpm dev
 ```
 
-GoFullCrypto runs on `http://localhost:3000`, GoFullBitcoin on `http://localhost:3001`.
+GoFullCrypto runs on `http://localhost:7777`, GoFullBitcoin on `http://localhost:7778`.
 
 ### Local dev with Doppler
 
@@ -63,8 +63,8 @@ brew install dopplerhq/cli/doppler
 doppler login
 
 # Per-site scripts (wrapper → pnpm --filter …)
-pnpm dev:crypto      # localhost:3000
-pnpm dev:bitcoin     # localhost:3001
+pnpm dev:crypto      # localhost:7777
+pnpm dev:bitcoin     # localhost:7778
 pnpm build:crypto
 pnpm build:bitcoin
 pnpm seed:crypto
