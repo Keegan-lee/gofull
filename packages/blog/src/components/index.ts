@@ -5,5 +5,8 @@ export { AffiliateDisclosure } from './AffiliateDisclosure';
 export { SisterSiteLink } from './SisterSiteLink';
 export { JsonLdScript } from './JsonLdScript';
 export { PartnerStack, type IPartnerGroup } from './PartnerStack';
+export { PartnerLogo } from './PartnerLogo';
+export { CryptoIcon, CryptoAssetList, CRYPTO_NAMES, type CryptoSymbol } from './CryptoIcon';
+export { BitcoinIcon } from './BitcoinIcon';
 export { PostList, type IPostListItem } from './PostList';
 export { SiteHeader, SiteFooter, type INavItem } from './SiteChrome';

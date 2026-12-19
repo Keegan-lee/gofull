@@ -8,7 +8,7 @@ import {
   allPartnersQuery,
   siteSettingsQuery,
 } from '@gofull/blog/lib/queries';
-import { JsonLdScript, PartnerStack, PostList } from '@gofull/blog/components';
+import { JsonLdScript, PartnerStack, PostList, CryptoAssetList } from '@gofull/blog/components';
 import { buildOrganizationJsonLd, buildWebSiteJsonLd } from '@gofull/blog/lib/jsonLd';
 import { resolveCountryCode } from '@gofull/blog/lib/resolveCountry';
 import { filterStackPartners, type IStackPartner } from '@gofull/blog/lib/partners';
@@ -16,6 +16,7 @@ import { postsFor, type IPillarCategory } from '@gofull/blog/lib/pillars';
 import { toPostListItem, type IListPost } from '@gofull/blog/lib/postList';
 import { slugOf } from '@gofull/blog/lib/slug';
 import { imageFor, logoFor } from '@/lib/sanity/image';
+import { resolvePartnerLogo } from '@gofull/blog/lib/partnerLogos';
 import {
   COMPARISONS_CATEGORY_SLUGS,
   CUSTODY_RISK_LINE,
@@ -81,6 +82,7 @@ export default async function HomePage() {
           What would your life look like if you went all in on crypto?
         </h1>
         <p className="mt-8 max-w-[58ch] font-serif text-xl leading-relaxed text-ink-muted">{SITE_DESCRIPTION}</p>
+        <CryptoAssetList symbols={['BTC', 'ETH', 'SOL', 'USDC']} className="mt-8" />
         <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4">
           <a href="#stack" className="btn">
             See the stack
@@ -147,7 +149,7 @@ export default async function HomePage() {
             partners={partners}
             groups={STACK_GROUPS}
             countryCode={countryCode}
-            logoSrc={(partner) => logoFor(partner.logo)}
+            logoSrc={(partner) => resolvePartnerLogo(partner, logoFor)}
           />
         ) : (
           <p className="mt-12 border-t border-ink pt-6 font-ui text-ink-muted">

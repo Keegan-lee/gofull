@@ -1,4 +1,5 @@
 import type { ISidebarCta } from '../types';
+import { PartnerLogo } from './PartnerLogo';
 
 interface IPostSidebarProps {
   cta: ISidebarCta | null;
@@ -6,6 +7,8 @@ interface IPostSidebarProps {
   title: string;
   /** Canonical site origin, e.g. SITE_URL. The share link is built from it and the slug. */
   siteUrl: string;
+  /** Logo of the partner the sidebar CTA links to (a /go/<partner> link), if any. */
+  partnerLogo?: { src: string; name: string } | null;
   className?: string;
 }
 
@@ -13,7 +16,7 @@ interface IPostSidebarProps {
  * Sticky right rail: contextual CTA panel. The CTA is Sanity-driven via the
  * resolution chain (post override → category → country → site default).
  */
-export function PostSidebar({ cta, slug, title, siteUrl, className = '' }: IPostSidebarProps) {
+export function PostSidebar({ cta, slug, title, siteUrl, partnerLogo, className = '' }: IPostSidebarProps) {
   if (!cta) return null;
 
   const shareUrl = `${siteUrl.replace(/\/$/, '')}/blog/${slug}`;
@@ -27,6 +30,7 @@ export function PostSidebar({ cta, slug, title, siteUrl, className = '' }: IPost
           data-track-id={cta.ctaUrl}
           className="rounded-panel border border-rule bg-surface p-6"
         >
+          {partnerLogo && <PartnerLogo src={partnerLogo.src} name={partnerLogo.name} size={48} className="mb-4" />}
           <h2 className="font-display text-xl font-bold leading-tight text-ink">{cta.heading}</h2>
           {cta.eyebrow && <p className="mt-1 font-ui text-sm text-ink-muted">{cta.eyebrow}</p>}
           {cta.body && (

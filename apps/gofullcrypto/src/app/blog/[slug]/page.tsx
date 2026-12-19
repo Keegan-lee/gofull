@@ -8,6 +8,7 @@ import {
   defaultCtaQuery,
   siteSettingsQuery,
   categoryBySlugQuery,
+  allPartnersQuery,
   postsByCategory,
 } from '@gofull/blog/lib/queries';
 import { extractHeadings } from '@gofull/blog/lib/extractHeadings';
@@ -20,14 +21,22 @@ import {
   AffiliateDisclosure,
   JsonLdScript,
   PostList,
+  PartnerLogo,
 } from '@gofull/blog/components';
 import { formatDate } from '@gofull/blog/lib/formatDate';
 import { slugOf } from '@gofull/blog/lib/slug';
 import { toPostListItem, type IListPost } from '@gofull/blog/lib/postList';
 import { PostBody } from '@/components/Blog/PostBody';
-import { imageFor } from '@/lib/sanity/image';
+import { imageFor, logoFor } from '@/lib/sanity/image';
 import { RISK_LINE, areaForCategory } from '@/lib/pillars';
 import { SITE_NAME, SITE_URL, PUBLISHER } from '@/lib/constants';
+import {
+  resolvePartnerLogo,
+  partnerSlugFromGoUrl,
+  slugString,
+  type IPartnerLogoSource,
+} from '@gofull/blog/lib/partnerLogos';
+import type { IStackPartner } from '@gofull/blog/lib/partners';
 import type { IPost, ICta, ISiteSettings, ICategory } from '@gofull/blog/types';
 
 const RESERVED_SLUGS = ['authors', 'tag', 'preview', 'page', 'go'];
@@ -90,9 +99,10 @@ export default async function BlogSlugPage({ params }: IPageProps) {
 }
 
 async function PostView({ post, slug }: { post: IPost; slug: string }) {
-  const [siteDefault, settings] = await Promise.all([
+  const [siteDefault, settings, partners] = await Promise.all([
     sanityFetch<ICta | null>(defaultCtaQuery),
     sanityFetch<ISiteSettings | null>(siteSettingsQuery).catch(() => null),
+    sanityFetch<IStackPartner[]>(allPartnersQuery).catch(() => [] as IStackPartner[]),
   ]);
 
   const siteSettings: ISiteSettings = settings ?? {
@@ -113,6 +123,21 @@ async function PostView({ post, slug }: { post: IPost; slug: string }) {
   );
   const sidebarCta = resolveSidebarCta(post.category?.sidebarCta, resolvedCta);
   const partnerNames = (post.partnerLinks ?? []).map((p) => p.name);
+  const partnerBySlug = new Map(partners.map((p) => [p.slug, p]));
+  const logoOf = (partner: IPartnerLogoSource | null | undefined) => resolvePartnerLogo(partner, logoFor);
+  const reviewPartners = (post.partnerLinks ?? [])
+    .map((p) => {
+      const slug = slugString(p.slug as string | { current?: string });
+      const full = slug ? partnerBySlug.get(slug) : undefined;
+      return { name: p.name, src: logoOf(full ?? { slug, logo: p.logo }) };
+    })
+    .filter((p): p is { name: string; src: string } => Boolean(p.src));
+  const ctaPartnerLogo = (url: string | null | undefined) => {
+    const slug = partnerSlugFromGoUrl(url);
+    const partner = slug ? partnerBySlug.get(slug) : undefined;
+    const src = partner ? logoOf(partner) : null;
+    return partner && src ? { src, name: partner.name } : null;
+  };
 
   const categorySlug = slugOf(post.category?.slug);
   const categoryUrl = `/blog/${categorySlug}`;
@@ -169,6 +194,16 @@ async function PostView({ post, slug }: { post: IPost; slug: string }) {
             {post.title}
           </h1>
           <p className="mt-5 max-w-[60ch] font-serif text-xl leading-relaxed text-ink-muted">{post.excerpt}</p>
+          {reviewPartners.length > 0 && (
+            <ul className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3" aria-label="Services reviewed">
+              {reviewPartners.map((partner) => (
+                <li key={partner.name} className="flex items-center gap-2.5 font-ui text-[15px] font-medium text-ink">
+                  <PartnerLogo src={partner.src} name={partner.name} size={36} />
+                  <span>{partner.name}</span>
+                </li>
+              ))}
+            </ul>
+          )}
           <p className="mt-5 font-ui text-[15px] text-ink-muted">
             {post.author && (
               <>
@@ -225,10 +260,16 @@ async function PostView({ post, slug }: { post: IPost; slug: string }) {
               </section>
             )}
 
-            <BlogCTA cta={resolvedCta} />
+            <BlogCTA cta={resolvedCta} partnerLogo={ctaPartnerLogo(resolvedCta?.ctaUrl)} />
           </div>
 
-          <PostSidebar cta={sidebarCta} slug={slug} title={post.title} siteUrl={SITE_URL} />
+          <PostSidebar
+            cta={sidebarCta}
+            slug={slug}
+            title={post.title}
+            siteUrl={SITE_URL}
+            partnerLogo={ctaPartnerLogo(sidebarCta?.ctaUrl)}
+          />
         </div>
       </article>
     </>
