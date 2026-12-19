@@ -110,18 +110,22 @@ Local Doppler names are the same keys with a `GOFULLCRYPTO_` or `GOFULLBITCOIN_`
 
 ## Seeding Data
 
-The seed script creates Canada-specific partners, a default CTA, and the country document. Prefer the Doppler-backed scripts — never run seeding in CI:
+The seed script is site-aware. It creates, for one site, the Canada country, the five Canada partners, a default CTA with that site's copy, the pillar categories from `apps/<site>/src/lib/pillars.ts`, and the `siteSettings` document. It picks the site from `--site crypto|bitcoin`, or from the Sanity project ID when `--site` is omitted, and refuses to run if `--site` and the project ID disagree.
+
+Writes use `createIfNotExists`, so documents that already exist (for example edits made in Studio) are left alone. Prefer the Doppler-backed scripts, and never run seeding in CI:
 
 ```bash
+# Preview the exact documents without writing (no write token needed)
+pnpm seed:crypto -- --dry-run
+pnpm seed:bitcoin -- --dry-run
+
+# Write
 pnpm seed:crypto
 pnpm seed:bitcoin
 
 # Or manually (project/dataset fall back to NEXT_PUBLIC_SANITY_* when omitted)
-SANITY_API_WRITE_TOKEN=<token> pnpm exec tsx scripts/seed.ts --project e4q5r5bt --dataset production
-SANITY_API_WRITE_TOKEN=<token> pnpm exec tsx scripts/seed.ts --project y0d5k4bx --dataset production
-
-# Dry run (no changes)
-SANITY_API_WRITE_TOKEN=<token> pnpm exec tsx scripts/seed.ts --project e4q5r5bt --dataset dev --dry-run
+SANITY_API_WRITE_TOKEN=<token> pnpm exec tsx scripts/seed.ts --site crypto --project e4q5r5bt --dataset production
+SANITY_API_WRITE_TOKEN=<token> pnpm exec tsx scripts/seed.ts --site bitcoin --project y0d5k4bx --dataset production
 ```
 
 ### Seeded Partners (Canada)
@@ -129,10 +133,17 @@ SANITY_API_WRITE_TOKEN=<token> pnpm exec tsx scripts/seed.ts --project e4q5r5bt 
 | Partner | Kind | Affiliate URL | Bitcoin-only |
 |---|---|---|---|
 | Shakepay | Exchange | `https://shakepay.me/r/YDI307F` | No |
-| Bull Bitcoin | Exchange | TODO placeholder | Yes |
+| Bull Bitcoin | Exchange | none yet (left blank, hidden until a real link exists) | Yes |
 | BitBox | Hardware wallet | `https://shiftcrypto.ch/bitbox02/?ref=WPrBlYP2lk` | No |
-| Bitkey | Hardware wallet | TODO placeholder | Yes |
+| Bitkey | Hardware wallet | none yet (left blank, hidden until a real link exists) | Yes |
 | Koinly | Tax software | `https://koinly.io/?via=55587D0B` | No |
+
+### Seeded Categories
+
+| Site | Category slugs |
+|---|---|
+| GoFullCrypto | `start-here`, `buy-and-trade`, `hold-and-secure`, `use-it`, `track-and-report`, `wallets`, `comparisons` |
+| GoFullBitcoin | `start`, `stack`, `hold-your-keys`, `live-on-it`, `keep-records`, `wallets`, `comparisons` |
 
 ## Vercel Setup
 
@@ -203,8 +214,8 @@ All CTAs are Sanity-driven (no hardcoded copy). Resolution chain:
 
 ### Countries & Affiliates
 
-- **Country resolution:** `post.primaryCountry` → URL prefix → `x-vercel-ip-country` header → cookie override.
-- **Partner redirect:** `/go/[partner]` resolves the affiliate URL and redirects with `rel="sponsored nofollow noopener"`.
+- **Country resolution:** `post.primaryCountry` → URL prefix → `gf_country` cookie override → `x-vercel-ip-country` header → `CA`. `/go/[partner]` and the home page stack use the cookie, then the header, then `CA`.
+- **Partner redirect:** `/go/[partner]` 302-redirects to the partner's affiliate URL. It returns 404 when the partner is missing, has no affiliate URL, has a blank URL, still has a `TODO_PLACEHOLDER` URL, or has a URL that is not absolute `https://`. It also returns 404 when the partner lists countries and the visitor's country is not one of them, and on GoFullBitcoin when the partner is not marked `bitcoinOnly`.
 - **Affiliate disclosure:** Automatic on posts with `partnerLinks`.
 - **Disclosures page:** Financial/not-advice disclaimer at `/disclosures`.
 
