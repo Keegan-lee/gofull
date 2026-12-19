@@ -59,12 +59,69 @@ export const partnerType = defineType({
       description: 'Custom affiliate disclosure for this partner.',
     }),
     defineField({
+      name: 'globalAvailable',
+      title: 'Available globally',
+      type: 'boolean',
+      description:
+        'True if this partner serves visitors globally, e.g. hardware wallets or global tax tools.',
+      initialValue: false,
+    }),
+    defineField({
       name: 'countries',
+      description: 'Countries this partner is set up for with its default affiliate URL.',
       type: 'array',
       of: [
         defineArrayMember({
           type: 'reference',
           to: [{ type: 'country' }],
+        }),
+      ],
+    }),
+    defineField({
+      name: 'countryOverrides',
+      title: 'Country overrides',
+      type: 'array',
+      description:
+        'Per-country settings. Give a country its own affiliate URL, or switch the partner off in that country.',
+      of: [
+        defineArrayMember({
+          type: 'object',
+          name: 'countryOverride',
+          title: 'Country override',
+          fields: [
+            defineField({
+              name: 'country',
+              type: 'reference',
+              to: [{ type: 'country' }],
+              validation: (rule) => rule.required(),
+            }),
+            defineField({
+              name: 'affiliateUrl',
+              title: 'Affiliate URL for this country',
+              type: 'url',
+              description: 'Optional. Leave blank to use the default affiliate URL.',
+              validation: (rule) => rule.uri({ scheme: ['https'], allowRelative: false }),
+            }),
+            defineField({
+              name: 'enabled',
+              title: 'Enabled in this country',
+              type: 'boolean',
+              description: 'Turn off to hide this partner and 404 its /go link for visitors from this country.',
+              initialValue: true,
+            }),
+            defineField({
+              name: 'note',
+              type: 'string',
+              description: 'Internal note, e.g. which affiliate program this link belongs to.',
+            }),
+          ],
+          preview: {
+            select: { title: 'country.name', code: 'country.code', enabled: 'enabled', url: 'affiliateUrl' },
+            prepare: ({ title, code, enabled, url }) => ({
+              title: title ?? code ?? 'Country',
+              subtitle: [enabled === false ? 'Disabled' : 'Enabled', url ? 'own URL' : 'default URL'].join(', '),
+            }),
+          },
         }),
       ],
     }),

@@ -143,7 +143,7 @@ export default async function HomePage() {
             The stack you&rsquo;d use to go all in
           </h2>
           <p className="max-w-[52ch] font-serif text-lg leading-relaxed text-ink-muted lg:col-span-5 lg:col-start-8 lg:pt-2">
-            Bitcoin-only services for each stage of the path that serve your country. We earn a commission if
+            Bitcoin-only services for each stage of the path. Each one lists where it is set up. We earn a commission if
             you sign up through these links. It costs you nothing extra.
           </p>
         </div>

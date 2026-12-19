@@ -117,6 +117,8 @@ interface IPartnerSeed {
   affiliateUrl?: string;
   /** True only for partners that are Bitcoin-only services. */
   bitcoinOnly: boolean;
+  /** True for partners that serve visitors globally (hardware wallets, global tax tools). */
+  globalAvailable?: boolean;
   disclosureText: string;
 }
 
@@ -147,6 +149,8 @@ const PARTNERS: IPartnerSeed[] = [
     affiliateUrl: 'https://shiftcrypto.ch/bitbox02/?ref=WPrBlYP2lk',
     // BitBox02 is sold in multi-coin and Bitcoin-only editions, so it is not marked Bitcoin-only.
     bitcoinOnly: false,
+    // BitBox ships hardware wallets worldwide.
+    globalAvailable: true,
     disclosureText:
       'We earn a commission if you buy through this link. It costs you nothing extra.',
   },
@@ -165,6 +169,8 @@ const PARTNERS: IPartnerSeed[] = [
     affiliateUrl: 'https://koinly.io/?via=55587D0B',
     // Koinly covers crypto tax broadly, so it is not marked Bitcoin-only.
     bitcoinOnly: false,
+    // Koinly is a global tax tool.
+    globalAvailable: true,
     disclosureText: AFFILIATE_DISCLOSURE,
   },
 ];
@@ -308,6 +314,7 @@ function buildDocuments(): ISeedDocument[] {
     kind: p.kind,
     ...(p.affiliateUrl ? { affiliateUrl: p.affiliateUrl } : {}),
     bitcoinOnly: p.bitcoinOnly,
+    globalAvailable: p.globalAvailable ?? false,
     disclosureText: p.disclosureText,
     countries: [ref(CANADA_ID, 'ca')],
   }));
