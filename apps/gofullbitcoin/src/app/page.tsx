@@ -25,7 +25,7 @@ import {
   STACK_GROUPS,
   WALLETS_CATEGORY_SLUGS,
 } from '@/lib/pillars';
-import { SITE_NAME, SITE_DESCRIPTION, SITE_URL, PUBLISHER, SISTER_SITE } from '@/lib/constants';
+import { SITE_NAME, SITE_DESCRIPTION, SITE_URL, PUBLISHER } from '@/lib/constants';
 import type { ISiteSettings } from '@gofull/blog/types';
 
 export const metadata: Metadata = {
@@ -61,8 +61,6 @@ export default async function HomePage() {
     siteUrl: SITE_URL,
     description: SITE_DESCRIPTION,
     publisher: PUBLISHER,
-    sameAs: [SISTER_SITE.url],
-    relatedLink: [SISTER_SITE.url],
   };
 
   const countryCode = resolveCountryCode({ cookies: cookieStore, headers: headerStore });
@@ -188,16 +186,6 @@ export default async function HomePage() {
           )}
         </div>
         <PostList className="mt-8" items={latest.map(toItem)} titleAs="h3" />
-      </section>
-
-      <section className={`${container} pt-12`}>
-        <p className="border-t border-rule pt-6 font-ui text-lg text-ink-muted">
-          Into more than bitcoin?{' '}
-          <a href={SISTER_SITE.url} rel="noopener" className="link font-medium text-link">
-            {SISTER_SITE.name}
-          </a>{' '}
-          covers the wider crypto life.
-        </p>
       </section>
     </>
   );

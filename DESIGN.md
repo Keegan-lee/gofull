@@ -65,6 +65,12 @@ Using one structure for both would make the sites clones. They share a body face
 
 **Personality:** committed, calm, practical. The voice of someone who made the move and explains it plainly, including the risks and the work. It says "bitcoin", "sats" and "self-custody", and never calls its subject "crypto".
 
+**Bitcoin-only ethos (editorial rule from Keegan, 19 December 2026)**
+
+- GoFullBitcoin stays pure to a Bitcoin-only ethos. "Crypto" is close to a bad word in the Bitcoin space, so mention it scarcely, and only "as such" when explaining a distinction, for example what bitcoin is not designed for.
+- No link to GoFullCrypto in the header, the footer, the homepage, `llms.txt` or any other site-wide chrome. GoFullBitcoin has no sister-site link.
+- Link to GoFullCrypto only transiently, inside article prose, when contrasting a non-Bitcoin topic. For example: "Bitcoin doesn't do this; check out this other guide over here," or "Bitcoin wasn't designed for gambling and high-frequency YOLOing into coins."
+
 **Type**
 
 - Display: Bricolage Grotesque, 700 and 800.
@@ -98,10 +104,9 @@ Orange alone is about 2:1 against paper, so the Bitcoin focus ring is 2px of ora
    5. Keep records: tax
 3. The stack you'd use to go all in (#stack): partner rows grouped as Buy and stack, Hold your keys, Keep records. Only Bitcoin-only partners with an affiliate URL that serve the visitor's country appear.
 4. Choosing what you'll use: comparison and wallet guides as list rows (hidden when empty).
-5. Latest guides.
-6. Sister line: "Into more than bitcoin? GoFullCrypto covers the wider crypto life."
+5. Latest guides. There is no sister line and no link to GoFullCrypto.
 
-**Navigation:** The path, Wallets, Comparisons, Stack, Disclosures, then "Wider crypto: GoFullCrypto". Wallets and Comparisons go to their category when it exists, otherwise to /blog.
+**Navigation:** The path, Wallets, Comparisons, Stack, Disclosures. No sister-site link. Wallets and Comparisons go to their category when it exists, otherwise to /blog.
 
 **Post page:** the TOC and the body sections are numbered with CSS counters, so heading ids don't change. The active TOC item is in the link colour and underlined. The category link above the title reads "Stage N of the path: {stage}" when the category maps to a stage.
 
@@ -146,7 +151,7 @@ Orange alone is about 2:1 against paper, so the Bitcoin focus ring is 2px of ora
 ## Shared structure
 
 - **Header:** solid paper, 60px, sticky, bottom rule, no blur. Below `lg` the links fold into a native `<details>` menu.
-- **Footer:** ink background, paper text. One sentence, one row of links (Guides, Disclosures, RSS, llms.txt, sister site), then the © line.
+- **Footer:** ink background, paper text. One sentence, one row of links (Guides, Disclosures, RSS, llms.txt, plus the sister site on GoFullCrypto only), then the © line. GoFullBitcoin's footer has no sister-site link.
 - **Lists:** guides appear as ruled list rows (date column, title, excerpt, category), never as card grids. On the blog index and category pages, the first row shows its cover.
 - **Post page:** breadcrumb, category link, H1, serif lede, "By {name}. Updated {date}.", cover, affiliate note, then TOC 15rem | body | rail 18rem from `xl`. Between `lg` and `xl` the page is body and rail, and below `lg` a single column. FAQ heading: "Questions people ask".
 - **Dates:** "12 March 2026" (en-CA month names, day first), always in a `<time dateTime>`.

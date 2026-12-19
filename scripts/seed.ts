@@ -184,7 +184,11 @@ interface ICategorySeed {
 interface ISiteSeed {
   siteName: string;
   siteUrl: string;
-  sisterUrl: string;
+  /**
+   * Sister site for siteSettings.relatedLink. GoFullBitcoin leaves this unset:
+   * it carries no site-wide link to GoFullCrypto (see the Bitcoin-only ethos in DESIGN.md).
+   */
+  sisterUrl?: string;
   description: string;
   cta: { heading: string; body: string; ctaLabel: string; ctaUrl: string };
   categories: ICategorySeed[];
@@ -194,6 +198,10 @@ interface ISiteSeed {
  * Per-site content. Category slugs match apps/<site>/src/lib/pillars.ts.
  * Copy follows DESIGN.md: sentence case, no em dashes, no exclamation marks,
  * none of the banned words, and GoFullBitcoin copy talks only about bitcoin.
+ * GoFullBitcoin is pure Bitcoin-only: scarcely mention "crypto" (only "as such"
+ * when contrasting what bitcoin is not), and never link to GoFullCrypto from
+ * site-wide settings or chrome. A GoFullCrypto link may appear only transiently
+ * inside article prose when contrasting a non-Bitcoin topic.
  */
 const SITES: Record<TSite, ISiteSeed> = {
   crypto: {
@@ -253,7 +261,6 @@ const SITES: Record<TSite, ISiteSeed> = {
   bitcoin: {
     siteName: 'GoFullBitcoin',
     siteUrl: 'https://gofullbitcoin.com',
-    sisterUrl: 'https://gofullcrypto.com',
     description:
       'What going all in on bitcoin looks like in Canada: buying and stacking, holding your own keys, getting paid and spending, and keeping tax records.',
     cta: {
@@ -357,7 +364,7 @@ function buildDocuments(): ISeedDocument[] {
     siteUrl: siteSeed.siteUrl,
     description: siteSeed.description,
     publisher: 'PalweFrancis Co. Inc.',
-    relatedLink: [siteSeed.sisterUrl],
+    ...(siteSeed.sisterUrl ? { relatedLink: [siteSeed.sisterUrl] } : {}),
     defaultCountry: ref(CANADA_ID),
   };
 
@@ -392,6 +399,7 @@ function validate(documents: ISeedDocument[]): string[] {
       siteSeed.description,
     ]);
     if (/crypto/i.test(copy)) problems.push('GoFullBitcoin copy mentions crypto');
+    if (/gofullcrypto/i.test(text)) problems.push('GoFullBitcoin seed links to GoFullCrypto');
   }
   return problems;
 }
