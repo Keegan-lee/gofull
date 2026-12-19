@@ -8,8 +8,8 @@
     "build": "turbo build",
     "build:crypto": "./scripts/with-doppler-env.sh crypto -- pnpm --filter gofullcrypto build",
     "build:bitcoin": "./scripts/with-doppler-env.sh bitcoin -- pnpm --filter gofullbitcoin build",
-    "seed:crypto": "./scripts/with-doppler-env.sh crypto -- pnpm exec tsx scripts/seed.ts",
-    "seed:bitcoin": "./scripts/with-doppler-env.sh bitcoin -- pnpm exec tsx scripts/seed.ts",
+    "seed:crypto": "./scripts/with-doppler-env.sh crypto -- pnpm exec tsx scripts/seed.ts --site crypto",
+    "seed:bitcoin": "./scripts/with-doppler-env.sh bitcoin -- pnpm exec tsx scripts/seed.ts --site bitcoin",
     "lint": "turbo lint",
     "typecheck": "turbo typecheck",
     "clean": "turbo clean"
