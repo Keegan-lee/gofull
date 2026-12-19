@@ -247,7 +247,7 @@ The home page partner stack (`selectStackPartners`) shows partners set up for th
 - Sister-site component and contextual links between GoFullCrypto and GoFullBitcoin.
 - Organization JSON-LD `sameAs` / `relatedLink`.
 - GoFullCrypto Bitcoin posts link to deeper GoFullBitcoin guides.
-- GoFullBitcoin links to GoFullCrypto only for non-promotional content (tax/general guides).
+- GoFullBitcoin is Bitcoin-only: no GoFullCrypto link in its header, footer, homepage or `llms.txt`. It mentions "crypto" scarcely, only "as such" when explaining what bitcoin is not, and links to GoFullCrypto only transiently inside article prose for that kind of contrast. See `DESIGN.md`.
 
 ## Sanity Studio
 

@@ -10,8 +10,8 @@ interface ISiteHeaderProps {
   /** The brand lockup, e.g. Go<span>Full</span>Bitcoin. */
   wordmark: ReactNode;
   nav: INavItem[];
-  /** Plain-text link to the sister site, shown last and quieter. */
-  sister: { label: string; href: string };
+  /** Optional plain-text link to the sister site, shown last and quieter. Omit it to leave it out. */
+  sister?: { label: string; href: string };
 }
 
 /**
@@ -26,9 +26,11 @@ export function SiteHeader({ wordmark, nav, sister }: ISiteHeaderProps) {
           {item.label}
         </Link>
       ))}
-      <a href={sister.href} rel="noopener" className="link-quiet text-ink-muted">
-        {sister.label}
-      </a>
+      {sister && (
+        <a href={sister.href} rel="noopener" className="link-quiet text-ink-muted">
+          {sister.label}
+        </a>
+      )}
     </>
   );
 
@@ -64,7 +66,8 @@ interface ISiteFooterProps {
   siteName: string;
   siteUrl: string;
   publisher: string;
-  sister: { name: string; url: string };
+  /** Optional sister-site link at the end of the link row. Omit it to leave it out. */
+  sister?: { name: string; url: string };
 }
 
 /** Ink footer: one sentence, one row of links, the copyright line. */
@@ -93,11 +96,13 @@ export function SiteFooter({ siteName, siteUrl, publisher, sister }: ISiteFooter
               </a>
             </li>
           ))}
-          <li>
-            <a href={sister.url} rel="noopener" className="link-quiet">
-              {sister.name}
-            </a>
-          </li>
+          {sister && (
+            <li>
+              <a href={sister.url} rel="noopener" className="link-quiet">
+                {sister.name}
+              </a>
+            </li>
+          )}
         </ul>
         <p className="mt-12 font-ui text-sm text-paper/70">
           &copy; {new Date().getFullYear()} {publisher}

@@ -1,4 +1,4 @@
-import { SITE_NAME, SITE_URL, SITE_DESCRIPTION, SISTER_SITE } from '@/lib/constants';
+import { SITE_NAME, SITE_URL, SITE_DESCRIPTION } from '@/lib/constants';
 
 export function GET() {
   const body = `# ${SITE_NAME}
@@ -12,7 +12,6 @@ ${SITE_NAME} is a Bitcoin-only publication for Canadians and global Bitcoiners. 
 - [llms.txt](${SITE_URL}/llms.txt): this file
 - [Sitemap](${SITE_URL}/sitemap.xml): all public pages
 - [RSS Feed](${SITE_URL}/feed/blog): latest articles
-- [GoFullCrypto](${SISTER_SITE.url}): our multi-asset sister site
 
 ## Documentation & Guides
 

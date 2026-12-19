@@ -3,7 +3,6 @@ import { allCategoriesQuery } from '@gofull/blog/lib/queries';
 import { categoryHref, type IPillarCategory } from '@gofull/blog/lib/pillars';
 import { sanityFetch } from '@/lib/sanity/client';
 import { COMPARISONS_CATEGORY_SLUGS, WALLETS_CATEGORY_SLUGS } from '@/lib/pillars';
-import { SISTER_SITE } from '@/lib/constants';
 import { Wordmark } from './Wordmark';
 
 export async function SiteHeader() {
@@ -19,7 +18,6 @@ export async function SiteHeader() {
         { label: 'Stack', href: '/#stack' },
         { label: 'Disclosures', href: '/disclosures' },
       ]}
-      sister={{ label: `Wider crypto: ${SISTER_SITE.name}`, href: SISTER_SITE.url }}
     />
   );
 }
