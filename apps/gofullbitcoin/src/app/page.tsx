@@ -16,6 +16,7 @@ import { postsFor, type IPillarCategory } from '@gofull/blog/lib/pillars';
 import { toPostListItem, type IListPost } from '@gofull/blog/lib/postList';
 import { slugOf } from '@gofull/blog/lib/slug';
 import { imageFor, logoFor } from '@/lib/sanity/image';
+import { resolvePartnerLogo } from '@gofull/blog/lib/partnerLogos';
 import {
   COMPARISONS_CATEGORY_SLUGS,
   CUSTODY_RISK_LINE,
@@ -154,7 +155,7 @@ export default async function HomePage() {
             groups={STACK_GROUPS}
             countryCode={countryCode}
             bitcoinOnly
-            logoSrc={(partner) => logoFor(partner.logo)}
+            logoSrc={(partner) => resolvePartnerLogo(partner, logoFor)}
             linkLabel={(partner) =>
               partner.kind === 'exchange' ? `Buy with ${partner.name}` : `Sign up with ${partner.name}`
             }

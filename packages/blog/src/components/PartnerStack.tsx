@@ -1,4 +1,4 @@
-import Image from 'next/image';
+import { PartnerLogo } from './PartnerLogo';
 import { selectStackPartners, type IStackPartner } from '../lib/partners';
 
 export interface IPartnerGroup {
@@ -99,15 +99,7 @@ export function PartnerStack({
                   key={partner._id}
                   className="flex flex-wrap items-center gap-x-4 gap-y-3 py-4 first:pt-0 last:pb-0"
                 >
-                  {logo && (
-                    <Image
-                      src={logo}
-                      alt=""
-                      width={44}
-                      height={44}
-                      className="size-11 shrink-0 rounded-control border border-rule bg-surface object-contain"
-                    />
-                  )}
+                  <PartnerLogo src={logo} name={partner.name} size={44} />
                   <div className="min-w-0 flex-1 basis-40">
                     <p className="font-display text-lg font-bold leading-tight text-ink">{partner.name}</p>
                     <p className="mt-0.5 font-ui text-sm text-ink-muted">
