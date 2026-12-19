@@ -1,5 +1,5 @@
 import Image from 'next/image';
-import { filterStackPartners, type IStackPartner } from '../lib/partners';
+import { selectStackPartners, type IStackPartner } from '../lib/partners';
 
 export interface IPartnerGroup {
   /** Partner `kind` value from Sanity, e.g. "exchange". */
@@ -11,7 +11,7 @@ export interface IPartnerGroup {
 interface IPartnerStackProps {
   partners: IStackPartner[];
   groups: IPartnerGroup[];
-  /** From resolveCountryCode(); partners must list this country. */
+  /** From resolveCountryCode(). Partners set up for this country come first; see selectStackPartners. */
   countryCode: string;
   /** GoFullBitcoin: only partners with bitcoinOnly === true. */
   bitcoinOnly?: boolean;
@@ -37,6 +37,24 @@ const KIND_LABELS: Record<string, string> = {
 const OTHER_GROUP = 'Other tools';
 
 /**
+ * Honest availability label for a row: "Global", or the countries the partner
+ * is set up for (listed countries plus enabled country overrides).
+ */
+export function partnerAvailabilityLabel(partner: IStackPartner): string | null {
+  if (partner.globalAvailable === true) return 'Global';
+  const names: string[] = [];
+  const add = (label?: string | null) => {
+    const value = label?.trim();
+    if (value && !names.includes(value)) names.push(value);
+  };
+  for (const c of partner.countries ?? []) add(c?.name ?? c?.code);
+  for (const o of partner.countryOverrides ?? []) {
+    if (o && o.enabled !== false) add(o.countryName ?? o.countryCode);
+  }
+  return names.length > 0 ? names.join(', ') : null;
+}
+
+/**
  * Partner rows grouped by job. Renders nothing when no partner qualifies.
  * Links always go through /go/{slug}; the affiliate URL itself is never rendered.
  */
@@ -50,7 +68,7 @@ export function PartnerStack({
   groupHeading: GroupHeading = 'h3',
   className = '',
 }: IPartnerStackProps) {
-  const eligible = filterStackPartners(partners, { countryCode, bitcoinOnly });
+  const { partners: eligible, scope } = selectStackPartners(partners, { countryCode, bitcoinOnly });
   if (eligible.length === 0) return null;
 
   const knownKinds = new Set(groups.map((g) => g.kind));
@@ -61,6 +79,12 @@ export function PartnerStack({
 
   return (
     <div className={`border-t border-ink ${className}`}>
+      {scope !== 'country' && (
+        <p className="border-b border-rule py-4 font-ui text-[15px] text-ink-muted">
+          We haven&rsquo;t picked services for your country yet. These are the ones we recommend in the
+          meantime. Each one lists where it is set up, so check that it serves you before you sign up.
+        </p>
+      )}
       {sections.map((section) => (
         <div
           key={section.label}
@@ -88,6 +112,11 @@ export function PartnerStack({
                     <p className="font-display text-lg font-bold leading-tight text-ink">{partner.name}</p>
                     <p className="mt-0.5 font-ui text-sm text-ink-muted">
                       {KIND_LABELS[partner.kind ?? ''] ?? partner.kind ?? 'Service'}
+                      {partnerAvailabilityLabel(partner) && (
+                        <>
+                          {' '}&middot; {partnerAvailabilityLabel(partner)}
+                        </>
+                      )}
                     </p>
                   </div>
                   <div className="flex flex-col gap-0.5 font-ui sm:items-end">

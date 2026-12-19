@@ -130,13 +130,13 @@ SANITY_API_WRITE_TOKEN=<token> pnpm exec tsx scripts/seed.ts --site bitcoin --pr
 
 ### Seeded Partners (Canada)
 
-| Partner | Kind | Affiliate URL | Bitcoin-only |
-|---|---|---|---|
-| Shakepay | Exchange | `https://shakepay.me/r/YDI307F` | No |
-| Bull Bitcoin | Exchange | none yet (left blank, hidden until a real link exists) | Yes |
-| BitBox | Hardware wallet | `https://shiftcrypto.ch/bitbox02/?ref=WPrBlYP2lk` | No |
-| Bitkey | Hardware wallet | none yet (left blank, hidden until a real link exists) | Yes |
-| Koinly | Tax software | `https://koinly.io/?via=55587D0B` | No |
+| Partner | Kind | Affiliate URL | Bitcoin-only | Global |
+|---|---|---|---|---|
+| Shakepay | Exchange | `https://shakepay.me/r/YDI307F` | No | No |
+| Bull Bitcoin | Exchange | none yet (left blank, hidden until a real link exists) | Yes | No |
+| BitBox | Hardware wallet | `https://shiftcrypto.ch/bitbox02/?ref=WPrBlYP2lk` | No | Yes |
+| Bitkey | Hardware wallet | none yet (left blank, hidden until a real link exists) | Yes | No |
+| Koinly | Tax software | `https://koinly.io/?via=55587D0B` | No | Yes |
 
 ### Seeded Categories
 
@@ -215,7 +215,30 @@ All CTAs are Sanity-driven (no hardcoded copy). Resolution chain:
 ### Countries & Affiliates
 
 - **Country resolution:** `post.primaryCountry` → URL prefix → `gf_country` cookie override → `x-vercel-ip-country` header → `CA`. `/go/[partner]` and the home page stack use the cookie, then the header, then `CA`.
-- **Partner redirect:** `/go/[partner]` 302-redirects to the partner's affiliate URL. It returns 404 when the partner is missing, has no affiliate URL, has a blank URL, still has a `TODO_PLACEHOLDER` URL, or has a URL that is not absolute `https://`. It also returns 404 when the partner lists countries and the visitor's country is not one of them, and on GoFullBitcoin when the partner is not marked `bitcoinOnly`.
+- **Partner redirect:** `/go/[partner]` 302-redirects to the partner's affiliate URL for the visitor's country. It returns 404 only when the partner is missing, has no usable URL (missing, blank, `TODO_PLACEHOLDER`, or not absolute `https://`), is switched off for the visitor's country by a country override, or (on GoFullBitcoin) is not marked `bitcoinOnly`. Visitors from countries that are not mapped yet still redirect.
+
+#### Country-by-country partners
+
+Partners are rolled out one country at a time. Each `partner` document has:
+
+| Field | Meaning |
+|---|---|
+| `affiliateUrl` | Default affiliate link, used when the visitor's country has no override. |
+| `countries` | Countries this partner is set up for with the default link (currently Canada). |
+| `globalAvailable` | True when the partner serves visitors worldwide, e.g. hardware wallets or global tax tools. |
+| `countryOverrides[]` | Per-country settings: `country` (reference), optional `affiliateUrl` for that country, `enabled` (default true; false hides the partner and 404s its `/go` link there), and an internal `note`. |
+
+To add a country: create its `country` document, then for each partner you want there either add it to `countries` (if the default link is right for that country) or add a `countryOverrides` entry with that country's affiliate link. Use `enabled: false` to keep a partner out of a country.
+
+`/go/[partner]` picks the link in this order (`resolveGoRedirect` in `packages/blog/src/lib/partners.ts`):
+
+1. A country override for the visitor's country: 404 if `enabled` is false, otherwise its URL if usable (`country-override`).
+2. The default `affiliateUrl`, if usable. The match is `country` when the partner lists the visitor's country, `global` when it is `globalAvailable`, otherwise `fallback`.
+3. Otherwise 404.
+
+The redirect sends `X-Track-Event: outbound:<slug>;match=<matchType>;country=<CC>`.
+
+The home page partner stack (`selectStackPartners`) shows partners set up for the visitor's country plus global partners. When no partner is set up for the visitor's country yet, it shows global partners plus the default-market (Canada) partners, with a note that says so. Each row lists "Global" or the countries the partner is set up for, so a fallback row never claims to serve the visitor's country.
 - **Affiliate disclosure:** Automatic on posts with `partnerLinks`.
 - **Disclosures page:** Financial/not-advice disclaimer at `/disclosures`.
 

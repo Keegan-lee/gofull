@@ -99,8 +99,11 @@ export const defaultCtaQuery = groq`*[_type == "cta" && !(_id in path("drafts.**
 }`;
 
 export const partnerBySlugQuery = groq`*[_type == "partner" && !(_id in path("drafts.**")) && slug.current == $slug][0] {
-  _id, name, "slug": slug.current, kind, affiliateUrl, bitcoinOnly, disclosureText,
-  "countries": countries[]->{ _id, name, code }
+  _id, name, "slug": slug.current, kind, affiliateUrl, bitcoinOnly, globalAvailable, disclosureText,
+  "countries": countries[]->{ _id, name, code },
+  "countryOverrides": countryOverrides[]{
+    enabled, affiliateUrl, note, "countryCode": country->code, "countryName": country->name
+  }
 }`;
 
 /** Tag counts for determining noindex threshold. */
@@ -132,6 +135,10 @@ export const sitemapAuthorsQuery = groq`*[_type == "author" && !(_id in path("dr
 }`;
 
 export const allPartnersQuery = groq`*[_type == "partner" && !(_id in path("drafts.**"))] | order(name asc) {
-  _id, name, "slug": slug.current, kind, affiliateUrl, bitcoinOnly, disclosureText,
-  "countries": countries[]->{ _id, name, code }, logo
+  _id, name, "slug": slug.current, kind, affiliateUrl, bitcoinOnly, globalAvailable, disclosureText,
+  "countries": countries[]->{ _id, name, code },
+  "countryOverrides": countryOverrides[]{
+    enabled, affiliateUrl, note, "countryCode": country->code, "countryName": country->name
+  },
+  logo
 }`;

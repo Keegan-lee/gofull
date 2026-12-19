@@ -7,8 +7,13 @@ import { resolveGoRedirect, type IGoPartner } from '@gofull/blog/lib/partners';
 
 /**
  * /go/[partner] redirect route.
- * 302 to the partner's affiliate URL when the partner is eligible for this
- * site and the visitor's country; otherwise 404.
+ * 302 to the partner's affiliate URL for the visitor's country: a country
+ * override URL when one exists, otherwise the default URL. Visitors from
+ * countries that are not mapped yet still redirect (matchType "fallback").
+ * 404 when the partner is missing, has no usable https URL, is switched off
+ * for the visitor's country, or (on GoFullBitcoin) is not bitcoinOnly.
+ *
+ * X-Track-Event: outbound:<slug>;match=<matchType>;country=<CC>
  */
 export async function GET(
   _request: Request,
@@ -33,13 +38,13 @@ export async function GET(
     headers: await headers(),
   });
 
-  const target = resolveGoRedirect(partner, { countryCode });
-  if (!target) return notFound();
+  const resolved = resolveGoRedirect(partner, { countryCode });
+  if (!resolved) return notFound();
 
-  return NextResponse.redirect(target, {
+  return NextResponse.redirect(resolved.url, {
     status: 302,
     headers: {
-      'X-Track-Event': `outbound:${slug}`,
+      'X-Track-Event': `outbound:${slug};match=${resolved.matchType};country=${resolved.country}`,
       'Cache-Control': 'private, no-cache',
     },
   });
