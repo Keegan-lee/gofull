@@ -30,6 +30,8 @@ import { PostBody } from '@/components/Blog/PostBody';
 import { imageFor, logoFor } from '@/lib/sanity/image';
 import { RISK_LINE, areaForCategory } from '@/lib/pillars';
 import { SITE_NAME, SITE_URL, PUBLISHER } from '@/lib/constants';
+import { buildPageMetadata, buildPostMetadata } from '@gofull/blog/lib/metadata';
+import { BRAND } from '@/lib/brand';
 import {
   resolvePartnerLogo,
   partnerSlugFromGoUrl,
@@ -50,36 +52,15 @@ export async function generateMetadata({ params }: IPageProps): Promise<Metadata
   if (RESERVED_SLUGS.includes(slug)) return { title: 'Not found' };
 
   const post = await sanityFetch<IPost | null>(postBySlugQuery, { slug });
-  if (post) {
-    const title = post.seo?.metaTitle || post.title;
-    const description = post.seo?.metaDescription || post.excerpt;
-    return {
-      title,
-      description,
-      openGraph: {
-        title,
-        description,
-        url: `${SITE_URL}/blog/${slug}`,
-        type: 'article',
-        publishedTime: post.publishedAt,
-        modifiedTime: post.lastReviewed || post.publishedAt,
-        section: post.category?.title,
-      },
-      twitter: { title, description },
-    };
-  }
+  if (post) return buildPostMetadata(BRAND, { ...post, slug });
 
   const category = await sanityFetch<ICategory | null>(categoryBySlugQuery, { slug });
   if (category) {
-    return {
+    return buildPageMetadata(BRAND, {
       title: category.seo?.metaTitle || category.title,
       description: category.seo?.metaDescription || category.description,
-      openGraph: {
-        title: `${category.title} | ${SITE_NAME}`,
-        description: category.description,
-        url: `${SITE_URL}/blog/${slug}`,
-      },
-    };
+      path: '/blog/' + slug,
+    });
   }
 
   return { title: 'Not found' };

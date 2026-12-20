@@ -2,17 +2,16 @@ import type { Metadata } from 'next';
 import { sanityFetch } from '@/lib/sanity/client';
 import { allPartnersQuery } from '@gofull/blog/lib/queries';
 import type { IStackPartner } from '@gofull/blog/lib/partners';
-import { SITE_NAME, SITE_URL, PUBLISHER } from '@/lib/constants';
+import { buildPageMetadata } from '@gofull/blog/lib/metadata';
+import { BRAND } from '@/lib/brand';
+import { SITE_NAME, PUBLISHER } from '@/lib/constants';
 
-export const metadata: Metadata = {
+
+export const metadata: Metadata = buildPageMetadata(BRAND, {
   title: 'Disclosures',
   description: `Affiliate disclosures and financial disclaimers for ${SITE_NAME}.`,
-  openGraph: {
-    title: `Disclosures | ${SITE_NAME}`,
-    description: `Affiliate disclosures and financial disclaimers for ${SITE_NAME}.`,
-    url: `${SITE_URL}/disclosures`,
-  },
-};
+  path: '/disclosures',
+});
 
 const h2 = 'mt-14 font-display text-[1.75rem] font-bold leading-tight text-ink';
 const para = 'mt-4 font-serif text-lg leading-[1.65] text-ink';

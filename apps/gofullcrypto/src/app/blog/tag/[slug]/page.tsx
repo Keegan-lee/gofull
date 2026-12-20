@@ -2,8 +2,10 @@ import type { Metadata } from 'next';
 import { sanityFetch } from '@/lib/sanity/client';
 import { postsByTag } from '@gofull/blog/lib/queries';
 import { PostList } from '@gofull/blog/components';
+import { buildPageMetadata } from '@gofull/blog/lib/metadata';
+import { BRAND } from '@/lib/brand';
 import { toPostListItem, type IListPost } from '@gofull/blog/lib/postList';
-import { SITE_NAME, SITE_URL, TAG_INDEX_THRESHOLD } from '@/lib/constants';
+import { SITE_NAME, TAG_INDEX_THRESHOLD } from '@/lib/constants';
 
 interface ITagPageProps {
   params: Promise<{ slug: string }>;
@@ -15,16 +17,12 @@ export async function generateMetadata({ params }: ITagPageProps): Promise<Metad
   const posts = await sanityFetch<IListPost[]>(postsByTag, { tag }).catch(() => []);
   const noindex = posts.length < TAG_INDEX_THRESHOLD;
 
-  return {
-    title: `#${tag}`,
-    description: `Guides tagged "${tag}" on ${SITE_NAME}.`,
+  return buildPageMetadata(BRAND, {
+    title: '#' + tag,
+    description: 'Guides tagged "' + tag + '" on ' + SITE_NAME + '.',
+    path: '/blog/tag/' + slug,
     robots: noindex ? { index: false, follow: true } : undefined,
-    openGraph: {
-      title: `#${tag} | ${SITE_NAME}`,
-      description: `Guides tagged "${tag}".`,
-      url: `${SITE_URL}/blog/tag/${slug}`,
-    },
-  };
+  });
 }
 
 export default async function TagPage({ params }: ITagPageProps) {

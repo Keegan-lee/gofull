@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { Bricolage_Grotesque, Source_Serif_4 } from 'next/font/google';
-import { SITE_NAME, SITE_URL, SITE_DESCRIPTION } from '@/lib/constants';
+import { buildRootMetadata } from '@gofull/blog/lib/metadata';
+import { BRAND } from '@/lib/brand';
 import { SiteHeader } from '@/components/Shell/SiteHeader';
 import { SiteFooter } from '@/components/Shell/SiteFooter';
 import './globals.css';
@@ -20,27 +21,7 @@ const sourceSerif = Source_Serif_4({
   display: 'swap',
 });
 
-export const metadata: Metadata = {
-  title: {
-    default: SITE_NAME,
-    template: `%s | ${SITE_NAME}`,
-  },
-  description: SITE_DESCRIPTION,
-  metadataBase: new URL(SITE_URL),
-  openGraph: {
-    type: 'website',
-    siteName: SITE_NAME,
-    locale: 'en_CA',
-  },
-  twitter: { card: 'summary_large_image' },
-  alternates: {
-    types: { 'text/plain': '/llms.txt' },
-  },
-  robots: {
-    index: true,
-    follow: true,
-  },
-};
+export const metadata: Metadata = buildRootMetadata(BRAND);
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

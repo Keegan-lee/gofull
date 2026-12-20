@@ -6,24 +6,18 @@ import { PostList } from '@gofull/blog/components';
 import { slugOf } from '@gofull/blog/lib/slug';
 import { toPostListItem, type IListPost } from '@gofull/blog/lib/postList';
 import { imageFor } from '@/lib/sanity/image';
-import { SITE_NAME, SITE_URL } from '@/lib/constants';
+import { buildPageMetadata } from '@gofull/blog/lib/metadata';
+import { BRAND } from '@/lib/brand';
+import { SITE_NAME } from '@/lib/constants';
 import type { ICategory } from '@gofull/blog/types';
 
 const DESCRIPTION = `Bitcoin guides from ${SITE_NAME}: buying and stacking, self-custody and wallets, getting paid and spending, and tax records in Canada.`;
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata(BRAND, {
   title: 'Blog',
   description: DESCRIPTION,
-  openGraph: {
-    title: `Blog | ${SITE_NAME}`,
-    description: DESCRIPTION,
-    url: `${SITE_URL}/blog`,
-  },
-  twitter: {
-    title: `Blog | ${SITE_NAME}`,
-    description: DESCRIPTION,
-  },
-};
+  path: '/blog',
+});
 
 export default async function BlogIndexPage() {
   const [posts, categories] = await Promise.all([

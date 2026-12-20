@@ -1,36 +1,72 @@
+import { sanityFetch } from '@/lib/sanity/client';
+import { allLivePostsQuery, sitemapCategoriesQuery } from '@gofull/blog/lib/queries';
+import { buildLlmsTxt, type ILlmsSection } from '@gofull/blog/lib/llms';
+import { TEXT_HEADERS } from '@gofull/blog/lib/sitemap';
 import { SITE_NAME, SITE_URL, SITE_DESCRIPTION } from '@/lib/constants';
+import { PATH_STAGES } from '@/lib/pillars';
+import type { IListPost } from '@gofull/blog/lib/postList';
+import { slugOf } from '@gofull/blog/lib/slug';
 
-export function GET() {
-  const body = `# ${SITE_NAME}
+export const revalidate = 3600;
 
-> ${SITE_DESCRIPTION}
+interface ILlmsCategory {
+  slug: string;
+  postCount: number;
+}
 
-${SITE_NAME} is a Bitcoin-only publication for Canadians and global Bitcoiners. We cover self-custody, hardware wallets, Lightning Network, Bitcoin-only exchanges and sovereign money philosophy. We do not cover altcoins.
+/** Links a pillar to its first category that has live guides, if any. */
+function categoryPath(categories: ILlmsCategory[], slugs: readonly string[]): string | null {
+  const match = slugs.find((slug) => categories.some((c) => c.slug === slug && c.postCount > 0));
+  return match ? '/blog/' + match : null;
+}
 
-## AI & Discovery
+/** llms.txt standard (llmstxt.org): see packages/blog/src/lib/llms.ts. */
+export async function GET() {
+  const [posts, categories] = await Promise.all([
+    sanityFetch<IListPost[]>(allLivePostsQuery).catch(() => [] as IListPost[]),
+    sanityFetch<ILlmsCategory[]>(sitemapCategoriesQuery).catch(() => [] as ILlmsCategory[]),
+  ]);
 
-- [llms.txt](${SITE_URL}/llms.txt): this file
-- [Sitemap](${SITE_URL}/sitemap.xml): all public pages
-- [RSS Feed](${SITE_URL}/feed/blog): latest articles
 
-## Documentation & Guides
-
-- [Blog](${SITE_URL}/blog): Bitcoin guides, wallet reviews, and philosophy
-- [Disclosures](${SITE_URL}/disclosures): affiliate and financial disclaimers
-
-## For Bitcoin Beginners
-
-- [Blog](${SITE_URL}/blog): start here for guides on buying, storing, and understanding Bitcoin
-
-## For Experienced Bitcoiners
-
-- [Blog](${SITE_URL}/blog): advanced self-custody, Lightning, multisig, and sovereignty guides
-`;
-
-  return new Response(body, {
-    headers: {
-      'Content-Type': 'text/plain; charset=utf-8',
-      'Cache-Control': 'public, max-age=3600, s-maxage=86400',
+  const sections: ILlmsSection[] = [
+    {
+      heading: 'The path to living on a bitcoin standard',
+      links: PATH_STAGES.map((stage) => ({
+        title: 'Stage ' + stage.number + ', ' + stage.name,
+        path: categoryPath(categories, stage.categorySlugs) ?? '/blog',
+        description: stage.description,
+      })),
     },
+  ];
+
+  const body_ = buildLlmsTxt({
+    siteName: SITE_NAME,
+    siteUrl: SITE_URL,
+    summary: SITE_DESCRIPTION,
+    details: [
+      SITE_NAME +
+        ' is a Bitcoin-only publication for Canadians and global readers. Our guides cover buying and stacking bitcoin, holding your own keys, getting paid and spending, and keeping tax records. We do not cover altcoins.',
+    ],
+    sections: [
+      {
+        heading: 'Main pages',
+        links: [
+          { title: 'Home', path: '/', description: SITE_DESCRIPTION },
+          { title: 'All guides', path: '/blog', description: 'every published guide' },
+        ],
+      },
+      ...sections,
+    ],
+    posts: posts.map((post) => ({
+      slug: slugOf(post.slug),
+      title: post.title,
+      excerpt: post.excerpt ?? undefined,
+      categoryTitle: post.category?.title ?? undefined,
+    })),
+    policies: [
+      { title: 'Disclosures', path: '/disclosures', description: 'affiliate disclosures and financial disclaimers' },
+    ],
   });
+
+  return new Response(body_, { headers: TEXT_HEADERS });
 }

@@ -6,6 +6,8 @@ import { buildAuthorJsonLd } from '@gofull/blog/lib/jsonLd';
 import { JsonLdScript, PostList } from '@gofull/blog/components';
 import { toPostListItem, type IListPost } from '@gofull/blog/lib/postList';
 import { SITE_NAME, SITE_URL, PUBLISHER } from '@/lib/constants';
+import { buildPageMetadata } from '@gofull/blog/lib/metadata';
+import { BRAND } from '@/lib/brand';
 import type { IAuthor, ISiteSettings } from '@gofull/blog/types';
 
 interface IAuthorPageProps {
@@ -17,10 +19,11 @@ export async function generateMetadata({ params }: IAuthorPageProps): Promise<Me
   const author = await sanityFetch<IAuthor | null>(authorBySlugQuery, { slug });
   if (!author) return { title: 'Not found' };
 
-  return {
+  return buildPageMetadata(BRAND, {
     title: author.name,
-    description: author.bio || `Articles by ${author.name}`,
-  };
+    description: author.bio || 'Articles by ' + author.name,
+    path: '/blog/authors/' + slug,
+  });
 }
 
 export default async function AuthorPage({ params }: IAuthorPageProps) {

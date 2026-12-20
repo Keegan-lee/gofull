@@ -8,11 +8,17 @@ interface IOrganizationLd {
   sameAs?: string[];
 }
 
+/** Stable absolute URL of the site's brand logo lockup (public/brand/logo.png). */
+export function brandLogoUrl(siteUrl: string): string {
+  return siteUrl.replace(/\/$/, '') + '/brand/logo.png';
+}
+
 function buildOrganization(settings: ISiteSettings): IOrganizationLd {
   return {
     '@type': 'Organization',
     name: settings.publisher || settings.siteName,
     url: settings.siteUrl,
+    logo: brandLogoUrl(settings.siteUrl),
     ...(settings.sameAs?.length ? { sameAs: settings.sameAs } : {}),
   };
 }
@@ -91,6 +97,7 @@ export function buildOrganizationJsonLd(settings: ISiteSettings) {
     '@type': 'Organization',
     name: settings.publisher || settings.siteName,
     url: settings.siteUrl,
+    logo: brandLogoUrl(settings.siteUrl),
     ...(settings.sameAs?.length ? { sameAs: settings.sameAs } : {}),
   };
 }
