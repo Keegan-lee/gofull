@@ -1,0 +1,204 @@
+/**
+ * Verifies the brand, social card, sitemap and llms.txt standards for both sites.
+ * Run with: pnpm verify:seo
+ *
+ * Checks source files only (no network), so it runs in CI and before every PR.
+ */
+import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
+import { join, relative, resolve } from 'node:path';
+import { buildSitemapEntries, buildRobotsTxt } from '../packages/blog/src/lib/sitemap';
+import { buildLlmsTxt, validateLlmsTxt } from '../packages/blog/src/lib/llms';
+import { buildPageMetadata, buildPostMetadata, buildRootMetadata } from '../packages/blog/src/lib/metadata';
+
+const root = resolve(__dirname, '..');
+const failures: string[] = [];
+const notes: string[] = [];
+
+function check(condition: unknown, message: string) {
+  if (!condition) failures.push(message);
+}
+
+const sites = [
+  { app: 'gofullcrypto', name: 'GoFullCrypto', url: 'https://gofullcrypto.com', bitcoinOnly: false },
+  { app: 'gofullbitcoin', name: 'GoFullBitcoin', url: 'https://gofullbitcoin.com', bitcoinOnly: true },
+];
+
+const IMAGE_EXT = ['tsx', 'ts', 'png', 'jpg', 'jpeg'];
+function hasImageFile(dir: string, kind: 'opengraph-image' | 'twitter-image') {
+  return IMAGE_EXT.some((ext) => existsSync(join(dir, kind + '.' + ext)));
+}
+
+function pageDirs(dir: string, out: string[] = []) {
+  for (const entry of readdirSync(dir)) {
+    const full = join(dir, entry);
+    if (statSync(full).isDirectory()) pageDirs(full, out);
+    else if (entry === 'page.tsx' || entry === 'page.ts') out.push(dir);
+  }
+  return out;
+}
+
+function pngSize(path: string): { width: number; height: number } | null {
+  const buf = readFileSync(path);
+  if (buf.length < 24 || buf.toString('ascii', 1, 4) !== 'PNG') return null;
+  return { width: buf.readUInt32BE(16), height: buf.readUInt32BE(20) };
+}
+
+function icoSizes(path: string): number[] {
+  const buf = readFileSync(path);
+  const count = buf.readUInt16LE(4);
+  return Array.from({ length: count }, (_, i) => buf.readUInt8(6 + 16 * i) || 256);
+}
+
+for (const site of sites) {
+  const appDir = join(root, 'apps', site.app);
+  const src = join(appDir, 'src', 'app');
+  const label = site.app + ': ';
+
+  // 1. Brand, favicon and app icon files.
+  const required: Array<[string, [number, number] | null]> = [
+    ['src/app/icon.svg', null],
+    ['src/app/icon.png', [512, 512]],
+    ['src/app/apple-icon.png', [180, 180]],
+    ['src/app/favicon.ico', null],
+    ['src/app/manifest.ts', null],
+    ['public/brand/mark.svg', null],
+    ['public/brand/logo.png', null],
+    ['public/brand/icon-192.png', [192, 192]],
+    ['public/brand/icon-512.png', [512, 512]],
+    ['public/icons/icon-192.png', [192, 192]],
+    ['public/icons/icon-512.png', [512, 512]],
+    ['src/components/Shell/BrandMark.tsx', null],
+  ];
+  for (const [file, size] of required) {
+    const path = join(appDir, file);
+    check(existsSync(path), label + 'missing ' + file);
+    if (size && existsSync(path)) {
+      const actual = pngSize(path);
+      check(actual && actual.width === size[0] && actual.height === size[1], label + file + ' must be ' + size.join('x'));
+    }
+  }
+  if (existsSync(join(src, 'favicon.ico'))) {
+    const sizes = icoSizes(join(src, 'favicon.ico'));
+    check(sizes.includes(16) && sizes.includes(32), label + 'favicon.ico must contain 16x16 and 32x32');
+  }
+  const mark = existsSync(join(appDir, 'src/components/Shell/BrandMark.tsx'))
+    ? readFileSync(join(appDir, 'src/components/Shell/BrandMark.tsx'), 'utf8')
+    : '';
+  const wordmark = readFileSync(join(appDir, 'src/components/Shell/Wordmark.tsx'), 'utf8');
+  check(wordmark.includes('BrandMark'), label + 'Wordmark must render BrandMark');
+  check(mark.length > 0, label + 'BrandMark missing');
+
+  // 2. Social card coverage: every page segment ships its own OG and Twitter image.
+  check(hasImageFile(src, 'opengraph-image'), label + 'root opengraph-image missing');
+  check(hasImageFile(src, 'twitter-image'), label + 'root twitter-image missing');
+  check(existsSync(join(src, 'og', 'default.png', 'route.tsx')), label + 'missing /og/default.png route');
+  for (const dir of pageDirs(src)) {
+    const route = '/' + relative(src, dir);
+    if (route.startsWith('/studio')) continue;
+    check(hasImageFile(dir, 'opengraph-image'), label + route + ' has no opengraph-image file');
+    check(hasImageFile(dir, 'twitter-image'), label + route + ' has no twitter-image file');
+  }
+
+  // Pages must not set openGraph/twitter images by hand in a way that drops the card,
+  // and must not hand-roll openGraph objects outside the shared builders.
+  for (const dir of pageDirs(src)) {
+    const route = '/' + relative(src, dir);
+    if (route.startsWith('/studio')) continue;
+    const page = readFileSync(join(dir, 'page.tsx'), 'utf8');
+    if (/openGraph:\s*{/.test(page)) {
+      failures.push(label + route + ' hand-rolls openGraph; use buildPageMetadata/buildPostMetadata or omit metadata');
+    }
+  }
+
+  const layout = readFileSync(join(src, 'layout.tsx'), 'utf8');
+  check(layout.includes('buildRootMetadata'), label + 'layout.tsx must use buildRootMetadata');
+
+  // 3. Sitemap, robots and llms.txt routes use the shared builders.
+  check(readFileSync(join(src, 'sitemap.ts'), 'utf8').includes('buildSitemapEntries'), label + 'sitemap.ts must use buildSitemapEntries');
+  check(readFileSync(join(src, 'robots.txt', 'route.ts'), 'utf8').includes('buildRobotsTxt'), label + 'robots route must use buildRobotsTxt');
+  const llmsRoute = readFileSync(join(src, 'llms.txt', 'route.ts'), 'utf8');
+  check(llmsRoute.includes('buildLlmsTxt'), label + 'llms.txt route must use buildLlmsTxt');
+
+  // 4. Bitcoin-only purity for GoFullBitcoin chrome, metadata, social cards and llms.txt.
+  if (site.bitcoinOnly) {
+    const files = [
+      'src/app/llms.txt/route.ts',
+      'src/app/robots.txt/route.ts',
+      'src/app/layout.tsx',
+      'src/app/manifest.ts',
+      'src/lib/brand.ts',
+      'src/og/default-card.tsx',
+      'src/og/guides-card.tsx',
+      'src/og/disclosures-card.tsx',
+      'src/og/blog-card.tsx',
+      'src/components/Shell/Wordmark.tsx',
+      'src/components/Shell/BrandMark.tsx',
+      'public/brand/mark.svg',
+      'src/app/icon.svg',
+    ];
+    for (const file of files) {
+      const path = join(appDir, file);
+      if (!existsSync(path)) continue;
+      const text = readFileSync(path, 'utf8');
+      check(!/gofullcrypto/i.test(text), label + file + ' references GoFullCrypto');
+      check(!/crypto/i.test(text.replace(/GoFullBitcoin/g, '')), label + file + ' mentions "crypto"');
+    }
+  }
+  for (const file of ['public/brand/mark.svg', 'src/app/icon.svg']) {
+    check(!/coinkite|coldcard/i.test(readFileSync(join(appDir, file), 'utf8')), label + file + ' mentions CoinKite');
+  }
+}
+
+// 5. Builder behaviour.
+const brand = { name: 'GoFullCrypto', url: 'https://gofullcrypto.com', description: 'Desc', publisher: 'Pub' };
+const sitemap = buildSitemapEntries({
+  siteUrl: brand.url,
+  posts: [{ slug: 'a-guide', publishedAt: '2026-01-01', _updatedAt: '2026-02-01T00:00:00Z' }],
+  categories: [
+    { slug: 'wallets', postCount: 2 },
+    { slug: 'empty', postCount: 0 },
+  ],
+  authors: [{ slug: 'keegan-francis', postCount: 1 }],
+});
+const urls = sitemap.map((e) => e.url);
+for (const expected of ['/', '/blog', '/disclosures', '/blog/a-guide', '/blog/wallets', '/blog/authors/keegan-francis', '/feed/blog']) {
+  check(urls.includes(brand.url + expected), 'sitemap builder missing ' + expected);
+}
+check(!urls.includes(brand.url + '/blog/empty'), 'sitemap builder includes an empty category');
+check(!urls.some((u) => /\/(go|studio|api)(\/|$)/.test(new URL(u).pathname)), 'sitemap builder includes /go, /studio or /api');
+check(sitemap.find((e) => e.url === brand.url + '/blog/a-guide')?.lastModified === '2026-02-01T00:00:00Z', 'sitemap lastModified should use the newest date');
+
+const robots = buildRobotsTxt(brand);
+check(robots.includes('Sitemap: https://gofullcrypto.com/sitemap.xml'), 'robots.txt must point at the sitemap');
+check(robots.includes('Disallow: /studio') && robots.includes('Disallow: /go/'), 'robots.txt must disallow /studio and /go/');
+
+const llms = buildLlmsTxt({
+  siteName: 'GoFullBitcoin',
+  siteUrl: 'https://gofullbitcoin.com',
+  summary: 'Summary.',
+  posts: [{ slug: 'how-to-buy-bitcoins-in-canada', title: 'How to buy bitcoin in Canada', excerpt: 'Guide.', categoryTitle: 'Start' }],
+  policies: [{ title: 'Disclosures', path: '/disclosures' }],
+});
+for (const problem of validateLlmsTxt(llms)) failures.push('llms builder: ' + problem);
+check(llms.includes('https://gofullbitcoin.com/blog/how-to-buy-bitcoins-in-canada'), 'llms builder missing posts');
+check(!/crypto/i.test(llms), 'llms builder output mentions crypto');
+
+const rootMeta = buildRootMetadata(brand);
+check(Boolean(rootMeta.metadataBase), 'root metadata must set metadataBase');
+const page = buildPageMetadata(brand, { title: 'Blog', description: 'D', path: '/blog' });
+check(page.alternates?.canonical === 'https://gofullcrypto.com/blog', 'page metadata canonical');
+check(page.openGraph !== null && typeof page.openGraph === 'object' && !('images' in page.openGraph), 'page metadata must leave images to the route image files');
+check(typeof page.twitter === 'object' && page.twitter !== null && (page.twitter as { card?: string }).card === 'summary_large_image', 'twitter card must be summary_large_image');
+const withImage = buildPageMetadata(brand, { title: 'X', path: '/x', image: { url: '/og/default.png', alt: 'X' } });
+const img = (withImage.openGraph as { images?: Array<{ width?: number; height?: number }> }).images?.[0];
+check(img?.width === 1200 && img?.height === 630, 'explicit social images must be 1200x630');
+const post = buildPostMetadata(brand, { slug: 'p', title: 'P', publishedAt: '2026-01-01' });
+check((post.openGraph as { type?: string }).type === 'article', 'post metadata must be og:type article');
+
+if (failures.length > 0) {
+  console.error('Standards check failed:');
+  for (const f of failures) console.error('  - ' + f);
+  process.exit(1);
+}
+for (const n of notes) console.log(n);
+console.log('Standards check passed: brand icons, OG/Twitter image coverage, sitemap, robots.txt and llms.txt.');

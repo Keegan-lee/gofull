@@ -2,6 +2,8 @@ import type { Metadata } from 'next';
 import { sanityFetch } from '@/lib/sanity/client';
 import { postsByTag } from '@gofull/blog/lib/queries';
 import { PostList } from '@gofull/blog/components';
+import { buildPageMetadata } from '@gofull/blog/lib/metadata';
+import { BRAND } from '@/lib/brand';
 import { toPostListItem, type IListPost } from '@gofull/blog/lib/postList';
 import { SITE_NAME, TAG_INDEX_THRESHOLD } from '@/lib/constants';
 
@@ -15,11 +17,12 @@ export async function generateMetadata({ params }: ITagPageProps): Promise<Metad
   const posts = await sanityFetch<IListPost[]>(postsByTag, { tag }).catch(() => []);
   const noindex = posts.length < TAG_INDEX_THRESHOLD;
 
-  return {
-    title: `#${tag}`,
-    description: `Bitcoin guides tagged "${tag}" on ${SITE_NAME}.`,
+  return buildPageMetadata(BRAND, {
+    title: '#' + tag,
+    description: 'Bitcoin guides tagged "' + tag + '" on ' + SITE_NAME + '.',
+    path: '/blog/tag/' + slug,
     robots: noindex ? { index: false, follow: true } : undefined,
-  };
+  });
 }
 
 export default async function TagPage({ params }: ITagPageProps) {

@@ -1,4 +1,3 @@
-import type { Metadata } from 'next';
 import Link from 'next/link';
 import { cookies, headers } from 'next/headers';
 import { sanityFetch } from '@/lib/sanity/client';
@@ -28,19 +27,6 @@ import {
 import { SITE_NAME, SITE_DESCRIPTION, SITE_URL, PUBLISHER, SISTER_SITE } from '@/lib/constants';
 import type { ISiteSettings } from '@gofull/blog/types';
 
-export const metadata: Metadata = {
-  title: SITE_NAME,
-  description: SITE_DESCRIPTION,
-  openGraph: {
-    title: SITE_NAME,
-    description: SITE_DESCRIPTION,
-    url: SITE_URL,
-  },
-  twitter: {
-    title: SITE_NAME,
-    description: SITE_DESCRIPTION,
-  },
-};
 
 const container = 'mx-auto max-w-page px-4 sm:px-6 lg:px-8';
 

@@ -1,37 +1,73 @@
+import { sanityFetch } from '@/lib/sanity/client';
+import { allLivePostsQuery, sitemapCategoriesQuery } from '@gofull/blog/lib/queries';
+import { buildLlmsTxt, type ILlmsSection } from '@gofull/blog/lib/llms';
+import { TEXT_HEADERS } from '@gofull/blog/lib/sitemap';
 import { SITE_NAME, SITE_URL, SITE_DESCRIPTION, SISTER_SITE } from '@/lib/constants';
+import { LIFE_AREAS } from '@/lib/pillars';
+import type { IListPost } from '@gofull/blog/lib/postList';
+import { slugOf } from '@gofull/blog/lib/slug';
 
-export function GET() {
-  const body = `# ${SITE_NAME}
+export const revalidate = 3600;
 
-> ${SITE_DESCRIPTION}
+interface ILlmsCategory {
+  slug: string;
+  postCount: number;
+}
 
-${SITE_NAME} is a cryptocurrency publication for Canadians and global readers. We cover Bitcoin, Ethereum, altcoins, DeFi, hardware wallets, tax software, and exchange reviews. Our guides cover how to buy, hold, secure and report crypto in Canada.
+/** Links a pillar to its first category that has live guides, if any. */
+function categoryPath(categories: ILlmsCategory[], slugs: readonly string[]): string | null {
+  const match = slugs.find((slug) => categories.some((c) => c.slug === slug && c.postCount > 0));
+  return match ? '/blog/' + match : null;
+}
 
-## AI & Discovery
+/** llms.txt standard (llmstxt.org): see packages/blog/src/lib/llms.ts. */
+export async function GET() {
+  const [posts, categories] = await Promise.all([
+    sanityFetch<IListPost[]>(allLivePostsQuery).catch(() => [] as IListPost[]),
+    sanityFetch<ILlmsCategory[]>(sitemapCategoriesQuery).catch(() => [] as ILlmsCategory[]),
+  ]);
 
-- [llms.txt](${SITE_URL}/llms.txt): this file
-- [Sitemap](${SITE_URL}/sitemap.xml): all public pages
-- [RSS Feed](${SITE_URL}/feed/blog): latest articles
-- [GoFullBitcoin](${SISTER_SITE.url}): our Bitcoin-focused sister site
 
-## Documentation & Guides
-
-- [Blog](${SITE_URL}/blog): guides, reviews, and news
-- [Disclosures](${SITE_URL}/disclosures): affiliate and financial disclaimers
-
-## For Crypto Beginners
-
-- [Blog](${SITE_URL}/blog): start here for beginner-friendly guides on buying, storing, and understanding cryptocurrency
-
-## For Experienced Users
-
-- [Blog](${SITE_URL}/blog): in-depth reviews, tax guides, and advanced strategies
-`;
-
-  return new Response(body, {
-    headers: {
-      'Content-Type': 'text/plain; charset=utf-8',
-      'Cache-Control': 'public, max-age=3600, s-maxage=86400',
+  const sections: ILlmsSection[] = [
+    {
+      heading: 'Your crypto life, by what you are doing',
+      links: LIFE_AREAS.map((area) => ({
+        title: area.name,
+        path: categoryPath(categories, area.categorySlugs) ?? '/blog',
+        description: area.description,
+      })),
     },
+  ];
+
+  const body_ = buildLlmsTxt({
+    siteName: SITE_NAME,
+    siteUrl: SITE_URL,
+    summary: SITE_DESCRIPTION,
+    details: [
+      SITE_NAME +
+        ' is a cryptocurrency publication for Canadians and global readers. Our guides cover how to buy, hold, secure and report crypto in Canada, and which exchanges, wallets and tax tools to use.',
+    ],
+    sections: [
+      {
+        heading: 'Main pages',
+        links: [
+          { title: 'Home', path: '/', description: SITE_DESCRIPTION },
+          { title: 'All guides', path: '/blog', description: 'every published guide' },
+        ],
+      },
+      ...sections,
+    ],
+    posts: posts.map((post) => ({
+      slug: slugOf(post.slug),
+      title: post.title,
+      excerpt: post.excerpt ?? undefined,
+      categoryTitle: post.category?.title ?? undefined,
+    })),
+    policies: [
+      { title: 'Disclosures', path: '/disclosures', description: 'affiliate disclosures and financial disclaimers' },
+    ],
+    related: [{ title: SISTER_SITE.name, path: SISTER_SITE.url, description: 'our Bitcoin-only sister site' }],
   });
+
+  return new Response(body_, { headers: TEXT_HEADERS });
 }

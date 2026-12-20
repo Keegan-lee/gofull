@@ -1,10 +1,10 @@
-import { BitcoinIcon } from '@gofull/blog/components';
+import { BrandMark } from './BrandMark';
 
-/** "GoFullBitcoin" as one lockup, with "Full" in the link colour, beside the Bitcoin mark. */
+/** GoFullBitcoin brand mark beside "GoFullBitcoin" as one lockup, with "Full" in the link colour. */
 export function Wordmark() {
   return (
     <span className="inline-flex items-center gap-2">
-      <BitcoinIcon variant="branded" size={22} className="shrink-0" />
+      <BrandMark size={26} className="shrink-0 rounded-[5px]" />
       <span>
         Go<span className="text-link">Full</span>Bitcoin
       </span>

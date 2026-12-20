@@ -2,6 +2,11 @@ import type { NextConfig } from 'next';
 
 const nextConfig: NextConfig = {
   transpilePackages: ['@gofull/blog'],
+  // Bundle the social-card fonts with every OG/Twitter image route.
+  outputFileTracingIncludes: {
+    '/**/*image*': ['./src/og/fonts/**'],
+    '/og/default.png': ['./src/og/fonts/**'],
+  },
   experimental: {
     // Keep agent-driven upgrade reminders on the security policy after the 16.5.1 bump.
     agentUpgrade: 'security',

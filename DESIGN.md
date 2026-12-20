@@ -173,3 +173,28 @@ Orange alone is about 2:1 against paper, so the Bitcoin focus ring is 2px of ora
 | Crypto | Track and report | `track-and-report` |
 | Crypto | Where to start, steps 1 to 3 | `start-here` first, then the matching area |
 | Crypto | Wallets nav, Comparisons | `wallets`, `comparisons` |
+
+
+## Brand marks, icons and social cards
+
+**Brand marks.** Each site has its own mark, drawn as SVG in `apps/<site>/src/components/Shell/BrandMark.tsx` and saved as `public/brand/mark.svg`.
+
+- GoFullCrypto: a geometric G in surface white (#FBFCFD) on an indigo (#3B2FD6) rounded tile.
+- GoFullBitcoin: a block-cut B with the two Bitcoin strokes, Bitcoin orange (#F7931A) on ink (#1F1B17). It is Bitcoin-only artwork; no altcoin marks appear on GoFullBitcoin.
+
+The header lockup is the mark beside the wordmark (`Wordmark.tsx`). The same artwork ships as `src/app/icon.svg`, `src/app/icon.png` (512x512), `src/app/apple-icon.png` (180x180, square corners), `src/app/favicon.ico` (16, 32 and 48), `src/app/manifest.ts`, and `public/icons/` plus `public/brand/` (`logo.png` lockup, used by JSON-LD `Organization.logo`).
+
+**Social cards.** Every page gets `og:image` and `twitter:image` with `twitter:card = summary_large_image`.
+
+- One renderer, `packages/blog/src/og/card.tsx`, draws a 1200x630 card in each site's palette: mark and wordmark at the top, the title, the excerpt, a short brand bar, and a footer with the category and author on the left and the domain on the right. Sentence case, no gradients, no uppercase labels.
+- Each page segment has `opengraph-image.tsx` and `twitter-image.tsx`: the root (home and 404), `/blog`, `/disclosures`, `/blog/[slug]` (posts and category hubs), `/blog/authors/[slug]` and `/blog/tag/[slug]`. A new page segment must add both files next to its `page.tsx`.
+- Metadata comes from `packages/blog/src/lib/metadata.ts`: `buildRootMetadata` in `layout.tsx`, and `buildPageMetadata` / `buildPostMetadata` in pages. Pages leave `images` unset so Next.js attaches the segment's image files. A page that hand-rolls an `openGraph` object drops the image, so don't.
+- `/og/default.png` is the stable default card URL used by the root metadata.
+- Card fonts are static TTFs in `apps/<site>/src/og/fonts`, bundled through `outputFileTracingIncludes`.
+
+**Sitemap and llms.txt.**
+
+- `sitemap.ts` and `robots.txt` in both apps call `buildSitemapEntries` and `buildRobotsTxt` (`packages/blog/src/lib/sitemap.ts`). The sitemap lists `/`, `/blog`, `/disclosures`, every live post with its newest date, categories and authors with live posts, and the RSS feed. It never lists `/studio`, `/api` or `/go`. robots.txt disallows `/studio`, `/api/` and `/go/` and points at `/sitemap.xml`.
+- `llms.txt` follows llmstxt.org: H1 site name, a blockquote summary, main pages, the site's pillars, every live guide from Sanity grouped by category, policies, and discovery links. Built by `buildLlmsTxt` (`packages/blog/src/lib/llms.ts`). GoFullBitcoin's file has no "crypto" and no GoFullCrypto link.
+
+**Check.** `pnpm verify:seo` fails when a brand or icon file is missing or the wrong size, a page segment lacks its OG or Twitter image, a page hand-rolls `openGraph`, a route skips the shared builders, the builders misbehave, or GoFullBitcoin's chrome, cards or `llms.txt` mention "crypto" or GoFullCrypto.

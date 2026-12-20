@@ -12,7 +12,8 @@
     "seed:bitcoin": "./scripts/with-doppler-env.sh bitcoin -- pnpm exec tsx scripts/seed.ts --site bitcoin",
     "lint": "turbo lint",
     "typecheck": "turbo typecheck",
-    "clean": "turbo clean"
+    "clean": "turbo clean",
+    "verify:seo": "tsx scripts/verify-standards.ts"
   },
   "devDependencies": {
     "@sanity/client": "8.18.0",

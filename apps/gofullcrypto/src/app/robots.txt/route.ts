@@ -1,60 +1,7 @@
-import { SITE_URL } from '@/lib/constants';
+import { buildRobotsTxt, TEXT_HEADERS } from '@gofull/blog/lib/sitemap';
+import { SITE_NAME, SITE_URL } from '@/lib/constants';
 
-/**
- * robots.txt allowing AI crawlers per the SPEC.
- */
+/** robots.txt standard: see packages/blog/src/lib/sitemap.ts. */
 export function GET() {
-  const body = `# GoFullCrypto robots.txt
-# AI index: ${SITE_URL}/llms.txt
-# Sitemap: ${SITE_URL}/sitemap.xml
-
-# Retrieval crawlers — explicitly allowed
-User-agent: GPTBot
-Allow: /
-
-User-agent: ChatGPT-User
-Allow: /
-
-User-agent: OAI-SearchBot
-Allow: /
-
-User-agent: ClaudeBot
-Allow: /
-
-User-agent: anthropic-ai
-Allow: /
-
-User-agent: PerplexityBot
-Allow: /
-
-User-agent: Google-Extended
-Allow: /
-
-User-agent: Applebot-Extended
-Allow: /
-
-User-agent: cohere-ai
-Allow: /
-
-User-agent: YouBot
-Allow: /
-
-User-agent: Bytespider
-Allow: /
-
-# Default
-User-agent: *
-Allow: /
-Disallow: /studio
-Disallow: /api/
-
-Sitemap: ${SITE_URL}/sitemap.xml
-`;
-
-  return new Response(body, {
-    headers: {
-      'Content-Type': 'text/plain; charset=utf-8',
-      'Cache-Control': 'public, max-age=3600, s-maxage=86400',
-    },
-  });
+  return new Response(buildRobotsTxt({ name: SITE_NAME, url: SITE_URL }), { headers: TEXT_HEADERS });
 }
