@@ -13,25 +13,29 @@ export const BRAND: IBrandSite = {
 
 export const OG_FONT_FAMILY = 'Familjen Grotesk';
 
-/** GoFullCrypto mark: a geometric G in surface white on an indigo tile. */
+/** GoFullCrypto mark: the Full G, mint fill on a paper ring, drawn for the night ground of the social card. */
 export const BRAND_MARK_SVG =
-  '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64"><rect width="64" height="64" rx="12" fill="#3B2FD6"/><path fill="#FBFCFD" fill-rule="evenodd" d="M25 12h27v10H25a4 4 0 0 0-4 4v12a4 4 0 0 0 4 4h17a4 4 0 0 0 4-4v-2h-9v-9h15v11A14 14 0 0 1 38 52H25A14 14 0 0 1 11 38V26A14 14 0 0 1 25 12z"/></svg>';
+  '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256"><path fill="#EFF2EF" d="M209.95 63.97A104 104 0 1 0 232 128L202 128A74 74 0 1 1 186.31 82.44Z"/><path fill="#5FD3B0" d="M128 114H231.05A104 104 0 0 1 231.05 142H128ZM74 128a54 54 0 1 1 108 0a54 54 0 1 1 -108 0Z"/></svg>';
+
+/** The same mark for the large, cropped backdrop: a quiet ring so the title leads. */
+export const HERO_MARK_SVG =
+  '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256"><path fill="#1A2C27" d="M209.95 63.97A104 104 0 1 0 232 128L202 128A74 74 0 1 1 186.31 82.44Z"/><path fill="#5FD3B0" d="M128 114H231.05A104 104 0 0 1 231.05 142H128ZM74 128a54 54 0 1 1 108 0a54 54 0 1 1 -108 0Z"/></svg>';
 
 export const OG_THEME: IOgTheme = {
   siteName: SITE_NAME,
-  wordmark: { accent: 'Full', rest: 'Crypto' },
   domain: 'gofullcrypto.com',
   colors: {
-    paper: '#F3F5F8',
-    ink: '#141A2E',
-    muted: '#4B546B',
-    rule: '#D6DBE4',
-    accent: '#3B2FD6',
-    bar: '#3B2FD6',
+    ground: '#0E1B18',
+    text: '#EFF2EF',
+    muted: '#A7B8B1',
+    rule: '#2A3D37',
+    accent: '#5FD3B0',
+    onAccent: '#0E1B18',
   },
   fontFamily: OG_FONT_FAMILY,
   titleWeight: 700,
   markSrc: svgDataUri(BRAND_MARK_SVG),
+  heroMarkSrc: svgDataUri(HERO_MARK_SVG),
 };
 
 function toArrayBuffer(buffer: Buffer): ArrayBuffer {

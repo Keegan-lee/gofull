@@ -44,13 +44,13 @@ export default async function AuthorPage({ params }: IAuthorPageProps) {
     <>
       <JsonLdScript data={buildAuthorJsonLd(author, siteSettings)} />
       <div className="mx-auto max-w-page px-4 py-16 sm:px-6 lg:px-8">
-        <h1 className="font-display text-5xl font-extrabold leading-tight text-ink">{author.name}</h1>
+        <h1 className="display text-[clamp(2.75rem,6vw,5rem)] font-extrabold leading-[0.98] text-ink">{author.name}</h1>
         {author.role && <p className="mt-2 font-ui text-lg text-ink-muted">{author.role}</p>}
         {author.bio && (
           <p className="mt-4 max-w-[60ch] font-serif text-xl leading-relaxed text-ink">{author.bio}</p>
         )}
 
-        <h2 className="mt-16 font-display text-3xl font-bold leading-tight text-ink">Guides by {author.name}</h2>
+        <h2 className="mt-16 display text-3xl font-bold leading-tight text-ink">Guides by {author.name}</h2>
         <PostList className="mt-8" items={posts.map((post) => toPostListItem(post))} titleAs="h3" />
       </div>
     </>

@@ -9,8 +9,8 @@ interface IBlogCTAProps {
 }
 
 /**
- * Bottom-of-post call to action: an ink band with paper text and a brand
- * button. Fully Sanity-driven via the CTA resolution chain.
+ * Bottom-of-post call to action: a night panel with a brand button and an
+ * optional outline button. Fully Sanity-driven via the CTA resolution chain.
  */
 export function BlogCTA({ cta, partnerLogo, className = '' }: IBlogCTAProps) {
   if (!cta) return null;
@@ -21,17 +21,17 @@ export function BlogCTA({ cta, partnerLogo, className = '' }: IBlogCTAProps) {
       data-track-view
       data-track-block="bottomCta"
       data-track-id={cta.ctaUrl}
-      className={`mt-18 rounded-panel bg-ink px-6 py-12 text-paper sm:px-12 ${className}`}
+      className={`on-night relative mt-18 overflow-hidden rounded-panel px-6 py-12 sm:px-12 sm:py-14 ${className}`}
     >
       {partnerLogo && <PartnerLogo src={partnerLogo.src} name={partnerLogo.name} size={56} className="mb-6" />}
       <h2
         id="blog-next-step"
-        className="max-w-[24ch] font-display text-3xl font-bold leading-tight text-paper"
+        className="display max-w-[22ch] text-[clamp(1.75rem,1.3rem+1.6vw,2.5rem)] font-bold leading-[1.08] text-on-night"
       >
         {cta.heading}
       </h2>
       {cta.body && (
-        <p className="mt-4 max-w-[60ch] font-serif text-lg leading-relaxed text-paper/85">{cta.body}</p>
+        <p className="mt-4 max-w-[60ch] font-serif text-lg leading-relaxed text-on-night-muted">{cta.body}</p>
       )}
       <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
         <a href={cta.ctaUrl} data-track-block="bottomCta" data-track-id={cta.ctaUrl} className="btn">
@@ -42,7 +42,7 @@ export function BlogCTA({ cta, partnerLogo, className = '' }: IBlogCTAProps) {
             href={cta.secondaryUrl}
             data-track-block="bottomCta"
             data-track-id={cta.secondaryUrl}
-            className="link font-ui text-paper"
+            className="btn-ghost"
           >
             {cta.secondaryLabel}
           </a>

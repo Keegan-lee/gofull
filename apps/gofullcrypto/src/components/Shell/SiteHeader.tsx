@@ -17,8 +17,10 @@ export async function SiteHeader() {
         { label: 'Wallets', href: categoryHref(categories, WALLETS_CATEGORY_SLUGS) },
         { label: 'Comparisons', href: categoryHref(categories, COMPARISONS_CATEGORY_SLUGS) },
         { label: 'Stack', href: '/#stack' },
+        { label: 'Glossary', href: '/glossary' },
         { label: 'Disclosures', href: '/disclosures' },
       ]}
+      action={{ label: 'See the stack', href: '/#stack' }}
       sister={{ label: `Bitcoin only? ${SISTER_SITE.name}`, href: SISTER_SITE.url }}
     />
   );

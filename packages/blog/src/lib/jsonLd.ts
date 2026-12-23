@@ -147,3 +147,43 @@ export function buildAuthorJsonLd(author: IAuthor, settings: ISiteSettings) {
     },
   };
 }
+
+interface IDefinedTermInput {
+  slug: string;
+  term: string;
+  short: string;
+}
+
+/** DefinedTermSet JSON-LD for the /glossary index. */
+export function buildGlossaryJsonLd(input: { name: string; siteUrl: string; description: string; terms: IDefinedTermInput[] }) {
+  const setUrl = input.siteUrl.replace(/\/$/, '') + '/glossary';
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'DefinedTermSet',
+    '@id': setUrl,
+    name: input.name,
+    description: input.description,
+    url: setUrl,
+    inLanguage: 'en-CA',
+    hasDefinedTerm: input.terms.map((t) => ({
+      '@type': 'DefinedTerm',
+      name: t.term,
+      description: t.short,
+      url: setUrl + '/' + t.slug,
+    })),
+  };
+}
+
+/** DefinedTerm JSON-LD for one /glossary/<slug> page. */
+export function buildDefinedTermJsonLd(input: { siteUrl: string; setName: string; term: IDefinedTermInput }) {
+  const setUrl = input.siteUrl.replace(/\/$/, '') + '/glossary';
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'DefinedTerm',
+    '@id': setUrl + '/' + input.term.slug,
+    name: input.term.term,
+    description: input.term.short,
+    url: setUrl + '/' + input.term.slug,
+    inDefinedTermSet: { '@type': 'DefinedTermSet', '@id': setUrl, name: input.setName },
+  };
+}

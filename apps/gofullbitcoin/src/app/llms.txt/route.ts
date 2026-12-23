@@ -6,6 +6,8 @@ import { SITE_NAME, SITE_URL, SITE_DESCRIPTION } from '@/lib/constants';
 import { PATH_STAGES } from '@/lib/pillars';
 import type { IListPost } from '@gofull/blog/lib/postList';
 import { slugOf } from '@gofull/blog/lib/slug';
+import { glossaryHref } from '@gofull/blog/lib/glossary';
+import { GLOSSARY, GLOSSARY_TITLE } from '@/lib/glossary';
 
 export const revalidate = 3600;
 
@@ -56,6 +58,15 @@ export async function GET() {
         ],
       },
       ...sections,
+      {
+        heading: GLOSSARY_TITLE,
+        links: [
+          { title: GLOSSARY_TITLE, path: '/glossary', description: 'every term, A to Z' },
+          ...[...GLOSSARY]
+            .sort((a, b) => a.term.localeCompare(b.term, 'en-CA'))
+            .map((term) => ({ title: term.term, path: glossaryHref(term.slug), description: term.short })),
+        ],
+      },
     ],
     posts: posts.map((post) => ({
       slug: slugOf(post.slug),

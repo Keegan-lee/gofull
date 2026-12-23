@@ -24,6 +24,7 @@ import {
   PartnerLogo,
 } from '@gofull/blog/components';
 import { formatDate } from '@gofull/blog/lib/formatDate';
+import { readingMinutes } from '@gofull/blog/lib/readingTime';
 import { slugOf } from '@gofull/blog/lib/slug';
 import { toPostListItem, type IListPost } from '@gofull/blog/lib/postList';
 import { PostBody } from '@/components/Blog/PostBody';
@@ -122,6 +123,12 @@ async function PostView({ post, slug }: { post: IPost; slug: string }) {
 
   const categorySlug = slugOf(post.category?.slug);
   const categoryUrl = `/blog/${categorySlug}`;
+  const related = categorySlug
+    ? (await sanityFetch<IListPost[]>(postsByCategory, { category: categorySlug }).catch(() => [] as IListPost[]))
+        .filter((p) => slugOf(p.slug) !== slug)
+        .slice(0, 3)
+    : [];
+  const minutes = readingMinutes(post.body);
   const stage = stageForCategory(categorySlug);
   const authorSlug = slugOf(post.author?.slug);
   const updated = post.lastReviewed || post.publishedAt;
@@ -164,18 +171,18 @@ async function PostView({ post, slug }: { post: IPost; slug: string }) {
           </ol>
         </nav>
 
-        <header className="mt-12 max-w-[48rem]">
+        <header className="mt-10 max-w-[52rem] sm:mt-14">
           {post.category && (
-            <p className="font-ui text-[15px]">
-              <Link href={categoryUrl} className="link text-link">
+            <p>
+              <Link href={categoryUrl} className="chip hover:bg-brand hover:text-on-brand">
                 {stage ? `Stage ${stage.number} of the path: ${stage.name}` : post.category.title}
               </Link>
             </p>
           )}
-          <h1 className="mt-3 font-display text-[clamp(2.25rem,4.5vw,3.5rem)] font-extrabold leading-[1.05] text-ink">
+          <h1 className="display mt-5 text-[clamp(2.375rem,5vw,4.25rem)] font-extrabold leading-[1] text-ink">
             {post.title}
           </h1>
-          <p className="mt-5 max-w-[60ch] font-serif text-xl leading-relaxed text-ink-muted">{post.excerpt}</p>
+          <p className="mt-6 max-w-[58ch] font-serif text-[1.375rem] leading-relaxed text-ink-muted">{post.excerpt}</p>
           {reviewPartners.length > 0 && (
             <ul className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3" aria-label="Services reviewed">
               {reviewPartners.map((partner) => (
@@ -200,7 +207,8 @@ async function PostView({ post, slug }: { post: IPost; slug: string }) {
               <>
                 {post.lastReviewed ? 'Updated' : 'Published'} <time dateTime={updated}>{formatDate(updated)}</time>.
               </>
-            )}
+            )}{' '}
+            {minutes} min read.
           </p>
         </header>
 
@@ -211,8 +219,8 @@ async function PostView({ post, slug }: { post: IPost; slug: string }) {
             width={cover.width}
             height={cover.height}
             priority
-            sizes="(min-width: 1216px) 76rem, 92vw"
-            className="mt-10 h-auto w-full rounded-image"
+            sizes="(min-width: 1248px) 78rem, 92vw"
+            className="mt-12 h-auto w-full rounded-image"
           />
         )}
 
@@ -228,13 +236,13 @@ async function PostView({ post, slug }: { post: IPost; slug: string }) {
 
             {post.faq && post.faq.length > 0 && (
               <section className="mt-18 max-w-[70ch]">
-                <h2 id="faq" className="font-display text-[1.75rem] font-bold leading-tight text-ink">
+                <h2 id="faq" className="display text-[2rem] font-bold leading-tight text-ink">
                   Questions people ask
                 </h2>
                 <dl className="mt-6 border-t border-rule">
                   {post.faq.map((item, i) => (
                     <div key={i} className="border-b border-rule py-5">
-                      <dt className="font-display text-lg font-bold text-ink">{item.question}</dt>
+                      <dt className="display text-xl font-bold text-ink">{item.question}</dt>
                       <dd className="mt-2 font-serif text-lg leading-relaxed text-ink">{item.answer}</dd>
                     </div>
                   ))}
@@ -253,6 +261,24 @@ async function PostView({ post, slug }: { post: IPost; slug: string }) {
             partnerLogo={ctaPartnerLogo(sidebarCta?.ctaUrl)}
           />
         </div>
+
+        {related.length > 0 && (
+          <section aria-labelledby="keep-reading" className="mt-24">
+            <div className="flex flex-wrap items-end justify-between gap-4">
+              <h2 id="keep-reading" className="display text-4xl font-bold leading-tight text-ink">
+                Keep reading
+              </h2>
+              <Link href={categoryUrl} className="link font-ui font-medium text-link">
+                More in {post.category?.title}
+              </Link>
+            </div>
+            <PostList
+              className="mt-8"
+              items={related.map((p) => toPostListItem(p, (c) => imageFor(c, 1200)))}
+              titleAs="h3"
+            />
+          </section>
+        )}
       </article>
     </>
   );
@@ -265,15 +291,15 @@ async function CategoryView({ category, slug }: { category: ICategory; slug: str
   return (
     <div className="mx-auto max-w-page px-4 py-16 sm:px-6 lg:px-8">
       {stage && (
-        <p className="font-ui text-[15px]">
-          <Link href="/#path" className="link text-link">
+        <p>
+          <Link href="/#path" className="chip hover:bg-brand hover:text-on-brand">
             Stage {stage.number} of the path: {stage.name}
           </Link>
         </p>
       )}
-      <h1 className="mt-3 font-display text-5xl font-extrabold leading-tight text-ink">{category.title}</h1>
+      <h1 className="display mt-5 text-[clamp(2.75rem,6vw,5rem)] font-extrabold leading-[0.98] text-ink">{category.title}</h1>
       {category.description && (
-        <p className="mt-4 max-w-[60ch] font-serif text-xl leading-relaxed text-ink-muted">{category.description}</p>
+        <p className="mt-6 max-w-[58ch] font-serif text-xl leading-relaxed text-ink-muted">{category.description}</p>
       )}
 
       <PostList

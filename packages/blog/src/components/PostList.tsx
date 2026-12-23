@@ -26,7 +26,8 @@ interface IPostListProps {
 
 /**
  * Ruled list rows for guides: date in a narrow column, then title, excerpt and
- * category. Used on the blog index, category, tag and author pages and the home pages.
+ * category. The whole row is the link target and tints on hover. With `lead`,
+ * the first guide gets a two-column feature with its cover.
  */
 export function PostList({
   items,
@@ -36,52 +37,90 @@ export function PostList({
   className = '',
 }: IPostListProps) {
   if (items.length === 0) {
-    return <p className={`font-ui text-ink-muted ${className}`}>{emptyText}</p>;
+    return (
+      <p
+        className={`rounded-panel border border-dashed border-rule px-6 py-10 font-ui text-ink-muted ${className}`}
+      >
+        {emptyText}
+      </p>
+    );
   }
 
   return (
-    <ol className={`border-t border-rule ${className}`}>
+    <ol className={`border-t border-ink ${className}`}>
       {items.map((item, index) => {
         const isLead = lead && index === 0;
+
+        if (isLead) {
+          return (
+            <li key={item.id} className="card-link group grid gap-8 border-b border-rule py-8 lg:grid-cols-12">
+              <div className={`min-w-0 lg:py-2 ${item.cover ? 'lg:col-span-5' : 'lg:col-span-9'}`}>
+                {item.date && (
+                  <time dateTime={item.date} className="font-ui text-sm text-ink-muted">
+                    {formatDate(item.date)}
+                  </time>
+                )}
+                <Title className="display mt-3 max-w-[24ch] text-[clamp(1.75rem,1.2rem+2vw,2.75rem)] font-bold leading-[1.05] text-ink">
+                  <Link href={item.href} data-card-link className="link-quiet group-hover:decoration-current">
+                    {item.title}
+                  </Link>
+                </Title>
+                {item.excerpt && (
+                  <p className="mt-4 line-clamp-4 max-w-[52ch] font-serif text-lg leading-relaxed text-ink-muted">
+                    {item.excerpt}
+                  </p>
+                )}
+                {item.categoryTitle && item.categoryHref && (
+                  <p className="relative z-10 mt-5">
+                    <Link href={item.categoryHref} className="chip hover:bg-brand hover:text-on-brand">
+                      {item.categoryTitle}
+                    </Link>
+                  </p>
+                )}
+              </div>
+              {item.cover && (
+                <div className="overflow-hidden rounded-image bg-sunk lg:col-span-7">
+                  <Image
+                    src={item.cover.src}
+                    alt={item.cover.alt}
+                    width={item.cover.width}
+                    height={item.cover.height}
+                    sizes="(min-width: 1024px) 44rem, 92vw"
+                    className="h-auto w-full"
+                  />
+                </div>
+              )}
+            </li>
+          );
+        }
+
         return (
           <li
             key={item.id}
-            className="grid gap-x-8 gap-y-2 border-b border-rule py-6 md:grid-cols-[9rem_minmax(0,1fr)]"
+            className="card-link group grid gap-x-8 gap-y-2 border-b border-rule py-6 transition-colors hover:bg-surface md:grid-cols-[9rem_minmax(0,1fr)_auto] md:px-3"
           >
-            <div className="font-ui text-sm text-ink-muted md:pt-1">
+            <div className="font-ui text-sm text-ink-muted md:pt-1.5">
               {item.date && <time dateTime={item.date}>{formatDate(item.date)}</time>}
             </div>
             <div className="min-w-0">
-              {isLead && item.cover && (
-                <Image
-                  src={item.cover.src}
-                  alt={item.cover.alt}
-                  width={item.cover.width}
-                  height={item.cover.height}
-                  sizes="(min-width: 1024px) 48rem, 92vw"
-                  className="mb-5 h-auto w-full max-w-[48rem] rounded-image"
-                />
-              )}
-              <Title
-                className={`font-display font-bold leading-tight text-ink ${isLead ? 'text-3xl' : 'text-xl'}`}
-              >
-                <Link href={item.href} className="link-quiet">
+              <Title className="display text-xl font-bold leading-snug text-ink sm:text-[1.375rem]">
+                <Link href={item.href} data-card-link className="link-quiet group-hover:decoration-current">
                   {item.title}
                 </Link>
               </Title>
               {item.excerpt && (
-                <p className="mt-2 line-clamp-3 max-w-[65ch] font-serif text-base leading-relaxed text-ink-muted">
+                <p className="mt-2 line-clamp-2 max-w-[65ch] font-serif text-base leading-relaxed text-ink-muted">
                   {item.excerpt}
                 </p>
               )}
-              {item.categoryTitle && item.categoryHref && (
-                <p className="mt-2 font-ui text-sm">
-                  <Link href={item.categoryHref} className="link text-link">
-                    {item.categoryTitle}
-                  </Link>
-                </p>
-              )}
             </div>
+            {item.categoryTitle && item.categoryHref && (
+              <p className="relative z-10 md:pt-1">
+                <Link href={item.categoryHref} className="chip hover:bg-brand hover:text-on-brand">
+                  {item.categoryTitle}
+                </Link>
+              </p>
+            )}
           </li>
         );
       })}

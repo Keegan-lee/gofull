@@ -5,44 +5,56 @@
 @source '../../../../packages/blog/src';
 
 /*
- * GoFullCrypto tokens: cool paper, navy ink, a mixed indigo for links and
- * buttons, and a lime highlight kept for the active TOC item and ::selection.
- * The stock Tailwind palette is switched off so only these colours exist.
+ * GoFullCrypto tokens: cool sage paper, deep green-black ink, viridian for links
+ * and buttons, and a pale mint highlight for the active TOC item and selection.
+ * The stock Tailwind palette is switched off.
  */
 @theme {
   --color-*: initial;
-  --color-paper: #f3f5f8;
-  --color-surface: #fbfcfd;
-  --color-ink: #141a2e;
-  --color-ink-muted: #4b546b;
-  --color-rule: #d6dbe4;
-  --color-brand: #3b2fd6;
-  --color-brand-hover: #2f24b4;
-  --color-on-brand: #fbfcfd;
-  --color-link: #3b2fd6;
-  --color-highlight: #c9f24e;
-  --color-on-highlight: #141a2e;
-  --color-selection: #c9f24e;
-  --color-on-selection: #141a2e;
-  --color-focus: #3b2fd6;
+  --color-paper: #eff2ef;
+  --color-surface: #f8faf8;
+  --color-sunk: #e2e8e3;
+  --color-ink: #0f1a17;
+  --color-ink-muted: #4a5752;
+  --color-rule: #d0d9d4;
+  --color-brand: #0b6b58;
+  --color-brand-hover: #085848;
+  --color-on-brand: #f8faf8;
+  --color-link: #0b6b58;
+  --color-highlight: #c4eedf;
+  --color-on-highlight: #0f1a17;
+  --color-selection: #9fe6ce;
+  --color-on-selection: #0f1a17;
+  --color-focus: #0b6b58;
+
+  /* Night band: where to start, the footer and the post CTA. */
+  --color-night: #0e1b18;
+  --color-night-raised: #172a25;
+  --color-on-night: #eff2ef;
+  --color-on-night-muted: #a7b8b1;
+  --color-night-rule: #2a3d37;
+  --color-brand-on-night: #5fd3b0;
 
   --font-display: var(--font-familjen), ui-sans-serif, system-ui, sans-serif;
   --font-ui: var(--font-familjen), ui-sans-serif, system-ui, sans-serif;
   --font-serif: var(--font-source-serif), Georgia, 'Times New Roman', serif;
 
   --radius-*: initial;
-  --radius-control: 4px;
-  --radius-panel: 8px;
-  --radius-image: 12px;
+  --radius-control: 10px;
+  --radius-chip: 8px;
+  --radius-panel: 14px;
+  --radius-image: 14px;
 
   --shadow-*: initial;
+  --shadow-lift: 0 1px 0 rgb(15 26 23 / 0.04), 0 14px 32px -18px rgb(15 26 23 / 0.35);
   --inset-shadow-*: initial;
   --drop-shadow-*: initial;
 
-  --container-page: 76rem;
+  --container-page: 78rem;
 }
 
 :root {
-  --header-height: 60px;
+  --header-height: 64px;
   --focus-offset: 2px;
+  --display-tracking: -0.02em;
 }

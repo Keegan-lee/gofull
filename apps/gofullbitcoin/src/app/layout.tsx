@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { Bricolage_Grotesque, Source_Serif_4 } from 'next/font/google';
+import { Bricolage_Grotesque, Instrument_Sans, Source_Serif_4 } from 'next/font/google';
 import { buildRootMetadata } from '@gofull/blog/lib/metadata';
 import { BRAND } from '@/lib/brand';
 import { SiteHeader } from '@/components/Shell/SiteHeader';
@@ -7,9 +7,17 @@ import { SiteFooter } from '@/components/Shell/SiteFooter';
 import './globals.css';
 
 const bricolage = Bricolage_Grotesque({
-  subsets: ['latin'],
-  weight: ['500', '700', '800'],
+  // latin-ext carries the Bitcoin sign (U+20BF) used in the wordmark.
+  subsets: ['latin', 'latin-ext'],
+  weight: ['700', '800'],
   variable: '--font-bricolage',
+  display: 'swap',
+});
+
+const instrument = Instrument_Sans({
+  subsets: ['latin'],
+  weight: ['400', '500', '600'],
+  variable: '--font-instrument',
   display: 'swap',
 });
 
@@ -25,7 +33,7 @@ export const metadata: Metadata = buildRootMetadata(BRAND);
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en-CA" className={`${bricolage.variable} ${sourceSerif.variable}`}>
+    <html lang="en-CA" className={`${bricolage.variable} ${instrument.variable} ${sourceSerif.variable}`}>
       <head>
         <link rel="alternate" type="text/plain" href="/llms.txt" />
       </head>

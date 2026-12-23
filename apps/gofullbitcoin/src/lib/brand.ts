@@ -13,25 +13,31 @@ export const BRAND: IBrandSite = {
 
 export const OG_FONT_FAMILY = 'Bricolage Grotesque';
 
-/** GoFullBitcoin mark: a block-cut B with the two Bitcoin strokes, orange on ink. */
+/** GoFullBitcoin mark: the Full G, orange fill on a paper ring, drawn for the night ground of the social card. */
 export const BRAND_MARK_SVG =
-  '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64"><rect width="64" height="64" rx="12" fill="#1F1B17"/><rect x="26" y="7" width="4" height="9" fill="#F7931A"/><rect x="34" y="7" width="4" height="9" fill="#F7931A"/><path fill="#F7931A" fill-rule="evenodd" d="M16 13h23a10.5 10.5 0 0 1 5.5 19.5A10.5 10.5 0 0 1 41 51H16V13zm10 8v8h12a4 4 0 0 0 0-8H26zm0 16v6h14a3 3 0 0 0 0-6H26z"/><rect x="26" y="48" width="4" height="9" fill="#F7931A"/><rect x="34" y="48" width="4" height="9" fill="#F7931A"/></svg>';
+  '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256"><path fill="#F5EFE6" d="M209.95 63.97A104 104 0 1 0 232 128L202 128A74 74 0 1 1 186.31 82.44Z"/><path fill="#F7931A" d="M128 114H231.05A104 104 0 0 1 231.05 142H128ZM74 128a54 54 0 1 1 108 0a54 54 0 1 1 -108 0Z"/></svg>';
+
+/** The same mark for the large, cropped backdrop: a quiet ring so the title leads. */
+export const HERO_MARK_SVG =
+  '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256"><path fill="#2B231C" d="M209.95 63.97A104 104 0 1 0 232 128L202 128A74 74 0 1 1 186.31 82.44Z"/><path fill="#F7931A" d="M128 114H231.05A104 104 0 0 1 231.05 142H128ZM74 128a54 54 0 1 1 108 0a54 54 0 1 1 -108 0Z"/></svg>';
 
 export const OG_THEME: IOgTheme = {
   siteName: SITE_NAME,
-  wordmark: { accent: 'Full', rest: 'Bitcoin' },
+  // The B of Bitcoin is the Bitcoin sign in orange, as in the header lockup.
+  siteNameParts: [{ text: 'GoFull' }, { text: '\u20bf', accent: true }, { text: 'itcoin' }],
   domain: 'gofullbitcoin.com',
   colors: {
-    paper: '#F7F3EC',
-    ink: '#1F1B17',
-    muted: '#5B534B',
-    rule: '#DDD5C8',
-    accent: '#8A4700',
-    bar: '#F7931A',
+    ground: '#17130F',
+    text: '#F5EFE6',
+    muted: '#BDB1A1',
+    rule: '#3B3128',
+    accent: '#F7931A',
+    onAccent: '#17130F',
   },
   fontFamily: OG_FONT_FAMILY,
   titleWeight: 800,
   markSrc: svgDataUri(BRAND_MARK_SVG),
+  heroMarkSrc: svgDataUri(HERO_MARK_SVG),
 };
 
 function toArrayBuffer(buffer: Buffer): ArrayBuffer {

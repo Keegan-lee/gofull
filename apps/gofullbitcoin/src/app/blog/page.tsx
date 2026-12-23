@@ -29,14 +29,14 @@ export default async function BlogIndexPage() {
 
   return (
     <div className="mx-auto max-w-page px-4 py-16 sm:px-6 lg:px-8">
-      <h1 className="font-display text-5xl font-extrabold leading-tight text-ink">Guides</h1>
+      <h1 className="display text-[clamp(2.75rem,6vw,5rem)] font-extrabold leading-[0.98] text-ink">Guides</h1>
 
       {visibleCategories.length > 0 && (
-        <nav className="mt-6" aria-label="Categories">
-          <ul className="flex flex-wrap gap-x-6 gap-y-2 font-ui text-[15px]">
+        <nav className="mt-8" aria-label="Categories">
+          <ul className="flex flex-wrap gap-2">
             {visibleCategories.map((cat) => (
               <li key={cat._id}>
-                <Link href={`/blog/${slugOf(cat.slug)}`} className="link text-link">
+                <Link href={`/blog/${slugOf(cat.slug)}`} className="chip hover:bg-brand hover:text-on-brand">
                   {cat.title}
                 </Link>
               </li>
