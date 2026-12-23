@@ -23,16 +23,17 @@ interface ISiteHeaderProps {
  */
 export function SiteHeader({ wordmark, nav, action, sister }: ISiteHeaderProps) {
   const links = nav.map((item) => (
-    <Link key={item.href + item.label} href={item.href} className="link-quiet text-ink">
+    <Link key={item.href + item.label} href={item.href} className="link-quiet whitespace-nowrap text-ink">
       {item.label}
     </Link>
   ));
 
-  const sisterLink = sister && (
-    <a href={sister.href} rel="noopener" className="link-quiet text-ink-muted">
-      {sister.label}
-    </a>
-  );
+  const sisterLink = (extra = '') =>
+    sister && (
+      <a href={sister.href} rel="noopener" className={`link-quiet whitespace-nowrap text-ink-muted ${extra}`}>
+        {sister.label}
+      </a>
+    );
 
   return (
     <header className="sticky top-0 z-40 h-(--header-height) border-b border-rule bg-paper">
@@ -45,9 +46,10 @@ export function SiteHeader({ wordmark, nav, action, sister }: ISiteHeaderProps) 
           {wordmark}
         </Link>
 
-        <nav aria-label="Main" className="hidden items-center gap-7 font-ui text-[15px] font-medium lg:flex">
+        <nav aria-label="Main" className="hidden items-center gap-5 font-ui text-[15px] font-medium lg:flex xl:gap-7">
           {links}
-          {sisterLink}
+          {/* The sister link needs the room it gets from xl; below that it lives in the footer. */}
+          {sisterLink('hidden xl:inline')}
           {action && (
             <Link href={action.href} className="btn btn-sm ml-1">
               {action.label}
@@ -74,7 +76,7 @@ export function SiteHeader({ wordmark, nav, action, sister }: ISiteHeaderProps) 
               </Link>
             )}
             {links}
-            {sisterLink}
+            {sisterLink()}
           </nav>
         </details>
       </div>
@@ -93,12 +95,15 @@ interface ISiteFooterProps {
   riskLine?: string;
   /** Optional sister-site link at the end of the link row. Omit it to leave it out. */
   sister?: { name: string; url: string };
+  /** The site name as drawn in the lockup, when it is more than plain text. Defaults to siteName. */
+  name?: ReactNode;
 }
 
 /** Night footer: mark and name, one sentence, the risk line, one row of links, the copyright line. */
-export function SiteFooter({ siteName, siteUrl, publisher, mark, riskLine, sister }: ISiteFooterProps) {
+export function SiteFooter({ siteName, siteUrl, publisher, mark, riskLine, sister, name }: ISiteFooterProps) {
   const links = [
     { label: 'Guides', href: '/blog' },
+    { label: 'Glossary', href: '/glossary' },
     { label: 'Disclosures', href: '/disclosures' },
     { label: 'RSS', href: `${siteUrl}/feed/blog` },
     { label: 'llms.txt', href: `${siteUrl}/llms.txt` },
@@ -111,7 +116,7 @@ export function SiteFooter({ siteName, siteUrl, publisher, mark, riskLine, siste
           <div className="lg:col-span-7">
             <p className="display flex items-center gap-3 text-2xl font-bold text-on-night">
               {mark}
-              {siteName}
+              {name ?? siteName}
             </p>
             <p className="mt-6 max-w-[52ch] font-serif text-lg leading-relaxed text-on-night">
               {siteName} is published by {publisher.replace(/\.$/, '')}. Some links pay us a commission.{' '}

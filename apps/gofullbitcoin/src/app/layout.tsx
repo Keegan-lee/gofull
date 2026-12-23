@@ -7,7 +7,8 @@ import { SiteFooter } from '@/components/Shell/SiteFooter';
 import './globals.css';
 
 const bricolage = Bricolage_Grotesque({
-  subsets: ['latin'],
+  // latin-ext carries the Bitcoin sign (U+20BF) used in the wordmark.
+  subsets: ['latin', 'latin-ext'],
   weight: ['700', '800'],
   variable: '--font-bricolage',
   display: 'swap',

@@ -2,22 +2,31 @@ import Image from 'next/image';
 import { PortableText } from '@portabletext/react';
 import type { PortableTextBlock } from 'next-sanity';
 import type { ISanityImage } from '@gofull/blog/types';
+import { GlossaryTermLink } from '@gofull/blog/components';
+import { createGlossaryMatcher, linkGlossaryInBody } from '@gofull/blog/lib/glossary';
 import { imageFor } from '@/lib/sanity/image';
+import { GLOSSARY } from '@/lib/glossary';
+
+const glossary = createGlossaryMatcher(GLOSSARY);
 
 interface IPostBodyProps {
   body: PortableTextBlock[];
 }
 
 /**
- * Renders the Portable Text body inside the shared .post-body stylesheet.
+ * Renders the Portable Text body inside the shared .post-body stylesheet,
+ * linking the first mention of each glossary term to its definition.
  * Sections are numbered with CSS counters (a guide is a sequence), so heading
  * ids are unchanged.
  */
 export function PostBody({ body }: IPostBodyProps) {
+  // The first mention of each glossary term links to its definition.
+  const linked = linkGlossaryInBody(body, glossary);
+
   return (
     <div className="post-body" data-numbered="">
       <PortableText
-        value={body}
+        value={linked}
         components={{
           block: {
             h2: ({ children, value }) => {
@@ -52,6 +61,10 @@ export function PostBody({ body }: IPostBodyProps) {
             },
           },
           marks: {
+            glossaryTerm: ({ children, value }) => {
+              const term = glossary.terms.get(value?.slug);
+              return term ? <GlossaryTermLink term={term}>{children}</GlossaryTermLink> : <>{children}</>;
+            },
             link: ({ children, value }) => {
               const href = value?.href;
               const sponsored = value?.sponsored;

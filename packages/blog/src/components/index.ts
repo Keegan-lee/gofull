@@ -11,3 +11,4 @@ export { BitcoinIcon } from './BitcoinIcon';
 export { PostList, type IPostListItem } from './PostList';
 export { SiteHeader, SiteFooter, type INavItem } from './SiteChrome';
 export { GoFullGlyph, FullMarkHero } from './FullMark';
+export { GlossaryIndex, GlossaryTermView, GlossaryTermLink, GlossaryText } from './Glossary';

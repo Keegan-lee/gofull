@@ -142,3 +142,6 @@ export const allPartnersQuery = groq`*[_type == "partner" && !(_id in path("draf
   },
   logo
 }`;
+
+/** Live posts with their body as plain text, for the "Guides that use this term" list on glossary pages. */
+export const postsWithTextQuery = groq`*[${liveFilter}] | order(publishedAt desc) { ${postListFields}, "text": pt::text(body) }`;

@@ -23,6 +23,8 @@ export const HERO_MARK_SVG =
 
 export const OG_THEME: IOgTheme = {
   siteName: SITE_NAME,
+  // The B of Bitcoin is the Bitcoin sign in orange, as in the header lockup.
+  siteNameParts: [{ text: 'GoFull' }, { text: '\u20bf', accent: true }, { text: 'itcoin' }],
   domain: 'gofullbitcoin.com',
   colors: {
     ground: '#17130F',

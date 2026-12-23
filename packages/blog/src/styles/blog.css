@@ -465,6 +465,27 @@
   }
 }
 
+@keyframes symbol-in {
+  from {
+    opacity: 0;
+    scale: 0.6;
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+  }
+}
+
+/* One turn anticlockwise: the bar rises through the ring's opening and comes round to rest pointing east. */
+@keyframes core-spin {
+  from {
+    rotate: 0deg;
+  }
+  to {
+    rotate: -360deg;
+  }
+}
+
 @keyframes quarter-in {
   from {
     opacity: 0;
@@ -490,6 +511,17 @@
 
 .full-mark .full-mark-quarter {
   transform-origin: var(--qx, 50%) var(--qy, 50%);
+}
+
+/* The core turns about the disc's centre, not its own box (the bar makes the box lopsided). */
+.full-mark .full-mark-core {
+  transform-box: view-box;
+  transform-origin: 128px 128px;
+}
+
+.full-mark .full-mark-symbol {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -518,6 +550,16 @@
   .full-mark .full-mark-bar {
     animation: bar-in 420ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
     animation-delay: var(--bar-delay, 3100ms);
+  }
+
+  .full-mark .full-mark-symbol {
+    animation: symbol-in 380ms cubic-bezier(0.2, 0.9, 0.25, 1.2) both;
+    animation-delay: calc(var(--bar-delay, 3100ms) + 380ms);
+  }
+
+  .full-mark[data-spin] .full-mark-core {
+    animation: core-spin 1500ms cubic-bezier(0.55, 0, 0.15, 1.04) both;
+    animation-delay: calc(var(--bar-delay, 3100ms) + 640ms);
   }
 }
 
@@ -643,6 +685,83 @@
 
 .post-body a:hover {
   text-decoration-thickness: 2px;
+}
+
+/* ---------------------------------------------------------------------------
+ * Glossary terms in running text: a dotted underline in the text colour, so a
+ * definition reads differently from a link that leaves the page. On devices
+ * that hover, the short definition opens in a card under the word.
+ * ------------------------------------------------------------------------- */
+
+.glossary-link,
+.post-body a.glossary-link {
+  position: relative;
+  color: inherit;
+  text-decoration-line: underline;
+  text-decoration-style: dotted;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.24em;
+  text-decoration-color: var(--color-brand);
+  transition: text-decoration-color 150ms ease-out;
+}
+
+.glossary-link:hover,
+.post-body a.glossary-link:hover {
+  text-decoration-style: solid;
+  text-decoration-thickness: 2px;
+}
+
+.glossary-tip {
+  display: none;
+}
+
+@media (hover: hover) {
+  .glossary-link:hover .glossary-tip,
+  .glossary-link:focus-visible .glossary-tip {
+    position: absolute;
+    top: calc(100% + 0.5rem);
+    left: 0;
+    z-index: 30;
+    display: block;
+    width: max-content;
+    max-width: min(22rem, 70vw);
+    padding: 0.875rem 1rem;
+    border: 1px solid var(--color-rule);
+    border-radius: var(--radius-panel);
+    background-color: var(--color-surface);
+    box-shadow: var(--shadow-lift);
+    color: var(--color-ink-muted);
+    font-family: var(--font-ui);
+    font-size: 0.9375rem;
+    font-weight: 400;
+    font-style: normal;
+    line-height: 1.45;
+    text-align: left;
+    text-decoration: none;
+    white-space: normal;
+    pointer-events: none;
+    animation: glossary-tip-in 140ms ease-out both;
+  }
+}
+
+.glossary-tip-term {
+  display: block;
+  margin-bottom: 0.25rem;
+  color: var(--color-ink);
+  font-weight: 600;
+}
+
+@keyframes glossary-tip-in {
+  from {
+    opacity: 0;
+    translate: 0 -4px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glossary-link .glossary-tip {
+    animation: none;
+  }
 }
 
 .post-body strong {

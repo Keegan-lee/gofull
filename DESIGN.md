@@ -17,7 +17,7 @@ Using one structure for both would make the sites clones. They share a mark, a b
 "Going full" is drawn, not described. The same gesture runs through the mark, the motion and the layout:
 
 - **The mark** is a ring that is open at one side, with a solid disc inside and a bar that joins the disc to the ring's edge (the Full G). The disc is the full part.
-- **The hero mark fills on load.** On GoFullBitcoin the level rises in five steps, one per stage of the path. On GoFullCrypto the four quarters fill in turn, one per area of a crypto life. Then the bar locks in.
+- **The hero mark fills on load.** On GoFullBitcoin the level rises in five steps, one per stage of the path. On GoFullCrypto the four quarters fill in turn, one per area of a crypto life. Then the bar locks in. On GoFullBitcoin the Bitcoin sign then appears in the full disc, and the disc, bar and sign make one anticlockwise turn: the bar rises through the ring's opening, sweeps once round and settles pointing east.
 - **The path and the start steps fill as you scroll.** A line runs through the numbered nodes and fills in the brand colour as the section moves through the viewport; each node fills when the line reaches it.
 - **The header fills as you read.** A 3px brand line along the header's bottom edge tracks scroll position on every page.
 
@@ -130,11 +130,11 @@ Orange alone is about 2:1 against paper, so it is never text on paper. The focus
 
 **Radii:** pills. `control` and `chip` 999px, `panel` 20px, `image` 16px.
 
-**Wordmark:** the Full G (ink ring, orange fill) beside "GoFullBitcoin" in Bricolage 800. No colour accent inside the name.
+**Wordmark:** the Full G (ink ring, orange fill) beside "GoFull₿itcoin" in Bricolage 800. The B of Bitcoin is the Bitcoin sign (U+20BF, Bricolage's own glyph) in orange. It is the only colour inside the name. The rest of "Bitcoin" stays ink, because a whole orange word would be about 2:1 on paper. Screen readers get "GoFullBitcoin" (`SiteName.tsx`). The lockups, `logo.png` and the social cards draw the name the same way.
 
 **Home, in order**
 
-1. Hero: H1 "What would your life look like if you went all in on bitcoin?", the site description as the lede, "Start the path" (to #path) and "Read the guides", the risk line, and the hero Full G filling in five steps. On mobile the mark sits small above the H1.
+1. Hero: H1 "What would your life look like if you went all in on bitcoin?", the site description as the lede, "Start the path" (to #path) and "Read the guides", the risk line, and the hero Full G filling in five steps, then the Bitcoin sign and one turn of the core (`FullMarkHero bitcoin`). On mobile the mark sits small above the H1.
 2. The path (#path), on night: five numbered nodes on a fill track (vertical on mobile, horizontal from `lg`). Each stage lists up to three guides from its mapped categories, or its description only. No cards or icons.
    1. Start: your first buy
    2. Stack: buying regularly
@@ -145,7 +145,7 @@ Orange alone is about 2:1 against paper, so it is never text on paper. The focus
 4. Choosing what you'll use: comparison and wallet guides as list rows (hidden when empty).
 5. Latest guides, the first one as a lead item. There is no sister line and no link to GoFullCrypto.
 
-**Navigation:** The path, Wallets, Comparisons, Stack, Disclosures, and a "Start the path" button. No sister-site link. Wallets and Comparisons go to their category when it exists, otherwise to /blog.
+**Navigation:** The path, Wallets, Comparisons, Stack, Glossary, Disclosures, and a "Start the path" button. No sister-site link. Wallets and Comparisons go to their category when it exists, otherwise to /blog.
 
 **Post page:** the TOC and the body sections are numbered with CSS counters, so heading ids don't change. Section numbers sit in orange circles. The active TOC item is in the link colour with a brand bar on the TOC rail. The category chip above the title reads "Stage N of the path: {stage}" when the category maps to a stage.
 
@@ -193,14 +193,14 @@ Orange alone is about 2:1 against paper, so it is never text on paper. The focus
 6. Latest guides, the first one as a lead item.
 7. Sister panel: "Bitcoin only? GoFullBitcoin."
 
-**Navigation:** Start here (#start), Wallets, Comparisons, Stack, Disclosures, "Bitcoin only? GoFullBitcoin", and a "See the stack" button.
+**Navigation:** Start here (#start), Wallets, Comparisons, Stack, Glossary, Disclosures, "Bitcoin only? GoFullBitcoin" (from `xl`; below that it is in the footer), and a "See the stack" button.
 
 **Post page:** same structure as Bitcoin with crypto tokens. The TOC is not numbered; its active item gets the highlight fill and the brand bar on the rail.
 
 ## Shared structure
 
 - **Header:** solid paper, 64px, sticky, bottom rule, no blur, with the scroll progress line on its bottom edge and one action button. Below `lg` the links and the action fold into a native `<details>` menu.
-- **Footer:** night ground. The mark and site name, one sentence, the risk line, a two-column link list (Guides, Disclosures, RSS, llms.txt, plus the sister site on GoFullCrypto only), then the © line. GoFullBitcoin's footer has no sister-site link.
+- **Footer:** night ground. The mark and site name, one sentence, the risk line, a two-column link list (Guides, Glossary, Disclosures, RSS, llms.txt, plus the sister site on GoFullCrypto only), then the © line. GoFullBitcoin's footer has no sister-site link.
 - **Lists:** guides appear as ruled rows on a heavy top rule (date column, title, excerpt, category chip), never as card grids. The whole row is the link. On the home page and the blog index, the first item can be a lead: a larger title with its cover, or the title across nine columns when there is no cover.
 - **Partner cards:** logo, name, one line, where it's available ("Set up worldwide" or "Set up for {countries}"), and one `btn-sm` to `/go/{slug}` with `rel="sponsored"`.
 - **Post page:**
@@ -209,6 +209,18 @@ Orange alone is about 2:1 against paper, so it is never text on paper. The focus
   - FAQ heading: "Questions people ask". After the article, "Keep reading" lists up to three posts from the same category.
 - **Dates:** "12 March 2026" (en-CA month names, day first), always in a `<time dateTime>`.
 - **Empty states:** "No guides here yet." in a dashed panel. The 404 says "That page doesn't exist." and links to the guides and home.
+
+## Glossary
+
+Both sites have a glossary of the words a newcomer meets, at `/glossary` (A to Z index) and `/glossary/[slug]` (one term).
+
+- **Data.** Terms are typed code, not Sanity documents: `apps/<site>/src/lib/glossary.ts` (`GLOSSARY`). Each term has a slug, the term, a one-sentence `short` answer, `body` paragraphs, optional `matches` and optional `related` slugs. GoFullBitcoin's list is Bitcoin-only: no other coins or networks, and no "crypto".
+- **Writing a term.** The short answer stands alone and fits a hover card. The body says what it means for the reader in plain words, with the risk where there is one. Same copy rules as the rest of the site. No numbers that can go stale.
+- **Auto-linking.** `PostBody` runs `linkGlossaryInBody` (`packages/blog/src/lib/glossary.ts`) over every post body. It links the first mention of each term, at most 12 per post, case-insensitive and on whole words, longest phrase first. It skips headings and text that is already a link. The link (`GlossaryTermLink`) has a dotted brand underline and, on devices with hover, a card with the short answer. Editors never place these links by hand.
+- **Matching.** A term matches its own name unless `matches` is set, which then replaces it. Set `matches` when the name is an everyday word ("Spread" matches "bid-ask spread", not "spread"), or to add plurals and short forms. Two terms may not claim one phrase.
+- **Term page.** Breadcrumb, H1, the short answer as the lede, the body (itself auto-linked to other terms), related terms, up to six guides that mention the term, and previous / all / next.
+- **Discovery.** Both pages are in the header nav, the footer, the sitemap and `llms.txt`, with `DefinedTermSet` and `DefinedTerm` JSON-LD and their own OG and Twitter cards.
+- **Check.** `pnpm verify:seo` validates both lists (unique kebab-case slugs, a short answer and body, no shared phrases, related slugs that exist) and tests the linker.
 
 ## Pillar-to-category slugs (assumed, not yet in Sanity)
 
@@ -249,7 +261,7 @@ GoFullBitcoin's mark is Bitcoin-only artwork: no altcoin marks appear on GoFullB
 
 **Files.** `scripts/brand/build_marks.py` generates every mark from that one geometry. Don't hand-edit its outputs; change the script and rerun it.
 
-- `docs/brand/<bitcoin|crypto>/`: the logo kit. It holds the symbol, the reversed, mono-black and mono-white versions, the small cut, the app tile and three lockups (light, reversed, mono-black). Lockup names are outlined from the card fonts.
+- `docs/brand/<bitcoin|crypto>/`: the logo kit. It holds the symbol, the reversed, mono-black and mono-white versions, the small cut, the app tile and three lockups (light, reversed, mono-black). Lockup names are outlined from the card fonts. On GoFullBitcoin the B is the Bitcoin sign, orange except in the mono-black lockup.
 - `apps/<site>/public/brand/mark.svg` (app tile) and `apps/<site>/src/app/icon.svg` (small-cut tile).
 - `scripts/brand/render.sh <path to render_png.py>` then renders these from the SVGs in `apps/<site>/.brand-build/` (git-ignored):
   - `src/app/icon.png` (512x512);
@@ -272,14 +284,14 @@ The header lockup is `Wordmark.tsx` (mark plus name). The footer uses the night 
   - a footer with the meta (category, author) on the left and the domain on the right;
   - the Full G drawn large in a quiet ring colour, cropped off the bottom right with its bar and opening in view.
   Sentence case, no gradients, no uppercase labels. Each app's `OG_THEME` and `HERO_MARK_SVG` live in `src/lib/brand.ts`.
-- Each page segment has `opengraph-image.tsx` and `twitter-image.tsx`: the root (home and 404), `/blog`, `/disclosures`, `/blog/[slug]` (posts and category hubs), `/blog/authors/[slug]` and `/blog/tag/[slug]`. A new page segment must add both files next to its `page.tsx`.
+- Each page segment has `opengraph-image.tsx` and `twitter-image.tsx`: the root (home and 404), `/blog`, `/disclosures`, `/blog/[slug]` (posts and category hubs), `/blog/authors/[slug]`, `/blog/tag/[slug]`, `/glossary` and `/glossary/[slug]`. A new page segment must add both files next to its `page.tsx`.
 - Metadata comes from `packages/blog/src/lib/metadata.ts`: `buildRootMetadata` in `layout.tsx`, and `buildPageMetadata` / `buildPostMetadata` in pages. Pages leave `images` unset so Next.js attaches the segment's image files. A page that hand-rolls an `openGraph` object drops the image, so don't.
 - `/og/default.png` is the stable default card URL used by the root metadata.
 - Card fonts are static TTFs in `apps/<site>/src/og/fonts`, bundled through `outputFileTracingIncludes`.
 
 **Sitemap and llms.txt.**
 
-- `sitemap.ts` and `robots.txt` in both apps call `buildSitemapEntries` and `buildRobotsTxt` (`packages/blog/src/lib/sitemap.ts`). The sitemap lists `/`, `/blog`, `/disclosures`, every live post with its newest date, categories and authors with live posts, and the RSS feed. It never lists `/studio`, `/api` or `/go`. robots.txt disallows `/studio`, `/api/` and `/go/` and points at `/sitemap.xml`.
+- `sitemap.ts` and `robots.txt` in both apps call `buildSitemapEntries` and `buildRobotsTxt` (`packages/blog/src/lib/sitemap.ts`). The sitemap lists `/`, `/blog`, `/disclosures`, `/glossary` and every term, every live post with its newest date, categories and authors with live posts, and the RSS feed. It never lists `/studio`, `/api` or `/go`. robots.txt disallows `/studio`, `/api/` and `/go/` and points at `/sitemap.xml`.
 - `llms.txt` follows llmstxt.org: H1 site name, a blockquote summary, main pages, the site's pillars, every live guide from Sanity grouped by category, policies, and discovery links. Built by `buildLlmsTxt` (`packages/blog/src/lib/llms.ts`). GoFullBitcoin's file has no "crypto" and no GoFullCrypto link.
 
 **Check.** `pnpm verify:seo` fails when a brand or icon file is missing or the wrong size, a page segment lacks its OG or Twitter image, a page hand-rolls `openGraph`, a route skips the shared builders, the builders misbehave, or GoFullBitcoin's chrome, cards or `llms.txt` mention "crypto" or GoFullCrypto.

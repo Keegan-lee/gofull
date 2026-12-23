@@ -5,6 +5,8 @@ export const OG_CONTENT_TYPE = 'image/png';
 
 export interface IOgTheme {
   siteName: string;
+  /** The site name as drawn in the lockup, when some characters take the accent colour. Defaults to siteName. */
+  siteNameParts?: Array<{ text: string; accent?: boolean }>;
   /** Bare domain shown in the footer, e.g. gofullcrypto.com. */
   domain: string;
   colors: {
@@ -102,7 +104,13 @@ export function OgCard({ theme, content }: { theme: IOgTheme; content: IOgCardCo
         <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
           <img src={theme.markSrc} width={52} height={52} alt="" />
           <div style={{ display: 'flex', fontSize: 34, fontWeight: theme.titleWeight, letterSpacing: -0.5 }}>
-            {theme.siteName}
+            {theme.siteNameParts
+              ? theme.siteNameParts.map((part, i) => (
+                  <span key={i} style={part.accent ? { color: c.accent } : undefined}>
+                    {part.text}
+                  </span>
+                ))
+              : theme.siteName}
           </div>
         </div>
 

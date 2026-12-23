@@ -8,6 +8,7 @@ import {
   type ISitemapAuthor,
 } from '@gofull/blog/lib/sitemap';
 import { SITE_URL } from '@/lib/constants';
+import { GLOSSARY } from '@/lib/glossary';
 
 export const revalidate = 3600;
 
@@ -19,5 +20,5 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     sanityFetch<ISitemapAuthor[]>(sitemapAuthorsQuery).catch(() => []),
   ]);
 
-  return buildSitemapEntries({ siteUrl: SITE_URL, posts, categories, authors });
+  return buildSitemapEntries({ siteUrl: SITE_URL, posts, categories, authors, glossary: GLOSSARY.map((t) => t.slug) });
 }

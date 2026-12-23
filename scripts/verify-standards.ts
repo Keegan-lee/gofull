@@ -9,6 +9,9 @@ import { join, relative, resolve } from 'node:path';
 import { buildSitemapEntries, buildRobotsTxt } from '../packages/blog/src/lib/sitemap';
 import { buildLlmsTxt, validateLlmsTxt } from '../packages/blog/src/lib/llms';
 import { buildPageMetadata, buildPostMetadata, buildRootMetadata } from '../packages/blog/src/lib/metadata';
+import { createGlossaryMatcher, createLinkState, linkGlossaryInBody, validateGlossary } from '../packages/blog/src/lib/glossary';
+import { GLOSSARY as BITCOIN_GLOSSARY } from '../apps/gofullbitcoin/src/lib/glossary';
+import { GLOSSARY as CRYPTO_GLOSSARY } from '../apps/gofullcrypto/src/lib/glossary';
 
 const root = resolve(__dirname, '..');
 const failures: string[] = [];
@@ -119,6 +122,14 @@ for (const site of sites) {
   const llmsRoute = readFileSync(join(src, 'llms.txt', 'route.ts'), 'utf8');
   check(llmsRoute.includes('buildLlmsTxt'), label + 'llms.txt route must use buildLlmsTxt');
 
+  // Glossary: index and term routes, listed in the sitemap and llms.txt, linked from post bodies.
+  check(existsSync(join(src, 'glossary', 'page.tsx')), label + 'missing /glossary page');
+  check(existsSync(join(src, 'glossary', '[slug]', 'page.tsx')), label + 'missing /glossary/[slug] page');
+  check(readFileSync(join(src, 'sitemap.ts'), 'utf8').includes('glossary:'), label + 'sitemap.ts must pass the glossary');
+  check(llmsRoute.includes('GLOSSARY'), label + 'llms.txt must list the glossary');
+  const postBody = readFileSync(join(appDir, 'src/components/Blog/PostBody.tsx'), 'utf8');
+  check(postBody.includes('linkGlossaryInBody'), label + 'PostBody must link glossary terms');
+
   // 4. Bitcoin-only purity for GoFullBitcoin chrome, metadata, social cards and llms.txt.
   if (site.bitcoinOnly) {
     const files = [
@@ -131,6 +142,8 @@ for (const site of sites) {
       'src/og/guides-card.tsx',
       'src/og/disclosures-card.tsx',
       'src/og/blog-card.tsx',
+      'src/og/glossary-card.tsx',
+      'src/lib/glossary.ts',
       'src/components/Shell/Wordmark.tsx',
       'src/components/Shell/BrandMark.tsx',
       'public/brand/mark.svg',
@@ -149,7 +162,45 @@ for (const site of sites) {
   }
 }
 
-// 5. Builder behaviour.
+// 5. Glossaries are valid: unique kebab-case slugs, no missing related terms, no phrase claimed twice.
+for (const [name, terms] of [
+  ['gofullbitcoin', BITCOIN_GLOSSARY],
+  ['gofullcrypto', CRYPTO_GLOSSARY],
+] as const) {
+  for (const problem of validateGlossary(terms)) failures.push(name + ' glossary: ' + problem);
+}
+
+// The linker: first mention only, never inside headings or existing links, whole words only.
+{
+  const matcher = createGlossaryMatcher(BITCOIN_GLOSSARY);
+  const body = [
+    { _type: 'block', _key: 'h', style: 'h2', markDefs: [], children: [{ _type: 'span', _key: 'h1', text: 'Your hardware wallet', marks: [] }] },
+    {
+      _type: 'block',
+      _key: 'p',
+      style: 'normal',
+      markDefs: [{ _key: 'l', _type: 'link', href: 'https://example.com' }],
+      children: [
+        { _type: 'span', _key: 'a', text: 'Buy sats, then use a hardware wallet. ', marks: [] },
+        { _type: 'span', _key: 'b', text: 'A self-custody link', marks: ['l'] },
+        { _type: 'span', _key: 'c', text: ' Another hardware wallet, and satsback.', marks: [] },
+      ],
+    },
+  ];
+  const linked = linkGlossaryInBody(body as never, matcher, createLinkState()) as unknown as Array<{
+    children: Array<{ text: string; marks?: string[] }>;
+    markDefs?: Array<{ _type: string; slug?: string }>;
+  }>;
+  const glossaryMarks = linked[1].markDefs?.filter((d) => d._type === 'glossaryTerm').map((d) => d.slug) ?? [];
+  check(linked[0].children.length === 1, 'glossary linker must leave headings alone');
+  check(glossaryMarks.join(',') === 'sats,hardware-wallet', 'glossary linker should link sats and hardware-wallet once each, got ' + glossaryMarks.join(','));
+  check(!linked[1].children.some((c) => c.marks?.includes('l') && c.marks.some((m) => m.startsWith('glossary-'))), 'glossary linker must skip text inside links');
+}
+
+const withGlossary = buildSitemapEntries({ siteUrl: 'https://gofullbitcoin.com', posts: [], categories: [], authors: [], glossary: ['sats'] }).map((e) => e.url);
+check(withGlossary.includes('https://gofullbitcoin.com/glossary') && withGlossary.includes('https://gofullbitcoin.com/glossary/sats'), 'sitemap builder must list the glossary');
+
+// 6. Builder behaviour.
 const brand = { name: 'GoFullCrypto', url: 'https://gofullcrypto.com', description: 'Desc', publisher: 'Pub' };
 const sitemap = buildSitemapEntries({
   siteUrl: brand.url,
@@ -201,4 +252,4 @@ if (failures.length > 0) {
   process.exit(1);
 }
 for (const n of notes) console.log(n);
-console.log('Standards check passed: brand icons, OG/Twitter image coverage, sitemap, robots.txt and llms.txt.');
+console.log('Standards check passed: brand icons, OG/Twitter image coverage, sitemap, robots.txt, llms.txt and glossary.');

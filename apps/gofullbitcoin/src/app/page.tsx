@@ -86,7 +86,7 @@ export default async function HomePage() {
         </div>
 
         <figure className="order-first w-full max-w-[8.5rem] sm:max-w-[12rem] lg:order-none lg:col-span-5 lg:mx-auto lg:max-w-none">
-          <FullMarkHero variant="level" className="w-full text-ink" />
+          <FullMarkHero variant="level" bitcoin className="w-full text-ink" />
           <figcaption className="mt-6 hidden text-center font-ui text-[15px] text-ink-muted lg:block">
             Five stages, from first buy to fully in.{' '}
             <a href="#path" className="link text-link">

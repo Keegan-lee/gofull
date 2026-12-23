@@ -22,6 +22,8 @@ export interface ISitemapInput {
   posts: ISitemapPost[];
   categories: ISitemapCategory[];
   authors: ISitemapAuthor[];
+  /** Glossary term slugs. When present, /glossary and every /glossary/<slug> are listed. */
+  glossary?: string[];
 }
 
 /** Paths that must never appear in a sitemap. */
@@ -41,9 +43,10 @@ function latest(dates: Array<string | undefined>): string | undefined {
  * Sitemap standard for both sites: home, guides index and disclosures, every
  * live post (lastModified from the newest of lastReviewed, _updatedAt and
  * publishedAt), every category and author with live posts, plus the RSS feed.
+ * The glossary index and its terms are listed when the site has a glossary.
  * Never lists /studio, /api or /go.
  */
-export function buildSitemapEntries({ siteUrl, posts, categories, authors }: ISitemapInput): MetadataRoute.Sitemap {
+export function buildSitemapEntries({ siteUrl, posts, categories, authors, glossary = [] }: ISitemapInput): MetadataRoute.Sitemap {
   const newest = latest(posts.flatMap((p) => [p.lastReviewed, p._updatedAt, p.publishedAt]));
   const entries: MetadataRoute.Sitemap = [
     { url: join(siteUrl, '/'), ...(newest ? { lastModified: newest } : {}), changeFrequency: 'daily', priority: 1 },
@@ -71,6 +74,13 @@ export function buildSitemapEntries({ siteUrl, posts, categories, authors }: ISi
   for (const author of authors) {
     if (author.slug && author.postCount > 0) {
       entries.push({ url: join(siteUrl, '/blog/authors/' + author.slug), changeFrequency: 'weekly', priority: 0.4 });
+    }
+  }
+
+  if (glossary.length > 0) {
+    entries.push({ url: join(siteUrl, '/glossary'), changeFrequency: 'weekly', priority: 0.6 });
+    for (const slug of glossary) {
+      if (slug) entries.push({ url: join(siteUrl, '/glossary/' + slug), changeFrequency: 'monthly', priority: 0.5 });
     }
   }
 

@@ -16,7 +16,7 @@ The wordmark in the lockups is outlined from the TTFs in apps/<site>/src/og/font
 so the SVGs have no live text.
 
 Needs: python3 with fonttools (`pip install fonttools`).
-PNG/ICO rendering: see scripts/brand/README.md.
+PNG/ICO rendering: scripts/brand/render.sh (usage in DESIGN.md, "Brand marks, icons and social cards").
 """
 
 from __future__ import annotations
@@ -113,6 +113,9 @@ class Site:
     tile_bg: str
     tile_ring: str
     tile_fill: str
+    # The name as set in the lockup, and which of its characters take the brand colour.
+    wordmark: str = ""
+    accent: frozenset[int] = frozenset()
 
 
 SITES = [
@@ -128,6 +131,9 @@ SITES = [
         tile_bg="#1C1814",
         tile_ring="#F5EFE6",
         tile_fill="#F7931A",
+        # The B of Bitcoin is the Bitcoin sign (U+20BF, Bricolage's own glyph), in orange.
+        wordmark="GoFull\u20bfitcoin",
+        accent=frozenset({6}),
     ),
     Site(
         key="crypto",
@@ -145,36 +151,45 @@ SITES = [
 ]
 
 
-def outline_text(font_path: Path, text: str, cap_target: float) -> tuple[str, float, float]:
-    """Return (svg path d, advance width, cap height) for text scaled so caps are cap_target tall."""
+def outline_text(
+    font_path: Path, text: str, cap_target: float, accent: frozenset[int] = frozenset()
+) -> tuple[str, str, float, float]:
+    """Return (base path d, accent path d, advance width, cap height) for text scaled so caps are cap_target tall.
+
+    Characters whose index is in `accent` go to the second path so they can take another colour.
+    """
     font = TTFont(font_path)
     glyph_set = font.getGlyphSet()
     cmap = font.getBestCmap()
-    upm = font["head"].unitsPerEm
-    cap = getattr(font["OS/2"], "sCapHeight", 0) or upm * 0.7
+    cap = getattr(font["OS/2"], "sCapHeight", 0) or font["head"].unitsPerEm * 0.7
     scale = cap_target / cap
-    pen = SVGPathPen(glyph_set)
+    base_pen = SVGPathPen(glyph_set)
+    accent_pen = SVGPathPen(glyph_set)
     x = 0.0
     kern = None
     prev = None
     if "GPOS" not in font and "kern" in font:
         kern = font["kern"].kernTables[0]
-    for ch in text:
+    for i, ch in enumerate(text):
         name = cmap[ord(ch)]
         if kern and prev:
             x += kern.kernTable.get((prev, name), 0)
         glyph = glyph_set[name]
-        tp = TransformPen(pen, (scale, 0, 0, -scale, x * scale, 0))
-        glyph.draw(tp)
+        pen = accent_pen if i in accent else base_pen
+        glyph.draw(TransformPen(pen, (scale, 0, 0, -scale, x * scale, 0)))
         x += glyph.width
         prev = name
-    return pen.getCommands(), x * scale, cap_target
+    return base_pen.getCommands(), accent_pen.getCommands(), x * scale, cap_target
 
 
-def lockup(site: Site, ring: str, fill: str, text: str) -> str:
-    """Horizontal lockup: symbol (cap-height x 1.5) then the outlined wordmark."""
+def lockup(site: Site, ring: str, fill: str, text: str, accent: str | None = None) -> str:
+    """Horizontal lockup: symbol (cap-height x 1.5) then the outlined wordmark.
+
+    `accent` colours the site's accent characters (the orange Bitcoin B); it defaults to the fill colour.
+    """
     cap = 100.0
-    d, width, _ = outline_text(ROOT / "apps" / site.app / "src/og/fonts" / site.font, site.name, cap)
+    font = ROOT / "apps" / site.app / "src/og/fonts" / site.font
+    d, d_accent, width, _ = outline_text(font, site.wordmark or site.name, cap, site.accent)
     mark = 168.0  # symbol box; ring outer diameter ~ 1.37 x cap height
     gap = 36.0
     k = mark / 256
@@ -188,6 +203,8 @@ def lockup(site: Site, ring: str, fill: str, text: str) -> str:
         f'<path fill="{ring}" d="{ring_path(g)}"/><path fill="{fill}" d="{fill_path(g)}"/></g>'
     )
     word = f'<path fill="{text}" transform="translate({n(tx)} {n(y_base)})" d="{d}"/>'
+    if d_accent:
+        word += f'<path fill="{accent or fill}" transform="translate({n(tx)} {n(y_base)})" d="{d_accent}"/>'
     return (
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {n(total)} {n(h)}" width="{n(total)}" height="{n(h)}">'
         f"{sym}{word}</svg>"
@@ -214,7 +231,7 @@ def main() -> int:
         write(kit / "app-tile.svg", tile(MASTER, s.tile_bg, s.tile_ring, s.tile_fill, 0.72, 56))
         write(kit / "lockup.svg", lockup(s, s.ink, s.brand, s.ink))
         write(kit / "lockup-reversed.svg", lockup(s, s.paper, s.brand_on_dark, s.paper))
-        write(kit / "lockup-mono-black.svg", lockup(s, "#000000", "#000000", "#000000"))
+        write(kit / "lockup-mono-black.svg", lockup(s, "#000000", "#000000", "#000000", "#000000"))
 
         # Site files.
         write(app / "public/brand/mark.svg", tile(MASTER, s.tile_bg, s.tile_ring, s.tile_fill, 0.72, 56))

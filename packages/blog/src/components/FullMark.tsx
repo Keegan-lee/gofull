@@ -67,7 +67,24 @@ interface IFullMarkHeroProps {
   className?: string;
   /** Delay before the bar appears, so it lands after the fill. */
   barDelayMs?: number;
+  /**
+   * GoFullBitcoin only: once the disc is full and the bar is out, the Bitcoin
+   * symbol appears in the disc and the filled part makes one turn
+   * anticlockwise, up through the ring's opening and round to rest pointing east.
+   */
+  bitcoin?: boolean;
 }
+
+/*
+ * The Bitcoin symbol (the tilted B with two strokes) from @web3icons/react
+ * (MIT), on its 24 grid. Centred on the disc and sized like the official
+ * coin, knocked out of the orange in the paper colour.
+ */
+const BITCOIN_SYMBOL =
+  'M18.763 10.236c.28-1.895-1.155-2.905-3.131-3.591l.64-2.553-1.56-.389-.623 2.49-1.245-.297.631-2.508L11.915 3l-.641 2.562-.992-.234v-.01l-2.157-.54-.415 1.668s1.155.272 1.137.28c.631.163.74.578.722.903l-.722 2.923.162.054-.171-.036-1.02 4.087c-.072.19-.27.478-.712.36.018.028-1.128-.27-1.128-.27l-.776 1.778 2.03.505 1.11.289-.65 2.59 1.56.387.633-2.562 1.253.324-.64 2.554 1.56.388.641-2.59c2.662.505 4.665.308 5.505-2.102.676-1.94-.037-3.05-1.435-3.79 1.02-.225 1.786-.902 1.985-2.282zm-3.564 4.999c-.479 1.94-3.745.884-4.8.63l.857-3.436c1.055.27 4.448.784 3.943 2.796zm.478-5.026c-.433 1.76-3.158.866-4.033.65l.775-3.113c.885.217 3.718.632 3.258 2.463';
+/** Centre of the symbol's outline on its 24 grid, and the scale that fits it to the disc. */
+const BITCOIN_SYMBOL_CENTRE = { x: 12, y: 12 };
+const BITCOIN_SYMBOL_SCALE = 3.55;
 
 const QUARTERS: { d: string; qx: string; qy: string }[] = [
   // Clockwise from top left, matching the 2x2 order on the page.
@@ -82,7 +99,7 @@ const QUARTERS: { d: string; qx: string; qy: string }[] = [
  * and the fill uses the site's brand token, so it follows the theme. The
  * finished state is the default; motion only plays without reduced motion.
  */
-export function FullMarkHero({ variant, className = '', barDelayMs }: IFullMarkHeroProps) {
+export function FullMarkHero({ variant, className = '', barDelayMs, bitcoin = false }: IFullMarkHeroProps) {
   const style = barDelayMs ? ({ '--bar-delay': `${barDelayMs}ms` } as CSSProperties) : undefined;
   return (
     <svg
@@ -90,6 +107,7 @@ export function FullMarkHero({ variant, className = '', barDelayMs }: IFullMarkH
       viewBox="0 0 256 256"
       className={`full-mark ${className}`}
       style={style}
+      data-spin={bitcoin ? '' : undefined}
       aria-hidden="true"
       focusable="false"
     >
@@ -99,6 +117,8 @@ export function FullMarkHero({ variant, className = '', barDelayMs }: IFullMarkH
         </clipPath>
       </defs>
       <path className="full-mark-ring" fill="currentColor" d={MASTER.ring} />
+      {/* The filled part: disc, bar and (on GoFullBitcoin) the symbol turn together. */}
+      <g className="full-mark-core">
       {variant === 'level' ? (
         <g clipPath={`url(#full-mark-disc-${variant})`}>
           <rect className="full-mark-level" x="74" y="74" width="108" height="108" fill="var(--color-brand)" />
@@ -119,6 +139,18 @@ export function FullMarkHero({ variant, className = '', barDelayMs }: IFullMarkH
         </>
       )}
       <path className="full-mark-bar" fill="var(--color-brand)" d={MASTER.bar} />
+      {bitcoin && (
+        // The outer group animates about its own centre; the inner one places the symbol on the disc.
+        <g className="full-mark-symbol">
+          <path
+            fill="var(--color-paper)"
+            d={BITCOIN_SYMBOL}
+            transform={`translate(128 128) scale(${BITCOIN_SYMBOL_SCALE}) translate(${-BITCOIN_SYMBOL_CENTRE.x} ${-BITCOIN_SYMBOL_CENTRE.y})`}
+          />
+        </g>
+      )}
+      </g>
     </svg>
   );
 }
+
