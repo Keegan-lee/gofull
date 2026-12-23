@@ -476,12 +476,18 @@
   }
 }
 
-/* One turn anticlockwise: the bar rises through the ring's opening and comes round to rest pointing east. */
+/*
+ * The core aims the bar up and to the right (--bar-aim) the moment the disc is full, which can't be
+ * seen because a full disc looks the same at any angle. The bar comes out there, the symbol appears,
+ * then the core sweeps anticlockwise the rest of the way round to rest pointing east.
+ */
 @keyframes core-spin {
-  from {
-    rotate: 0deg;
+  0%,
+  30% {
+    rotate: var(--bar-aim, -45deg);
+    animation-timing-function: cubic-bezier(0.55, 0, 0.15, 1.04);
   }
-  to {
+  100% {
     rotate: -360deg;
   }
 }
@@ -557,9 +563,10 @@
     animation-delay: calc(var(--bar-delay, 3100ms) + 380ms);
   }
 
+  /* Forwards only: before the bar delay the core stays upright, so the level rises level. 30% of 2140ms is the 640ms hold. */
   .full-mark[data-spin] .full-mark-core {
-    animation: core-spin 1500ms cubic-bezier(0.55, 0, 0.15, 1.04) both;
-    animation-delay: calc(var(--bar-delay, 3100ms) + 640ms);
+    animation: core-spin 2140ms linear forwards;
+    animation-delay: var(--bar-delay, 3100ms);
   }
 }
 

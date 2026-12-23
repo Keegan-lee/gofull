@@ -17,7 +17,7 @@ Using one structure for both would make the sites clones. They share a mark, a b
 "Going full" is drawn, not described. The same gesture runs through the mark, the motion and the layout:
 
 - **The mark** is a ring that is open at one side, with a solid disc inside and a bar that joins the disc to the ring's edge (the Full G). The disc is the full part.
-- **The hero mark fills on load.** On GoFullBitcoin the level rises in five steps, one per stage of the path. On GoFullCrypto the four quarters fill in turn, one per area of a crypto life. Then the bar locks in. On GoFullBitcoin the Bitcoin sign then appears in the full disc, and the disc, bar and sign make one anticlockwise turn: the bar rises through the ring's opening, sweeps once round and settles pointing east.
+- **The hero mark fills on load.** On GoFullBitcoin the level rises in five steps, one per stage of the path. On GoFullCrypto the four quarters fill in turn, one per area of a crypto life. Then the bar locks in. On GoFullBitcoin the bar instead comes out at about 45 degrees, over the top end of the ring, and the Bitcoin sign appears in the full disc. Then the disc, bar and sign sweep anticlockwise the rest of the way round and settle with the bar pointing east.
 - **The path and the start steps fill as you scroll.** A line runs through the numbered nodes and fills in the brand colour as the section moves through the viewport; each node fills when the line reaches it.
 - **The header fills as you read.** A 3px brand line along the header's bottom edge tracks scroll position on every page.
 
