@@ -1,4 +1,5 @@
 import type { IPost, ISiteSettings, ICategory, IAuthor } from '../types';
+import { DEFAULT_LOCALE, LOCALE_INFO, localePath, type Locale } from './i18n';
 
 interface IOrganizationLd {
   '@type': 'Organization';
@@ -26,7 +27,7 @@ function buildOrganization(settings: ISiteSettings): IOrganizationLd {
 /**
  * Builds BlogPosting JSON-LD for a post page.
  */
-export function buildPostJsonLd(post: IPost, settings: ISiteSettings, canonicalUrl: string) {
+export function buildPostJsonLd(post: IPost, settings: ISiteSettings, canonicalUrl: string, locale: Locale = DEFAULT_LOCALE) {
   const org = buildOrganization(settings);
   const datePublished = post.publishedAt;
   const dateModified = post.lastReviewed || post.publishedAt;
@@ -44,7 +45,7 @@ export function buildPostJsonLd(post: IPost, settings: ISiteSettings, canonicalU
     publisher: org,
     mainEntityOfPage: { '@type': 'WebPage', '@id': canonicalUrl },
     ...(post.category ? { articleSection: post.category.title } : {}),
-    inLanguage: 'en',
+    inLanguage: LOCALE_INFO[locale].htmlLang,
   };
 
   return result;
@@ -105,12 +106,13 @@ export function buildOrganizationJsonLd(settings: ISiteSettings) {
 /**
  * Builds WebSite JSON-LD with llms.txt link.
  */
-export function buildWebSiteJsonLd(settings: ISiteSettings) {
+export function buildWebSiteJsonLd(settings: ISiteSettings, locale: Locale = DEFAULT_LOCALE) {
   return {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
     name: settings.siteName,
     url: settings.siteUrl,
+    inLanguage: LOCALE_INFO[locale].htmlLang,
     potentialAction: {
       '@type': 'SearchAction',
       target: `${settings.siteUrl}/blog?q={search_term_string}`,
@@ -135,7 +137,7 @@ export function buildCategoryJsonLd(category: ICategory, settings: ISiteSettings
 /**
  * Builds ProfilePage + Person JSON-LD for an author page.
  */
-export function buildAuthorJsonLd(author: IAuthor, settings: ISiteSettings) {
+export function buildAuthorJsonLd(author: IAuthor, settings: ISiteSettings, locale: Locale = DEFAULT_LOCALE) {
   return {
     '@context': 'https://schema.org',
     '@type': 'ProfilePage',
@@ -143,7 +145,7 @@ export function buildAuthorJsonLd(author: IAuthor, settings: ISiteSettings) {
       '@type': 'Person',
       name: author.name,
       description: author.bio,
-      url: `${settings.siteUrl}/blog/authors/${author.slug.current}`,
+      url: settings.siteUrl.replace(/\/$/, '') + localePath(locale, `/blog/authors/${author.slug.current}`),
     },
   };
 }
@@ -155,8 +157,15 @@ interface IDefinedTermInput {
 }
 
 /** DefinedTermSet JSON-LD for the /glossary index. */
-export function buildGlossaryJsonLd(input: { name: string; siteUrl: string; description: string; terms: IDefinedTermInput[] }) {
-  const setUrl = input.siteUrl.replace(/\/$/, '') + '/glossary';
+export function buildGlossaryJsonLd(input: {
+  name: string;
+  siteUrl: string;
+  description: string;
+  terms: IDefinedTermInput[];
+  locale?: Locale;
+}) {
+  const locale = input.locale ?? DEFAULT_LOCALE;
+  const setUrl = input.siteUrl.replace(/\/$/, '') + localePath(locale, '/glossary');
   return {
     '@context': 'https://schema.org',
     '@type': 'DefinedTermSet',
@@ -164,7 +173,7 @@ export function buildGlossaryJsonLd(input: { name: string; siteUrl: string; desc
     name: input.name,
     description: input.description,
     url: setUrl,
-    inLanguage: 'en-CA',
+    inLanguage: LOCALE_INFO[locale].htmlLang,
     hasDefinedTerm: input.terms.map((t) => ({
       '@type': 'DefinedTerm',
       name: t.term,
@@ -175,12 +184,14 @@ export function buildGlossaryJsonLd(input: { name: string; siteUrl: string; desc
 }
 
 /** DefinedTerm JSON-LD for one /glossary/<slug> page. */
-export function buildDefinedTermJsonLd(input: { siteUrl: string; setName: string; term: IDefinedTermInput }) {
-  const setUrl = input.siteUrl.replace(/\/$/, '') + '/glossary';
+export function buildDefinedTermJsonLd(input: { siteUrl: string; setName: string; term: IDefinedTermInput; locale?: Locale }) {
+  const locale = input.locale ?? DEFAULT_LOCALE;
+  const setUrl = input.siteUrl.replace(/\/$/, '') + localePath(locale, '/glossary');
   return {
     '@context': 'https://schema.org',
     '@type': 'DefinedTerm',
     '@id': setUrl + '/' + input.term.slug,
+    inLanguage: LOCALE_INFO[locale].htmlLang,
     name: input.term.term,
     description: input.term.short,
     url: setUrl + '/' + input.term.slug,

@@ -1,5 +1,6 @@
 import { DocumentTextIcon } from '@sanity/icons';
 import { defineArrayMember, defineField, defineType } from 'sanity';
+import { LANGUAGE_OPTIONS } from './translations';
 
 /**
  * Body block members shared across all GoFull sites.
@@ -82,6 +83,31 @@ export const postType = defineType({
           if (current.length > 64) return 'A slug is at most 64 characters.';
           const reserved = ['authors', 'tag', 'preview', 'page', 'go'];
           if (reserved.includes(current)) return 'This slug is reserved.';
+          return true;
+        }),
+    }),
+    defineField({
+      name: 'language',
+      type: 'string',
+      group: 'content',
+      description: 'The language this post is written in. English posts live at /blog, the others at /fr/blog, /es/blog and /hi/blog.',
+      options: { list: LANGUAGE_OPTIONS, layout: 'radio', direction: 'horizontal' },
+      initialValue: 'en',
+      validation: (rule) => rule.required(),
+    }),
+    defineField({
+      name: 'translationOf',
+      title: 'Translation of',
+      type: 'reference',
+      group: 'content',
+      to: [{ type: 'post' }],
+      description: 'For a French, Spanish or Hindi post: the English post it translates. Links the versions for the language menu and hreflang.',
+      options: { filter: 'coalesce(language, "en") == "en"' },
+      hidden: ({ document }) => (document?.language ?? 'en') === 'en',
+      validation: (rule) =>
+        rule.custom((value, context) => {
+          const language = (context.document?.language as string | undefined) ?? 'en';
+          if (language === 'en' && value) return 'An English post is the original; remove this link.';
           return true;
         }),
     }),

@@ -1,10 +1,15 @@
 import { renderOgImage } from '@gofull/blog/og';
+import { UI } from '@gofull/blog/lib/ui';
 import { OG_THEME, loadOgFonts } from '@/lib/brand';
+import { SITE_NAME } from '@/lib/constants';
+import { ogParams, type IOgProps } from './params';
 
-export default async function Card() {
+/** Social card for /disclosures. */
+export default async function Card(props: IOgProps) {
+  const ui = UI[(await ogParams(props)).card];
   return renderOgImage(
     OG_THEME,
-    {"title":"Disclosures","subtitle":"Affiliate disclosures and financial disclaimers for GoFullBitcoin.","label":"Policies"},
+    { title: ui.disclosuresTitle, subtitle: ui.disclosuresDescription(SITE_NAME), label: ui.policies },
     await loadOgFonts(),
   );
 }

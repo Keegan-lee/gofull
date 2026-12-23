@@ -3,14 +3,15 @@ import { PortableText } from '@portabletext/react';
 import type { PortableTextBlock } from 'next-sanity';
 import type { ISanityImage } from '@gofull/blog/types';
 import { GlossaryTermLink } from '@gofull/blog/components';
-import { createGlossaryMatcher, linkGlossaryInBody } from '@gofull/blog/lib/glossary';
+import { linkGlossaryInBody } from '@gofull/blog/lib/glossary';
+import { DEFAULT_LOCALE, type Locale } from '@gofull/blog/lib/i18n';
 import { imageFor } from '@/lib/sanity/image';
-import { GLOSSARY } from '@/lib/glossary';
-
-const glossary = createGlossaryMatcher(GLOSSARY);
+import { glossaryFor } from '@/lib/glossary-i18n';
 
 interface IPostBodyProps {
   body: PortableTextBlock[];
+  /** Language of the guide: terms link to the glossary in the same language. */
+  locale?: Locale;
 }
 
 /**
@@ -18,7 +19,8 @@ interface IPostBodyProps {
  * with ids on headings for the table of contents, linking the first mention of
  * each glossary term to its definition.
  */
-export function PostBody({ body }: IPostBodyProps) {
+export function PostBody({ body, locale = DEFAULT_LOCALE }: IPostBodyProps) {
+  const glossary = glossaryFor(locale).matcher;
   // The first mention of each glossary term links to its definition.
   const linked = linkGlossaryInBody(body, glossary);
 
@@ -62,7 +64,7 @@ export function PostBody({ body }: IPostBodyProps) {
           marks: {
             glossaryTerm: ({ children, value }) => {
               const term = glossary.terms.get(value?.slug);
-              return term ? <GlossaryTermLink term={term}>{children}</GlossaryTermLink> : <>{children}</>;
+              return term ? <GlossaryTermLink term={term} locale={locale}>{children}</GlossaryTermLink> : <>{children}</>;
             },
             link: ({ children, value }) => {
               const href = value?.href;

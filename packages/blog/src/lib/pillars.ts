@@ -1,4 +1,5 @@
 import { slugOf } from './slug';
+import { DEFAULT_LOCALE, localePath, type Locale } from './i18n';
 
 /** The category fields the pillar helpers need (allCategoriesQuery returns more). */
 export interface IPillarCategory {
@@ -37,7 +38,7 @@ export function postsFor<P extends IPillarPost>(
 }
 
 /** Link to the first existing category among the slugs, otherwise to /blog. */
-export function categoryHref(categories: IPillarCategory[], slugs: readonly string[]): string {
+export function categoryHref(categories: IPillarCategory[], slugs: readonly string[], locale: Locale = DEFAULT_LOCALE): string {
   const [first] = categoriesFor(categories, slugs);
-  return first ? `/blog/${slugOf(first.slug)}` : '/blog';
+  return localePath(locale, first ? `/blog/${slugOf(first.slug)}` : '/blog');
 }

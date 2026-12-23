@@ -1,5 +1,6 @@
 import { LinkIcon } from '@sanity/icons';
 import { defineArrayMember, defineField, defineType } from 'sanity';
+import { translationsField } from './translations';
 
 export const partnerType = defineType({
   name: 'partner',
@@ -133,6 +134,9 @@ export const partnerType = defineType({
         defineField({ name: 'alt', type: 'string', title: 'Alt text' }),
       ],
     }),
+    translationsField(() => [
+      defineField({ name: 'disclosureText', title: 'Disclosure text', type: 'text', rows: 2 }),
+    ]),
   ],
   preview: {
     select: { title: 'name', subtitle: 'kind' },

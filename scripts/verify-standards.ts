@@ -9,9 +9,25 @@ import { join, relative, resolve } from 'node:path';
 import { buildSitemapEntries, buildRobotsTxt } from '../packages/blog/src/lib/sitemap';
 import { buildLlmsTxt, validateLlmsTxt } from '../packages/blog/src/lib/llms';
 import { buildPageMetadata, buildPostMetadata, buildRootMetadata } from '../packages/blog/src/lib/metadata';
-import { createGlossaryMatcher, createLinkState, linkGlossaryInBody, validateGlossary } from '../packages/blog/src/lib/glossary';
+import {
+  createGlossaryMatcher,
+  createLinkState,
+  linkGlossaryInBody,
+  validateGlossary,
+  validateGlossaryTranslation,
+  type GlossaryTranslations,
+  type IGlossaryTerm,
+} from '../packages/blog/src/lib/glossary';
+import { LOCALES, PREFIXED_LOCALES } from '../packages/blog/src/lib/i18n';
+import { routeLocale } from '../packages/blog/src/lib/localeProxy';
 import { GLOSSARY as BITCOIN_GLOSSARY } from '../apps/gofullbitcoin/src/lib/glossary';
 import { GLOSSARY as CRYPTO_GLOSSARY } from '../apps/gofullcrypto/src/lib/glossary';
+import { fr as bitcoinFr } from '../apps/gofullbitcoin/src/lib/glossary-i18n/fr';
+import { es as bitcoinEs } from '../apps/gofullbitcoin/src/lib/glossary-i18n/es';
+import { hi as bitcoinHi } from '../apps/gofullbitcoin/src/lib/glossary-i18n/hi';
+import { fr as cryptoFr } from '../apps/gofullcrypto/src/lib/glossary-i18n/fr';
+import { es as cryptoEs } from '../apps/gofullcrypto/src/lib/glossary-i18n/es';
+import { hi as cryptoHi } from '../apps/gofullcrypto/src/lib/glossary-i18n/hi';
 
 const root = resolve(__dirname, '..');
 const failures: string[] = [];
@@ -54,7 +70,9 @@ function icoSizes(path: string): number[] {
 
 for (const site of sites) {
   const appDir = join(root, 'apps', site.app);
-  const src = join(appDir, 'src', 'app');
+  // Every page lives under app/[locale] (English unprefixed via src/proxy.ts); icons, sitemap and robots stay at app/.
+  const app = join(appDir, 'src', 'app');
+  const src = join(app, '[locale]');
   const label = site.app + ': ';
 
   // 1. Brand, favicon and app icon files.
@@ -80,8 +98,8 @@ for (const site of sites) {
       check(actual && actual.width === size[0] && actual.height === size[1], label + file + ' must be ' + size.join('x'));
     }
   }
-  if (existsSync(join(src, 'favicon.ico'))) {
-    const sizes = icoSizes(join(src, 'favicon.ico'));
+  if (existsSync(join(app, 'favicon.ico'))) {
+    const sizes = icoSizes(join(app, 'favicon.ico'));
     check(sizes.includes(16) && sizes.includes(32), label + 'favicon.ico must contain 16x16 and 32x32');
   }
   const mark = existsSync(join(appDir, 'src/components/Shell/BrandMark.tsx'))
@@ -94,10 +112,11 @@ for (const site of sites) {
   // 2. Social card coverage: every page segment ships its own OG and Twitter image.
   check(hasImageFile(src, 'opengraph-image'), label + 'root opengraph-image missing');
   check(hasImageFile(src, 'twitter-image'), label + 'root twitter-image missing');
-  check(existsSync(join(src, 'og', 'default.png', 'route.tsx')), label + 'missing /og/default.png route');
+  check(existsSync(join(app, 'og', 'default.png', 'route.tsx')), label + 'missing /og/default.png route');
   for (const dir of pageDirs(src)) {
     const route = '/' + relative(src, dir);
-    if (route.startsWith('/studio')) continue;
+    // The catch-all only renders not-found.
+    if (route.startsWith('/[...rest]')) continue;
     check(hasImageFile(dir, 'opengraph-image'), label + route + ' has no opengraph-image file');
     check(hasImageFile(dir, 'twitter-image'), label + route + ' has no twitter-image file');
   }
@@ -106,7 +125,6 @@ for (const site of sites) {
   // and must not hand-roll openGraph objects outside the shared builders.
   for (const dir of pageDirs(src)) {
     const route = '/' + relative(src, dir);
-    if (route.startsWith('/studio')) continue;
     const page = readFileSync(join(dir, 'page.tsx'), 'utf8');
     if (/openGraph:\s*{/.test(page)) {
       failures.push(label + route + ' hand-rolls openGraph; use buildPageMetadata/buildPostMetadata or omit metadata');
@@ -114,29 +132,41 @@ for (const site of sites) {
   }
 
   const layout = readFileSync(join(src, 'layout.tsx'), 'utf8');
-  check(layout.includes('buildRootMetadata'), label + 'layout.tsx must use buildRootMetadata');
+  check(layout.includes('buildRootMetadata'), label + '[locale]/layout.tsx must use buildRootMetadata');
+  check(layout.includes('LOCALE_INFO[locale].htmlLang'), label + '[locale]/layout.tsx must set <html lang> per language');
+  check(!existsSync(join(app, 'layout.tsx')), label + 'app/layout.tsx must not exist: the root layout is app/[locale]/layout.tsx');
+  check(existsSync(join(app, 'studio', 'layout.tsx')), label + 'studio needs its own root layout');
+  const proxy = existsSync(join(appDir, 'src', 'proxy.ts')) ? readFileSync(join(appDir, 'src', 'proxy.ts'), 'utf8') : '';
+  check(proxy.includes('routeLocale'), label + 'src/proxy.ts must route languages with routeLocale');
 
   // 3. Sitemap, robots and llms.txt routes use the shared builders.
-  check(readFileSync(join(src, 'sitemap.ts'), 'utf8').includes('buildSitemapEntries'), label + 'sitemap.ts must use buildSitemapEntries');
-  check(readFileSync(join(src, 'robots.txt', 'route.ts'), 'utf8').includes('buildRobotsTxt'), label + 'robots route must use buildRobotsTxt');
+  check(readFileSync(join(app, 'sitemap.ts'), 'utf8').includes('buildSitemapEntries'), label + 'sitemap.ts must use buildSitemapEntries');
+  check(readFileSync(join(app, 'robots.txt', 'route.ts'), 'utf8').includes('buildRobotsTxt'), label + 'robots route must use buildRobotsTxt');
   const llmsRoute = readFileSync(join(src, 'llms.txt', 'route.ts'), 'utf8');
   check(llmsRoute.includes('buildLlmsTxt'), label + 'llms.txt route must use buildLlmsTxt');
 
   // Glossary: index and term routes, listed in the sitemap and llms.txt, linked from post bodies.
   check(existsSync(join(src, 'glossary', 'page.tsx')), label + 'missing /glossary page');
   check(existsSync(join(src, 'glossary', '[slug]', 'page.tsx')), label + 'missing /glossary/[slug] page');
-  check(readFileSync(join(src, 'sitemap.ts'), 'utf8').includes('glossary:'), label + 'sitemap.ts must pass the glossary');
-  check(llmsRoute.includes('GLOSSARY'), label + 'llms.txt must list the glossary');
+  check(readFileSync(join(app, 'sitemap.ts'), 'utf8').includes('glossary:'), label + 'sitemap.ts must pass the glossary');
+  check(llmsRoute.includes('glossaryFor'), label + 'llms.txt must list the glossary in its language');
   const postBody = readFileSync(join(appDir, 'src/components/Blog/PostBody.tsx'), 'utf8');
   check(postBody.includes('linkGlossaryInBody'), label + 'PostBody must link glossary terms');
 
   // 4. Bitcoin-only purity for GoFullBitcoin chrome, metadata, social cards and llms.txt.
   if (site.bitcoinOnly) {
     const files = [
-      'src/app/llms.txt/route.ts',
+      'src/app/[locale]/llms.txt/route.ts',
+      'src/app/[locale]/layout.tsx',
+      'src/app/[locale]/page.tsx',
+      'src/app/[locale]/disclosures/page.tsx',
       'src/app/robots.txt/route.ts',
-      'src/app/layout.tsx',
       'src/app/manifest.ts',
+      'src/content/types.ts',
+      ...LOCALES.map((l) => 'src/content/' + l + '.ts'),
+      ...PREFIXED_LOCALES.map((l) => 'src/lib/glossary-i18n/' + l + '.ts'),
+      'src/components/Shell/SiteHeader.tsx',
+      'src/components/Shell/SiteFooter.tsx',
       'src/lib/brand.ts',
       'src/og/default-card.tsx',
       'src/og/guides-card.tsx',
@@ -154,7 +184,8 @@ for (const site of sites) {
       if (!existsSync(path)) continue;
       const text = readFileSync(path, 'utf8');
       check(!/gofullcrypto/i.test(text), label + file + ' references GoFullCrypto');
-      check(!/crypto/i.test(text.replace(/GoFullBitcoin/g, '')), label + file + ' mentions "crypto"');
+      // Latin-script "crypto" plus the Hindi spelling (क्रिप्टो).
+      check(!/crypto|क्रिप्टो/i.test(text.replace(/GoFullBitcoin/g, '')), label + file + ' mentions "crypto"');
     }
   }
   for (const file of ['public/brand/mark.svg', 'src/app/icon.svg']) {
@@ -168,6 +199,33 @@ for (const [name, terms] of [
   ['gofullcrypto', CRYPTO_GLOSSARY],
 ] as const) {
   for (const problem of validateGlossary(terms)) failures.push(name + ' glossary: ' + problem);
+}
+
+// Every glossary term is translated into every language, and translated phrases are unique within a language.
+for (const [name, terms, translations] of [
+  ['gofullbitcoin', BITCOIN_GLOSSARY, { fr: bitcoinFr, es: bitcoinEs, hi: bitcoinHi }],
+  ['gofullcrypto', CRYPTO_GLOSSARY, { fr: cryptoFr, es: cryptoEs, hi: cryptoHi }],
+] as Array<[string, IGlossaryTerm[], Record<string, GlossaryTranslations>]>) {
+  for (const [locale, t] of Object.entries(translations)) {
+    for (const problem of validateGlossaryTranslation(terms, t)) failures.push(name + ' glossary (' + locale + '): ' + problem);
+  }
+}
+
+// Language routing: English unprefixed, /en/ redirected, other languages kept, static files untouched.
+for (const [path, expected] of [
+  ['/', 'rewrite:/en'],
+  ['/glossary/sats', 'rewrite:/en/glossary/sats'],
+  ['/llms.txt', 'rewrite:/en/llms.txt'],
+  ['/fr', 'next'],
+  ['/hi/blog/x', 'next'],
+  ['/en/glossary', 'redirect:/glossary'],
+  ['/en', 'redirect:/'],
+  ['/en/blog/x/opengraph-image', 'next'],
+  ['/brand/logo.png', 'next'],
+] as const) {
+  const route = routeLocale(path);
+  const got = route.action === 'next' ? 'next' : route.action + ':' + route.pathname;
+  check(got === expected, 'routeLocale(' + path + ') should be ' + expected + ', got ' + got);
 }
 
 // The linker: first mention only, never inside headings or existing links, whole words only.
@@ -199,6 +257,9 @@ for (const [name, terms] of [
 
 const withGlossary = buildSitemapEntries({ siteUrl: 'https://gofullbitcoin.com', posts: [], categories: [], authors: [], glossary: ['sats'] }).map((e) => e.url);
 check(withGlossary.includes('https://gofullbitcoin.com/glossary') && withGlossary.includes('https://gofullbitcoin.com/glossary/sats'), 'sitemap builder must list the glossary');
+for (const l of PREFIXED_LOCALES) {
+  check(withGlossary.includes('https://gofullbitcoin.com/' + l + '/glossary/sats'), 'sitemap builder must list the glossary in ' + l);
+}
 
 // 6. Builder behaviour.
 const brand = { name: 'GoFullCrypto', url: 'https://gofullcrypto.com', description: 'Desc', publisher: 'Pub' };

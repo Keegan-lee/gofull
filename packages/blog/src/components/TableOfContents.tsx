@@ -12,6 +12,8 @@ interface ITableOfContentsProps {
    * background (GoFullCrypto).
    */
   variant?: 'numbered' | 'highlight';
+  /** Translated labels. */
+  labels?: { onThisPage: string; tableOfContents: string; backToTop: string };
 }
 
 const SCROLL_OFFSET = 96;
@@ -20,7 +22,9 @@ const SCROLL_OFFSET = 96;
  * Sticky "On this page" list. Tracks the heading currently in view with an
  * IntersectionObserver and marks it; level-3+ headings are indented.
  */
-export function TableOfContents({ headings, className = '', variant = 'highlight' }: ITableOfContentsProps) {
+const EN_LABELS = { onThisPage: 'On this page', tableOfContents: 'Table of contents', backToTop: 'Back to top' };
+
+export function TableOfContents({ headings, className = '', variant = 'highlight', labels = EN_LABELS }: ITableOfContentsProps) {
   const [activeId, setActiveId] = useState<string | null>(headings[0]?.id ?? null);
 
   useEffect(() => {
@@ -77,10 +81,10 @@ export function TableOfContents({ headings, className = '', variant = 'highlight
 
   return (
     <nav
-      aria-label="Table of contents"
+      aria-label={labels.tableOfContents}
       className={`sticky top-24 max-h-[calc(100dvh-8rem)] overflow-y-auto font-ui ${className}`}
     >
-      <h2 className="mb-4 text-sm font-semibold text-ink-muted">On this page</h2>
+      <h2 className="mb-4 text-sm font-semibold text-ink-muted">{labels.onThisPage}</h2>
       <ol
         className="toc-list relative flex flex-col gap-0.5 border-l-2 border-rule"
         data-numbered={numbered ? '' : undefined}
@@ -117,7 +121,7 @@ export function TableOfContents({ headings, className = '', variant = 'highlight
         onClick={backToTop}
         className="link mt-5 inline-block text-sm text-ink-muted"
       >
-        Back to top
+        {labels.backToTop}
       </a>
     </nav>
   );

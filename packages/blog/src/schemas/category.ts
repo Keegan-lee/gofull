@@ -1,5 +1,6 @@
 import { TagIcon } from '@sanity/icons';
 import { defineField, defineType } from 'sanity';
+import { translationsField } from './translations';
 
 export const categoryType = defineType({
   name: 'category',
@@ -81,6 +82,22 @@ export const categoryType = defineType({
       initialValue: false,
     }),
     defineField({ name: 'seo', type: 'seo' }),
+    translationsField(() => [
+      defineField({ name: 'title', type: 'string' }),
+      defineField({ name: 'description', type: 'text', rows: 3, validation: (rule) => rule.max(400) }),
+      defineField({
+        name: 'sidebarCta',
+        title: 'Sidebar CTA',
+        type: 'object',
+        fields: [
+          defineField({ name: 'eyebrow', type: 'string' }),
+          defineField({ name: 'heading', type: 'string' }),
+          defineField({ name: 'body', type: 'text', rows: 2 }),
+          defineField({ name: 'ctaLabel', type: 'string' }),
+          defineField({ name: 'secondaryLabel', type: 'string' }),
+        ],
+      }),
+    ]),
   ],
   preview: {
     select: { title: 'title', subtitle: 'kind' },

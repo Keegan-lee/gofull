@@ -2,6 +2,8 @@ import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { svgDataUri, type IOgFont, type IOgTheme } from '@gofull/blog/og';
 import type { IBrandSite } from '@gofull/blog/lib/metadata';
+import type { Locale } from '@gofull/blog/lib/i18n';
+import { siteCopy } from '@/content';
 import { SITE_NAME, SITE_URL, SITE_DESCRIPTION, PUBLISHER } from './constants';
 
 export const BRAND: IBrandSite = {
@@ -10,6 +12,19 @@ export const BRAND: IBrandSite = {
   description: SITE_DESCRIPTION,
   publisher: PUBLISHER,
 };
+
+/** The brand in a language: the description is translated, the name and URL are not. */
+export function brandFor(locale: Locale): IBrandSite {
+  return { ...BRAND, description: siteCopy(locale).description };
+}
+
+/**
+ * The language a social card is drawn in. Satori, which draws the cards, does
+ * not shape Devanagari, so Hindi pages get the English card.
+ */
+export function ogLocale(locale: Locale): Locale {
+  return locale === 'hi' ? 'en' : locale;
+}
 
 export const OG_FONT_FAMILY = 'Familjen Grotesk';
 

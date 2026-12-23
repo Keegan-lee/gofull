@@ -1,3 +1,5 @@
+import { DEFAULT_LOCALE, LOCALES, LOCALE_INFO, localePath, type Locale } from './i18n';
+
 export interface ILlmsLink {
   title: string;
   path: string;
@@ -14,6 +16,8 @@ export interface ILlmsPost {
   title: string;
   excerpt?: string;
   categoryTitle?: string;
+  /** Language of the post; defaults to the file's locale. */
+  language?: Locale;
 }
 
 export interface ILlmsInput {
@@ -28,14 +32,18 @@ export interface ILlmsInput {
   policies?: ILlmsLink[];
   /** Sister sites or related resources. Leave empty on GoFullBitcoin. */
   related?: ILlmsLink[];
+  /** Language of this file. Paths in sections are given unprefixed and prefixed here. */
+  locale?: Locale;
+  /** Heading for the guides section, e.g. "Guides" or "Guías". */
+  guidesHeading?: string;
 }
 
 function clean(text: string) {
   return text.replace(/\s+/g, ' ').trim();
 }
 
-function link(siteUrl: string, item: ILlmsLink) {
-  const url = item.path.startsWith('http') ? item.path : siteUrl.replace(/\/$/, '') + item.path;
+function link(siteUrl: string, item: ILlmsLink, locale: Locale = DEFAULT_LOCALE) {
+  const url = item.path.startsWith('http') ? item.path : siteUrl.replace(/\/$/, '') + localePath(locale, item.path);
   return '- [' + clean(item.title) + '](' + url + ')' + (item.description ? ': ' + clean(item.description) : '');
 }
 
@@ -46,6 +54,8 @@ function link(siteUrl: string, item: ILlmsLink) {
  */
 export function buildLlmsTxt(input: ILlmsInput): string {
   const { siteName, siteUrl, summary, details = [], sections = [], posts, policies = [], related = [] } = input;
+  const locale = input.locale ?? DEFAULT_LOCALE;
+  const at = (item: ILlmsLink) => link(siteUrl, item, locale);
   const out: string[] = ['# ' + siteName, '', '> ' + clean(summary), ''];
 
   for (const paragraph of details) {
@@ -55,12 +65,12 @@ export function buildLlmsTxt(input: ILlmsInput): string {
   for (const section of sections) {
     if (section.links.length === 0) continue;
     out.push('## ' + section.heading, '');
-    for (const item of section.links) out.push(link(siteUrl, item));
+    for (const item of section.links) out.push(at(item));
     out.push('');
   }
 
   if (posts.length > 0) {
-    out.push('## Guides', '');
+    out.push('## ' + (input.guidesHeading ?? 'Guides'), '');
     const groups = new Map<string, ILlmsPost[]>();
     for (const post of posts) {
       const key = post.categoryTitle || 'More guides';
@@ -69,7 +79,7 @@ export function buildLlmsTxt(input: ILlmsInput): string {
     for (const [category, group] of groups) {
       if (groups.size > 1) out.push('### ' + category, '');
       for (const post of group) {
-        out.push(link(siteUrl, { title: post.title, path: '/blog/' + post.slug, description: post.excerpt }));
+        out.push(link(siteUrl, { title: post.title, path: '/blog/' + post.slug, description: post.excerpt }, post.language ?? locale));
       }
       out.push('');
     }
@@ -77,14 +87,19 @@ export function buildLlmsTxt(input: ILlmsInput): string {
 
   if (policies.length > 0) {
     out.push('## Policies', '');
-    for (const item of policies) out.push(link(siteUrl, item));
+    for (const item of policies) out.push(at(item));
     out.push('');
   }
 
   out.push('## Discovery', '');
-  out.push(link(siteUrl, { title: 'llms.txt', path: '/llms.txt', description: 'this file' }));
-  out.push(link(siteUrl, { title: 'Sitemap', path: '/sitemap.xml', description: 'all public pages' }));
-  out.push(link(siteUrl, { title: 'RSS feed', path: '/feed/blog', description: 'latest guides' }));
+  out.push(at({ title: 'llms.txt', path: '/llms.txt', description: 'this file' }));
+  out.push(link(siteUrl, { title: 'Sitemap', path: '/sitemap.xml', description: 'all public pages, every language' }));
+  out.push(at({ title: 'RSS feed', path: '/feed/blog', description: 'latest guides' }));
+  for (const other of LOCALES.filter((l) => l !== locale)) {
+    out.push(
+      link(siteUrl, { title: 'llms.txt (' + LOCALE_INFO[other].nativeName + ')', path: '/llms.txt', description: 'this site in ' + LOCALE_INFO[other].htmlLang }, other),
+    );
+  }
   for (const item of related) out.push(link(siteUrl, item));
   out.push('');
 

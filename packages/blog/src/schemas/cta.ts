@@ -1,5 +1,6 @@
 import { BlockElementIcon } from '@sanity/icons';
 import { defineField, defineType } from 'sanity';
+import { translationsField } from './translations';
 
 export const ctaType = defineType({
   name: 'cta',
@@ -63,6 +64,12 @@ export const ctaType = defineType({
       description: 'Only one CTA should be marked as default.',
       initialValue: false,
     }),
+    translationsField(() => [
+      defineField({ name: 'heading', type: 'string' }),
+      defineField({ name: 'body', type: 'text', rows: 3 }),
+      defineField({ name: 'ctaLabel', title: 'Button label', type: 'string' }),
+      defineField({ name: 'secondaryLabel', title: 'Secondary label', type: 'string' }),
+    ]),
   ],
   preview: {
     select: { title: 'name', subtitle: 'ctaLabel' },

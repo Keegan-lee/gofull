@@ -32,3 +32,5 @@ export {
   siteSettingsType,
   tagType,
 };
+
+export { translationsField, TRANSLATION_LANGUAGES, LANGUAGE_OPTIONS } from './translations';

@@ -9,6 +9,7 @@
  *   editors placing links by hand.
  */
 import type { PortableTextBlock } from '@portabletext/types';
+import { DEFAULT_LOCALE, LOCALE_INFO, compareText, localePath, type Locale } from './i18n';
 
 export interface IGlossaryTerm {
   /** URL segment: /glossary/<slug>. */
@@ -32,8 +33,54 @@ export interface IGlossaryTerm {
 
 export const GLOSSARY_PATH = '/glossary';
 
-export function glossaryHref(slug: string): string {
-  return GLOSSARY_PATH + '/' + slug;
+/** The glossary index in a locale: /glossary, /fr/glossary. */
+export function glossaryIndexHref(locale: Locale = DEFAULT_LOCALE): string {
+  return localePath(locale, GLOSSARY_PATH);
+}
+
+/** A term's page in a locale. Slugs are the same in every language. */
+export function glossaryHref(slug: string, locale: Locale = DEFAULT_LOCALE): string {
+  return localePath(locale, GLOSSARY_PATH + '/' + slug);
+}
+
+/** The words a translation replaces; slug and related terms stay with the English source. */
+export interface IGlossaryTranslation {
+  term: string;
+  short: string;
+  body: string[];
+  matches?: string[];
+}
+
+export type GlossaryTranslations = Record<string, IGlossaryTranslation>;
+
+/**
+ * The glossary in another language: each English term with its translated
+ * words. A term with no translation is left out, so a page never mixes
+ * languages; verify:seo requires every term to be translated.
+ */
+export function localizeGlossary(terms: readonly IGlossaryTerm[], translations?: GlossaryTranslations): IGlossaryTerm[] {
+  if (!translations) return [...terms];
+  return terms.flatMap((term) => {
+    const t = translations[term.slug];
+    return t ? [{ ...term, term: t.term, short: t.short, body: t.body, matches: t.matches }] : [];
+  });
+}
+
+/** Problems with a translation: missing or extra terms, empty fields. */
+export function validateGlossaryTranslation(terms: readonly IGlossaryTerm[], translations: GlossaryTranslations): string[] {
+  const problems: string[] = [];
+  const slugs = new Set(terms.map((t) => t.slug));
+  for (const term of terms) {
+    const t = translations[term.slug];
+    if (!t) problems.push(`missing translation for ${term.slug}`);
+    else if (!t.term.trim() || !t.short.trim() || t.body.length === 0 || t.body.some((p) => !p.trim())) {
+      problems.push(`${term.slug} translation needs a term, a short definition and a body`);
+    }
+  }
+  for (const slug of Object.keys(translations)) {
+    if (!slugs.has(slug)) problems.push(`translation for unknown term ${slug}`);
+  }
+  return problems;
 }
 
 export interface IGlossaryMatcher {
@@ -65,8 +112,9 @@ export function createGlossaryMatcher(terms: readonly IGlossaryTerm[]): IGlossar
   return {
     terms: new Map(terms.map((t) => [t.slug, t])),
     phrases,
-    // Letters, digits and apostrophes count as word characters, so "sats" does not match inside "satsback".
-    pattern: sorted.length ? new RegExp(`(?<![\\p{L}\\p{N}'’])(${sorted.join('|')})(?![\\p{L}\\p{N}])`, 'giu') : null,
+    // Letters, combining marks (Devanagari vowel signs), digits and apostrophes count as word
+    // characters, so "sats" does not match inside "satsback" and a Hindi word never matches mid-word.
+    pattern: sorted.length ? new RegExp(`(?<![\\p{L}\\p{M}\\p{N}'’])(${sorted.join('|')})(?![\\p{L}\\p{M}\\p{N}])`, 'giu') : null,
   };
 }
 
@@ -164,20 +212,43 @@ export function mentionsTerm(text: string, term: IGlossaryTerm): boolean {
   return Boolean(single.pattern && single.pattern.test(text));
 }
 
-/** Index letter for a term: A to Z, everything else under "#". */
-export function glossaryLetter(term: string): string {
-  const first = term.trim().charAt(0).toUpperCase();
-  return /[A-Z]/.test(first) ? first : '#';
+/** Devanagari vowels and consonants in dictionary order, for the Hindi index. */
+export const DEVANAGARI_LETTERS = 'अ आ इ ई उ ऊ ऋ ए ऐ ओ ऑ औ क ख ग घ ङ च छ ज झ ञ ट ठ ड ढ ण त थ द ध न प फ ब भ म य र ल व श ष स ह'.split(' ');
+export const LATIN_LETTERS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
+
+/** The letters a locale's index runs through, in order. */
+export function glossaryAlphabet(locale: Locale = DEFAULT_LOCALE): string[] {
+  return locale === 'hi' ? [...DEVANAGARI_LETTERS, ...LATIN_LETTERS] : LATIN_LETTERS;
 }
 
-export function groupGlossary(terms: readonly IGlossaryTerm[]): Array<{ letter: string; terms: IGlossaryTerm[] }> {
+/**
+ * Index letter for a term: its first letter with accents removed (É files
+ * under E), a Devanagari letter for Hindi, everything else under "#".
+ */
+export function glossaryLetter(term: string): string {
+  const first = term.trim().normalize('NFD').charAt(0).toUpperCase();
+  if (/[A-Z]/.test(first)) return first;
+  if (DEVANAGARI_LETTERS.includes(first)) return first;
+  return '#';
+}
+
+export function sortGlossary(terms: readonly IGlossaryTerm[], locale: Locale = DEFAULT_LOCALE): IGlossaryTerm[] {
+  return [...terms].sort((a, b) => compareText(locale, a.term, b.term));
+}
+
+export function groupGlossary(
+  terms: readonly IGlossaryTerm[],
+  locale: Locale = DEFAULT_LOCALE,
+): Array<{ letter: string; terms: IGlossaryTerm[] }> {
   const groups = new Map<string, IGlossaryTerm[]>();
-  for (const term of [...terms].sort((a, b) => a.term.localeCompare(b.term, 'en-CA', { sensitivity: 'base' }))) {
+  for (const term of sortGlossary(terms, locale)) {
     const letter = glossaryLetter(term.term);
     groups.set(letter, [...(groups.get(letter) ?? []), term]);
   }
+  const order = glossaryAlphabet(locale);
+  const rank = (letter: string) => (letter === '#' ? Number.MAX_SAFE_INTEGER : order.indexOf(letter) === -1 ? order.length : order.indexOf(letter));
   return [...groups.entries()]
-    .sort(([a], [b]) => (a === '#' ? 1 : b === '#' ? -1 : a.localeCompare(b)))
+    .sort(([a], [b]) => rank(a) - rank(b) || a.localeCompare(b, LOCALE_INFO[locale].intl))
     .map(([letter, list]) => ({ letter, terms: list }));
 }
 
