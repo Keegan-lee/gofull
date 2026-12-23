@@ -18,6 +18,7 @@ export async function SiteHeader() {
         { label: 'Stack', href: '/#stack' },
         { label: 'Disclosures', href: '/disclosures' },
       ]}
+      action={{ label: 'Start the path', href: '/#path' }}
     />
   );
 }

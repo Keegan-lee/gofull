@@ -1,9 +1,15 @@
 /*
  * Shared base for GoFullBitcoin and GoFullCrypto.
  *
- * Every colour, font and radius here is a token that each app defines in its
- * own @theme block (apps/<site>/src/app/globals.css). This file carries no
- * brand colours of its own.
+ * Every colour, font, radius and shadow here is a token that each app defines
+ * in its own @theme block (apps/<site>/src/app/globals.css). This file carries
+ * no brand colours of its own.
+ *
+ * The motion idea is "going full": things fill up. Reading progress fills the
+ * header line, the path and the start steps fill as they scroll into view, and
+ * the hero mark fills on load. All of it is CSS, all of it is skipped under
+ * prefers-reduced-motion, and browsers without scroll timelines get the
+ * finished, static state.
  */
 
 @layer base {
@@ -48,9 +54,16 @@
     box-shadow: var(--focus-halo, none);
   }
 
+  :where(.on-night :focus-visible) {
+    outline-color: var(--color-brand-on-night);
+    box-shadow: none;
+    outline-offset: 2px;
+  }
+
   h2[id],
   h3[id],
-  h4[id] {
+  h4[id],
+  section[id] {
     scroll-margin-top: calc(var(--header-height) + 1.5rem);
   }
 
@@ -69,37 +82,101 @@
     *::after {
       animation-duration: 0.01ms !important;
       animation-iteration-count: 1 !important;
+      animation-delay: 0ms !important;
       transition-duration: 0.01ms !important;
     }
   }
 }
 
-/* Primary button: brand fill. Hover steps the background, press nudges down 1px. */
+/* ---------------------------------------------------------------------------
+ * Type
+ * ------------------------------------------------------------------------- */
+
+@utility display {
+  font-family: var(--font-display);
+  letter-spacing: var(--display-tracking, -0.02em);
+}
+
+/* ---------------------------------------------------------------------------
+ * Buttons. Primary is the brand fill; ghost is an outline that fills on hover.
+ * Press nudges down 1px. Radius comes from the site's --radius-control.
+ * ------------------------------------------------------------------------- */
+
 @utility btn {
+  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  gap: 0.6rem;
   min-height: 3rem;
   padding-inline: 1.5rem;
   border-radius: var(--radius-control);
   background-color: var(--color-brand);
   color: var(--color-on-brand);
   font-family: var(--font-ui);
-  font-weight: 500;
+  font-weight: 600;
   font-size: 1rem;
   line-height: 1.2;
   text-decoration: none;
+  white-space: nowrap;
   transition:
-    background-color 150ms ease-out,
-    transform 100ms ease-out;
+    background-color 160ms ease-out,
+    transform 120ms ease-out,
+    box-shadow 200ms ease-out;
 
   &:hover {
     background-color: var(--color-brand-hover);
+    box-shadow: var(--shadow-lift);
+  }
+
+  &:active {
+    transform: translateY(1px);
+    box-shadow: none;
+  }
+}
+
+@utility btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: 3rem;
+  padding-inline: 1.4rem;
+  border: 1.5px solid currentColor;
+  border-radius: var(--radius-control);
+  color: inherit;
+  font-family: var(--font-ui);
+  font-weight: 600;
+  font-size: 1rem;
+  line-height: 1.2;
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    background-color 160ms ease-out,
+    color 160ms ease-out,
+    transform 120ms ease-out;
+
+  &:hover {
+    background-color: var(--color-ink);
+    border-color: var(--color-ink);
+    color: var(--color-paper);
+  }
+
+  .on-night &:hover {
+    background-color: var(--color-on-night);
+    border-color: var(--color-on-night);
+    color: var(--color-night);
   }
 
   &:active {
     transform: translateY(1px);
   }
+}
+
+@utility btn-sm {
+  min-height: 2.5rem;
+  padding-inline: 1.1rem;
+  font-size: 0.9375rem;
 }
 
 /* Text link that is always underlined; the underline darkens on hover. */
@@ -108,17 +185,20 @@
   text-decoration-thickness: 1px;
   text-underline-offset: 0.22em;
   text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
-  transition: text-decoration-color 150ms ease-out;
+  transition:
+    text-decoration-color 150ms ease-out,
+    text-decoration-thickness 150ms ease-out;
 
   &:hover {
     text-decoration-color: currentColor;
+    text-decoration-thickness: 2px;
   }
 }
 
 /* Navigation and title link: the underline appears on hover. */
 @utility link-quiet {
   text-decoration-line: underline;
-  text-decoration-thickness: 1px;
+  text-decoration-thickness: 1.5px;
   text-underline-offset: 0.22em;
   text-decoration-color: transparent;
   transition: text-decoration-color 150ms ease-out;
@@ -128,11 +208,64 @@
   }
 }
 
-/* The one hero entrance on each home page. Nothing else animates on its own. */
+/* Small label pill: a category or a stage. */
+@utility chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.3rem 0.75rem;
+  border-radius: var(--radius-chip);
+  background-color: var(--color-highlight);
+  color: var(--color-on-highlight);
+  font-family: var(--font-ui);
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.25;
+  text-decoration: none;
+  transition: background-color 150ms ease-out;
+}
+
+/* A whole-card link: the first link inside covers the card. */
+@utility card-link {
+  position: relative;
+
+  & a[data-card-link]::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+ * Night band: a dark section that flips the text tokens.
+ * ------------------------------------------------------------------------- */
+
+.on-night {
+  background-color: var(--color-night);
+  color: var(--color-on-night);
+  --color-link: var(--color-brand-on-night);
+  scrollbar-color: var(--color-night-rule) var(--color-night);
+}
+
+.on-night {
+  --node-ground: var(--color-night);
+  --node-on-ground: var(--color-on-night);
+}
+
+.on-night ::selection {
+  background-color: var(--color-brand-on-night);
+  color: var(--color-night);
+}
+
+/* ---------------------------------------------------------------------------
+ * Motion: going full
+ * ------------------------------------------------------------------------- */
+
 @keyframes hero-enter {
   from {
     opacity: 0;
-    transform: translateY(12px);
+    transform: translateY(14px);
   }
   to {
     opacity: 1;
@@ -140,9 +273,264 @@
   }
 }
 
+/* Load entrance for the home hero copy. */
 @utility hero-enter {
   @media (prefers-reduced-motion: no-preference) {
-    animation: hero-enter 520ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    animation: hero-enter 640ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    animation-delay: calc(var(--i, 0) * 90ms);
+  }
+}
+
+@keyframes reveal-up {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Rises into place as it scrolls into view. Static where scroll timelines are missing. */
+@utility reveal {
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      animation: reveal-up linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 70%;
+    }
+  }
+}
+
+@keyframes fill-x {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes fill-y {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+/*
+ * A track that fills as its section crosses the viewport. Put it on the
+ * element whose ::after should fill; --fill-axis picks the direction.
+ */
+.fill-track {
+  position: relative;
+  view-timeline-name: --fill;
+  view-timeline-axis: block;
+}
+
+.fill-track > [data-fill] {
+  transform-origin: 0 0;
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .fill-track > [data-fill='x'] {
+      animation: fill-x linear both;
+      animation-timeline: --fill;
+      animation-range: cover 15% contain 60%;
+    }
+
+    .fill-track > [data-fill='y'] {
+      animation: fill-y linear both;
+      animation-timeline: --fill;
+      animation-range: cover 15% contain 70%;
+    }
+  }
+}
+
+/* Numbered node that fills solid as it scrolls into view. */
+/* Snaps at the midpoint so the numeral never sits on a half-blended ground. */
+@keyframes node-fill {
+  0%,
+  49.9% {
+    background-color: var(--node-ground, var(--color-paper));
+    color: var(--node-on-ground, var(--color-ink));
+  }
+  50%,
+  100% {
+    background-color: var(--node-fill);
+    color: var(--node-on-fill);
+  }
+}
+
+@utility node {
+  --node-fill: var(--color-brand);
+  --node-on-fill: var(--color-on-brand);
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 3.25rem;
+  height: 3.25rem;
+  border: 2px solid var(--node-fill);
+  border-radius: 999px;
+  background-color: var(--node-fill);
+  color: var(--node-on-fill);
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.375rem;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      animation: node-fill linear both;
+      animation-timeline: view();
+      animation-range: entry 60% cover 45%;
+    }
+  }
+}
+
+/* Page scroll progress: a brand line that fills along the bottom of the header. */
+@keyframes progress-grow {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.scroll-progress {
+  display: none;
+}
+
+@supports (animation-timeline: scroll()) {
+  .scroll-progress {
+    display: block;
+    position: absolute;
+    inset: auto 0 -1px 0;
+    height: 3px;
+    background-color: var(--color-brand);
+    transform-origin: 0 50%;
+    transform: scaleX(0);
+    animation: progress-grow linear both;
+    animation-timeline: scroll(root block);
+  }
+}
+
+/*
+ * Hero mark: the Full G fills on load. The ring turns in, then the level rises
+ * through the disc in steps (GoFullBitcoin: one level, five stages) or the
+ * quarters fill in turn (GoFullCrypto: four areas). The finished state is the
+ * default so nothing is hidden without animation.
+ */
+@keyframes ring-in {
+  from {
+    opacity: 0;
+    transform: rotate(-110deg) scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes level-rise {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes bar-in {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes solid-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes quarter-in {
+  from {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.full-mark :is(.full-mark-ring, .full-mark-level, .full-mark-bar, .full-mark-quarter) {
+  transform-box: fill-box;
+}
+
+.full-mark .full-mark-ring {
+  transform-origin: 50% 50%;
+}
+
+.full-mark .full-mark-bar {
+  transform-origin: 0 50%;
+}
+
+.full-mark .full-mark-quarter {
+  transform-origin: var(--qx, 50%) var(--qy, 50%);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .full-mark .full-mark-ring {
+    animation: ring-in 900ms cubic-bezier(0.2, 0.75, 0.15, 1) 100ms both;
+  }
+
+  .full-mark .full-mark-level {
+    animation: level-rise 2400ms steps(5, jump-start) 700ms both;
+  }
+
+  .full-mark[data-smooth] .full-mark-level {
+    animation: level-rise 1600ms cubic-bezier(0.3, 0.6, 0.2, 1) 700ms both;
+  }
+
+  .full-mark .full-mark-quarter {
+    animation: quarter-in 520ms cubic-bezier(0.2, 0.9, 0.25, 1.15) both;
+    animation-delay: calc(700ms + var(--q, 0) * 260ms);
+  }
+
+  .full-mark .full-mark-solid {
+    animation: solid-in 1ms linear both;
+    animation-delay: var(--bar-delay, 3100ms);
+  }
+
+  .full-mark .full-mark-bar {
+    animation: bar-in 420ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+    animation-delay: var(--bar-delay, 3100ms);
+  }
+}
+
+/* Hover lift for cards and rows. */
+@utility lift {
+  transition:
+    transform 200ms cubic-bezier(0.2, 0.7, 0.2, 1),
+    box-shadow 200ms ease-out,
+    background-color 160ms ease-out;
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-lift);
   }
 }
 
@@ -159,9 +547,13 @@
 }
 
 .toc-list[data-numbered] > li[data-level='2'] > a::before {
-  content: counter(toc) '.';
+  content: counter(toc);
   color: var(--color-ink-muted);
   font-variant-numeric: tabular-nums;
+}
+
+.toc-list[data-numbered] > li[data-level='2'] > a[aria-current]::before {
+  color: var(--color-link);
 }
 
 .toc-list[data-numbered] > li > a {
@@ -201,11 +593,12 @@
   color: var(--color-ink);
   font-family: var(--font-display);
   font-weight: 700;
+  letter-spacing: var(--display-tracking, -0.02em);
 }
 
 .post-body h2 {
-  font-size: 1.75rem;
-  line-height: 1.2;
+  font-size: clamp(1.625rem, 1.3rem + 1vw, 2rem);
+  line-height: 1.15;
 }
 
 .post-body > h2 {
@@ -279,16 +672,18 @@
 
 .post-body blockquote {
   margin-inline: 0;
-  padding-left: 1.5em;
-  color: var(--color-ink-muted);
-  font-size: 1.1875rem;
+  padding: 0.25em 0 0.25em 1.25em;
+  border-left: 3px solid var(--color-brand);
+  color: var(--color-ink);
+  font-size: 1.25rem;
   font-style: italic;
+  line-height: 1.55;
 }
 
 .post-body code {
   padding: 0.1em 0.3em;
   border: 1px solid var(--color-rule);
-  border-radius: var(--radius-control);
+  border-radius: 6px;
   background-color: var(--color-surface);
   font-family: ui-monospace, 'SFMono-Regular', Menlo, monospace;
   font-size: 0.85em;
@@ -365,8 +760,16 @@
 }
 
 .post-body[data-numbered] > h2::before {
-  content: counter(post-section) '.';
-  margin-right: 0.45em;
-  color: var(--color-ink-muted);
+  content: counter(post-section);
+  display: inline-grid;
+  place-items: center;
+  width: 1.6em;
+  height: 1.6em;
+  margin-right: 0.5em;
+  border-radius: 999px;
+  background-color: var(--color-brand);
+  color: var(--color-on-brand);
+  font-size: 0.7em;
+  vertical-align: 0.18em;
   font-variant-numeric: tabular-nums;
 }

@@ -13,7 +13,7 @@ export const metadata: Metadata = buildPageMetadata(BRAND, {
   path: '/disclosures',
 });
 
-const h2 = 'mt-14 font-display text-[1.75rem] font-bold leading-tight text-ink';
+const h2 = 'mt-14 display text-[1.75rem] font-bold leading-tight text-ink';
 const para = 'mt-4 font-serif text-lg leading-[1.65] text-ink';
 
 export default async function DisclosuresPage() {
@@ -23,7 +23,7 @@ export default async function DisclosuresPage() {
   return (
     <div className="mx-auto max-w-page px-4 py-16 sm:px-6 lg:px-8">
       <div className="max-w-[70ch]">
-        <h1 className="font-display text-5xl font-extrabold leading-tight text-ink">Disclosures</h1>
+        <h1 className="display text-[clamp(2.75rem,6vw,5rem)] font-extrabold leading-[0.98] text-ink">Disclosures</h1>
 
         <section>
           <h2 className={h2}>Affiliate links</h2>
@@ -60,7 +60,7 @@ export default async function DisclosuresPage() {
             <dl className="mt-6 border-t border-rule">
               {bitcoinPartners.map((partner) => (
                 <div key={partner._id} className="border-b border-rule py-5">
-                  <dt className="font-display text-lg font-bold text-ink">{partner.name}</dt>
+                  <dt className="display text-lg font-bold text-ink">{partner.name}</dt>
                   {partner.disclosureText && (
                     <dd className="mt-1 font-serif text-lg leading-relaxed text-ink-muted">
                       {partner.disclosureText}

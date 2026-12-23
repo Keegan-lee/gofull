@@ -19,7 +19,7 @@ export function AffiliateDisclosure({ partnerNames = [], riskLine, className = '
 
   return (
     <aside
-      className={`max-w-[70ch] rounded-panel border border-rule bg-surface px-5 py-4 font-ui text-[15px] leading-relaxed text-ink-muted ${className}`}
+      className={`max-w-[70ch] rounded-panel bg-highlight px-5 py-4 font-ui text-[15px] leading-relaxed text-on-highlight ${className}`}
       role="note"
       aria-label="Affiliate disclosure"
     >
@@ -27,7 +27,7 @@ export function AffiliateDisclosure({ partnerNames = [], riskLine, className = '
         We earn a commission if you sign up with {joinNames(partnerNames)} through links on this page. It
         costs you nothing extra and doesn&rsquo;t change what we write.
       </p>
-      <p className="mt-1 text-ink">{riskLine}</p>
+      <p className="mt-1 font-semibold">{riskLine}</p>
     </aside>
   );
 }

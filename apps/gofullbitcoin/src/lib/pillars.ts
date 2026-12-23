@@ -64,9 +64,9 @@ export const COMPARISONS_CATEGORY_SLUGS = ['comparisons'] as const;
 
 /** Partner groups for the stack, keyed by the partner `kind` field. */
 export const STACK_GROUPS: IPartnerGroup[] = [
-  { kind: 'exchange', label: 'Buy and stack' },
-  { kind: 'hardware-wallet', label: 'Hold your keys' },
-  { kind: 'tax-software', label: 'Keep records' },
+  { kind: 'exchange', label: 'Buy and stack', note: 'Stages 1 and 2 of the path' },
+  { kind: 'hardware-wallet', label: 'Hold your keys', note: 'Stage 3 of the path' },
+  { kind: 'tax-software', label: 'Keep records', note: 'Stage 5 of the path' },
 ];
 
 export const RISK_LINE = "Bitcoin's price can fall fast and you can lose money.";

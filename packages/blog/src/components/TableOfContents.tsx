@@ -73,29 +73,36 @@ export function TableOfContents({ headings, className = '', variant = 'highlight
   };
 
   const numbered = variant === 'numbered';
-  const activeClass = numbered
-    ? 'text-link underline decoration-1 underline-offset-4'
-    : 'bg-highlight text-on-highlight';
+  const activeClass = numbered ? 'text-ink font-semibold' : 'bg-highlight text-on-highlight font-semibold';
 
   return (
     <nav
       aria-label="Table of contents"
       className={`sticky top-24 max-h-[calc(100dvh-8rem)] overflow-y-auto font-ui ${className}`}
     >
-      <h2 className="mb-3 text-[15px] font-semibold text-ink">On this page</h2>
-      <ol className="toc-list flex flex-col gap-0.5" data-numbered={numbered ? '' : undefined}>
+      <h2 className="mb-4 text-sm font-semibold text-ink-muted">On this page</h2>
+      <ol
+        className="toc-list relative flex flex-col gap-0.5 border-l-2 border-rule"
+        data-numbered={numbered ? '' : undefined}
+      >
         {headings.map((heading) => {
           const active = heading.id === activeId;
           return (
-            <li key={heading.id} data-level={heading.level}>
+            <li key={heading.id} data-level={heading.level} className="relative">
+              <span
+                aria-hidden="true"
+                className={`absolute top-0 bottom-0 -left-0.5 w-0.5 origin-top bg-brand transition-transform duration-300 ${
+                  active ? 'scale-y-100' : 'scale-y-0'
+                }`}
+              />
               <a
                 href={`#${heading.id}`}
                 onClick={(e) => jumpTo(e, heading.id)}
                 aria-current={active ? 'location' : undefined}
                 data-level={heading.level}
                 className={[
-                  'rounded-control py-1.5 pr-2 text-[15px] leading-snug transition-colors',
-                  numbered ? '' : heading.level >= 3 ? 'block pl-5' : 'block pl-2',
+                  'rounded-r-control py-1.5 pr-2 text-[15px] leading-snug transition-colors',
+                  numbered ? 'ml-3' : heading.level >= 3 ? 'ml-3 block pl-5' : 'ml-3 block pl-2',
                   active ? activeClass : 'text-ink-muted hover:text-ink',
                 ].join(' ')}
               >
@@ -108,7 +115,7 @@ export function TableOfContents({ headings, className = '', variant = 'highlight
       <a
         href="#"
         onClick={backToTop}
-        className="link mt-4 inline-block border-t border-rule pt-3 text-sm text-ink-muted"
+        className="link mt-5 inline-block text-sm text-ink-muted"
       >
         Back to top
       </a>

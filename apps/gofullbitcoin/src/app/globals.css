@@ -5,47 +5,58 @@
 @source '../../../../packages/blog/src';
 
 /*
- * GoFullBitcoin tokens: warm paper, ink, Bitcoin orange used as a fill only
- * (with ink text on top), and a dark orange for links.
- * The stock Tailwind palette is switched off so only these colours exist.
+ * GoFullBitcoin tokens: warm paper, a deep night band, and Bitcoin orange as
+ * the fill colour (ink text on top). Orange on paper is only ~2:1, so text links
+ * use the darker burnt orange. The stock Tailwind palette is switched off.
  */
 @theme {
   --color-*: initial;
-  --color-paper: #f7f3ec;
-  --color-surface: #fcfaf6;
-  --color-ink: #1f1b17;
-  --color-ink-muted: #5b534b;
-  --color-rule: #ddd5c8;
+  --color-paper: #f5efe6;
+  --color-surface: #fbf8f3;
+  --color-sunk: #ece4d7;
+  --color-ink: #1c1814;
+  --color-ink-muted: #5e554b;
+  --color-rule: #ddd3c4;
   --color-brand: #f7931a;
-  --color-brand-hover: #e8860f;
-  --color-on-brand: #1f1b17;
+  --color-brand-hover: #ffa53d;
+  --color-on-brand: #1c1814;
   --color-link: #8a4700;
-  --color-highlight: #f7931a;
-  --color-on-highlight: #1f1b17;
+  --color-highlight: #fde3c0;
+  --color-on-highlight: #1c1814;
   --color-selection: #f7931a;
-  --color-on-selection: #1f1b17;
+  --color-on-selection: #1c1814;
   --color-focus: #f7931a;
 
+  /* Night band: the path, the footer and the post CTA. */
+  --color-night: #17130f;
+  --color-night-raised: #241d17;
+  --color-on-night: #f5efe6;
+  --color-on-night-muted: #bdb1a1;
+  --color-night-rule: #3b3128;
+  --color-brand-on-night: #f7931a;
+
   --font-display: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
-  --font-ui: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
+  --font-ui: var(--font-instrument), ui-sans-serif, system-ui, sans-serif;
   --font-serif: var(--font-source-serif), Georgia, 'Times New Roman', serif;
 
   --radius-*: initial;
-  --radius-control: 4px;
-  --radius-panel: 8px;
-  --radius-image: 12px;
+  --radius-control: 999px;
+  --radius-chip: 999px;
+  --radius-panel: 20px;
+  --radius-image: 16px;
 
   --shadow-*: initial;
+  --shadow-lift: 0 1px 0 rgb(28 24 20 / 0.04), 0 14px 32px -18px rgb(28 24 20 / 0.35);
   --inset-shadow-*: initial;
   --drop-shadow-*: initial;
 
-  --container-page: 76rem;
+  --container-page: 78rem;
 }
 
 :root {
-  --header-height: 60px;
-  /* Orange alone is 2.1:1 on paper, so the ring sits directly on the element
-     with an ink ring outside it. */
+  --header-height: 64px;
+  /* Orange alone is 2.1:1 on paper, so the ring sits on the element with an ink halo. */
   --focus-offset: 0px;
   --focus-halo: 0 0 0 4px var(--color-ink);
+  --display-tracking: -0.025em;
 }

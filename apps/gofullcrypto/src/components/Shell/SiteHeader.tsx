@@ -19,6 +19,7 @@ export async function SiteHeader() {
         { label: 'Stack', href: '/#stack' },
         { label: 'Disclosures', href: '/disclosures' },
       ]}
+      action={{ label: 'See the stack', href: '/#stack' }}
       sister={{ label: `Bitcoin only? ${SISTER_SITE.name}`, href: SISTER_SITE.url }}
     />
   );

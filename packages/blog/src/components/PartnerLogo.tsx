@@ -20,7 +20,7 @@ export function PartnerLogo({ src, name, size = 44, decorative = true, className
   const pad = Math.max(3, Math.round(size * 0.1));
   return (
     <span
-      className={`inline-flex shrink-0 items-center justify-center rounded-control border border-rule bg-surface ${className}`}
+      className={`inline-flex shrink-0 items-center justify-center rounded-[22%] border border-rule bg-surface ${className}`}
       style={{ width: size, height: size, padding: pad }}
     >
       <Image

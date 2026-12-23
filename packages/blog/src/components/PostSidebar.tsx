@@ -28,10 +28,10 @@ export function PostSidebar({ cta, slug, title, siteUrl, partnerLogo, className 
           data-track-view
           data-track-block="sidebarCta"
           data-track-id={cta.ctaUrl}
-          className="rounded-panel border border-rule bg-surface p-6"
+          className="rounded-panel border border-rule bg-surface p-6 shadow-lift"
         >
           {partnerLogo && <PartnerLogo src={partnerLogo.src} name={partnerLogo.name} size={48} className="mb-4" />}
-          <h2 className="font-display text-xl font-bold leading-tight text-ink">{cta.heading}</h2>
+          <h2 className="display text-[1.375rem] font-bold leading-tight text-ink">{cta.heading}</h2>
           {cta.eyebrow && <p className="mt-1 font-ui text-sm text-ink-muted">{cta.eyebrow}</p>}
           {cta.body && (
             <p className="mt-3 font-serif text-base leading-relaxed text-ink">{cta.body}</p>
@@ -56,7 +56,7 @@ export function PostSidebar({ cta, slug, title, siteUrl, partnerLogo, className 
           )}
         </div>
 
-        <div className="border-t border-rule pt-4 font-ui">
+        <div className="rounded-panel border border-rule px-6 py-5 font-ui">
           <h2 className="text-[15px] font-semibold text-ink">Share this guide</h2>
           <a
             href={`https://twitter.com/intent/tweet?text=${encodeURIComponent(title)}&url=${encodeURIComponent(shareUrl)}`}

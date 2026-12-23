@@ -32,7 +32,7 @@ export default async function TagPage({ params }: ITagPageProps) {
 
   return (
     <div className="mx-auto max-w-page px-4 py-16 sm:px-6 lg:px-8">
-      <h1 className="font-display text-5xl font-extrabold leading-tight text-ink">
+      <h1 className="display text-[clamp(2.75rem,6vw,5rem)] font-extrabold leading-[0.98] text-ink">
         Guides tagged &ldquo;{tag}&rdquo;
       </h1>
       <PostList className="mt-12" items={posts.map((post) => toPostListItem(post))} />
