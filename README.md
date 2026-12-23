@@ -261,7 +261,17 @@ Both apps embed Sanity Studio at `/studio`. Schemas are shared from `@gofull/blo
 ## SEO, Social Cards, Sitemap & llms.txt Standards
 
 - **Brand assets:** each app has `src/components/Shell/BrandMark.tsx`, `src/app/icon.svg`, `icon.png`, `apple-icon.png`, `favicon.ico`, `manifest.ts`, and logo files in `public/brand/` and `public/icons/`.
-- **Social cards:** every page segment has `opengraph-image.tsx` and `twitter-image.tsx`. Cards are rendered by `packages/blog/src/og/card.tsx` (1200x630). Build metadata with `buildRootMetadata`, `buildPageMetadata` or `buildPostMetadata` from `@gofull/blog/lib/metadata`, and don't set `openGraph` by hand, because that drops the image files. When you add a new page segment, add both image files beside `page.tsx`.
+- **Social cards:** every page segment under `src/app/[locale]/` has `opengraph-image.tsx` and `twitter-image.tsx`. Cards are rendered by `packages/blog/src/og/card.tsx` (1200x630). Build metadata with `buildRootMetadata`, `buildPageMetadata` or `buildPostMetadata` from `@gofull/blog/lib/metadata`, and don't set `openGraph` by hand, because that drops the image files. When you add a new page segment, add both image files beside `page.tsx`.
 - **Sitemap:** `src/app/sitemap.ts` calls `buildSitemapEntries` from `@gofull/blog/lib/sitemap`. `robots.txt` calls `buildRobotsTxt`. `/studio`, `/api` and `/go` are never listed.
-- **llms.txt:** `src/app/llms.txt/route.ts` calls `buildLlmsTxt` from `@gofull/blog/lib/llms`, which follows llmstxt.org and lists live guides from Sanity.
+- **llms.txt:** `src/app/[locale]/llms.txt/route.ts` calls `buildLlmsTxt` from `@gofull/blog/lib/llms`, which follows llmstxt.org and lists live guides from Sanity.
 - **Verify:** run `pnpm verify:seo` before opening a PR. See `DESIGN.md` for the full standard.
+
+## Languages
+
+Both sites ship in English (default), French, Spanish and Hindi. Language only for now: regional content and services come later.
+
+- **URLs:** English stays unprefixed (`/glossary`); the others live at `/fr`, `/es` and `/hi`. Every page is under `src/app/[locale]/`. `src/proxy.ts` uses `routeLocale` from `@gofull/blog/lib/localeProxy` to rewrite unprefixed paths to `/en` and 308 `/en/...` back. There is no redirect by browser language; the header, mobile menu and footer have a language menu that links to the same page in each language.
+- **Site copy:** `src/content/{en,fr,es,hi}.ts`, typed by `src/content/types.ts`. Interface strings shared by both sites are in `packages/blog/src/lib/ui.ts`. Never pass the whole UI dictionary to a client component: it holds functions.
+- **Glossary:** English is `src/lib/glossary.ts`; translations are `src/lib/glossary-i18n/{fr,es,hi}.ts`, keyed by the same slugs. `verify:seo` fails if a term is missing in any language. GoFullBitcoin translations stay Bitcoin-only (no "crypto", including क्रिप्टो).
+- **CMS content:** posts carry `language` and `translationOf`; categories, CTAs and partners have per-language fields that fall back to English. Lists show English guides, marked "(In English)", until a language has its own; category pages with only English guides are noindexed. A guide URL in the wrong language redirects to its translation or the original.
+- **Conventions:** Canadian French; neutral Latin American Spanish with "tú"; Hindi keeps the English loanwords people use (वॉलेट, एक्सचेंज). Hindi pages load Noto Sans/Serif Devanagari only on Hindi pages. Hindi social cards use the English card, because Satori cannot shape Devanagari.
