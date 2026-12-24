@@ -11,6 +11,9 @@
  *   --site     crypto | bitcoin (required)
  *   --dry-run  Check every translation and print what would be written, without writing.
  *   --print    With --dry-run, print the full translated post with this _id.
+ *   --go-live  Only set live = true on every translated post, then stop. Translated
+ *              posts are written hidden (live = false), because a site without the
+ *              i18n code would list them as English guides. Run this after deploying.
  *   --replace  Overwrite translated posts that already exist. By default existing
  *              posts and filled-in translation fields are left alone, so edits made
  *              in Studio are never overwritten.
@@ -48,6 +51,7 @@ const site = getArg('site') as TSite | undefined;
 if (site !== 'crypto' && site !== 'bitcoin') fail('Pass --site crypto or --site bitcoin.');
 const dryRun = args.includes('--dry-run');
 const replace = args.includes('--replace');
+const goLive = args.includes('--go-live');
 const projectId = process.env.NEXT_PUBLIC_SANITY_PROJECT_ID ?? PROJECTS[site as TSite];
 if (projectId !== PROJECTS[site as TSite]) {
   fail(`Sanity project ${projectId} is not the ${site} project (${PROJECTS[site as TSite]}). Refusing to write to the wrong site.`);
@@ -193,6 +197,7 @@ async function translatePosts() {
     docs.push({
       ...rest,
       _id: `${_id}-${lang}`,
+      live: false,
       _type: 'post',
       language: lang,
       translationOf: { _type: 'reference', _ref: _id },
@@ -213,6 +218,14 @@ async function translatePosts() {
 }
 
 void (async () => {
+  if (goLive) {
+    const ids = await client.fetch<string[]>(`*[_type == "post" && defined(language) && language != "en" && !(_id in path("drafts.**")) && live != true]._id`);
+    if (dryRun) return console.log(`Would set live on ${ids.length} translated posts.`);
+    const live = client.transaction();
+    ids.forEach((id) => live.patch(id, (p) => p.set({ live: true })));
+    await live.commit();
+    return console.log(`Set live on ${ids.length} translated posts.`);
+  }
   console.log(`${dryRun ? 'Dry run for' : 'Writing'} ${site} (${projectId}/${dataset})`);
   const { tx, fields } = await translateDocs();
   const posts = await translatePosts();
