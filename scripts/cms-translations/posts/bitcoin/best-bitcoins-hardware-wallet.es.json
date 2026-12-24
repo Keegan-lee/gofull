@@ -1,0 +1,91 @@
+{
+ "slug": "mejor-billetera-fisica-bitcoin",
+ "title": "La mejor billetera de bitcoin: cómo elegir una billetera física para guardar tus propias llaves",
+ "excerpt": "Cómo elegir una billetera física de bitcoin para la autocustodia en Canadá: qué buscar, en qué se diferencian BitBox y Bitkey, configuración, respaldos y registros para la CRA.",
+ "seo": {
+  "metaTitle": "La mejor billetera de bitcoin: elige tu billetera física",
+  "metaDescription": "Cómo elegir una billetera física de bitcoin para guardar tus propias llaves en Canadá: pantalla, respaldo, firmware, dispositivos compatibles, BitBox y Bitkey, configuración y respaldos.",
+  "keywords": ["billetera física bitcoin", "mejor billetera bitcoin", "billetera bitcoin", "bitbox"]
+ },
+ "faq": [
+  {
+   "question": "¿Cuál es la mejor billetera física de bitcoin?",
+   "answer": "No hay una sola billetera ideal para todos. Busca una pantalla en el dispositivo, un método de respaldo que entiendas, un firmware que se pueda revisar, compatibilidad con tu teléfono o computadora, y cómprala al fabricante o a un vendedor autorizado. BitBox y Bitkey son dos socios de billeteras físicas que atienden a usuarios en Canadá, y manejan el respaldo y la recuperación de forma distinta."
+  },
+  {
+   "question": "¿Necesito una billetera física para guardar bitcoin?",
+   "answer": "No. Puedes guardar bitcoin en una billetera de software en un teléfono o una computadora. Una billetera física mantiene la llave privada en un dispositivo aparte, por eso muchas personas usan una para los ahorros que piensan guardar durante años."
+  },
+  {
+   "question": "¿Una billetera de «bitcoins» es lo mismo que una billetera de bitcoin?",
+   "answer": "Sí. Las búsquedas varían, pero una billetera de «bitcoins» y una billetera de bitcoin se refieren al software o dispositivo que maneja las llaves para recibir y gastar bitcoin."
+  },
+  {
+   "question": "¿Qué pasa si pierdo mi billetera física?",
+   "answer": "Si tienes tu respaldo, puedes restaurar tu billetera en un dispositivo nuevo. Si pierdes tus llaves o tus palabras de recuperación, puedes perder tu bitcoin, así que protege bien el respaldo."
+  },
+  {
+   "question": "¿Debo comprar una billetera física a un vendedor de un marketplace?",
+   "answer": "Cómprala al fabricante o a un vendedor autorizado para que el dispositivo no haya sido manipulado. Si el empaque parece abierto o el dispositivo llega con una frase de recuperación ya configurada, contacta al fabricante antes de usarlo."
+  }
+ ],
+ "body": {
+  "hw000": "Si te preguntas cómo sería tu vida si te lanzaras de lleno al bitcoin, la respuesta tiene menos que ver con una compra y más con quién tiene las llaves. Cuando el bitcoin se convierte en tu forma de ahorrar, el lugar donde está importa tanto como la forma en que lo compraste. Una billetera física de bitcoin es la herramienta que la mayoría busca en ese momento, porque guarda la llave privada que controla tu bitcoin en un dispositivo pequeño, en lugar de en una cuenta de exchange o una app del teléfono.",
+  "hw002": "El precio del bitcoin puede caer rápido y puedes perder dinero. La autocustodia suma otro riesgo: si pierdes tus llaves o tus palabras de recuperación, puedes perder tu bitcoin.",
+  "hw004": "Esta guía es para quienes viven en Canadá y ya tienen algo de bitcoin, o piensan comprarlo, y quieren elegir una billetera física que les sirva durante años. Explica qué hace una billetera física, qué preguntas conviene hacerse antes de elegir una, en qué se diferencian los enfoques de BitBox y Bitkey, y qué hacer cuando llega el dispositivo.",
+  "hw006": "Por qué guardar tus propias llaves cambia tu día a día",
+  "hw008": "Cuando tu bitcoin está en la plataforma donde lo compraste, esa empresa controla las llaves. Decide cuándo se procesan los retiros, y si congela cuentas o cierra, dependes de sus decisiones. La autocustodia pasa esa responsabilidad a ti. Nadie puede congelar tu billetera, pero nadie puede recuperarla por ti tampoco.",
+  "hw00a": "Ese intercambio es el corazón de lanzarte de lleno. Ganas control y asumes la tarea de proteger un respaldo. Para muchas personas, la rutina se vuelve sencilla: comprar con un calendario, retirar a una billetera física y revisar el respaldo de vez en cuando. La billetera que elijas define qué tan fácil es esa rutina, por eso vale la pena elegirla con cuidado en lugar de tomar el primer dispositivo que veas.",
+  "hw00c": "Qué hace realmente una billetera física de bitcoin",
+  "hw00e": "Una billetera física es un dispositivo dedicado que guarda tu llave privada y firma transacciones sin exponer esa llave a tu computadora o teléfono. Armas una transacción en la app de la billetera, el dispositivo muestra los detalles en su propia pantalla y la apruebas ahí. La transacción firmada vuelve a la app, que la transmite a la red Bitcoin.",
+  "hw00g": "El bitcoin en sí no se guarda en el dispositivo. Vive en la blockchain. Lo que guarda el dispositivo es la llave que demuestra que puedes gastarlo. Por eso el respaldo importa más que el aparato: un dispositivo perdido o roto se puede reemplazar, pero un respaldo perdido sin copia normalmente no.",
+  "hw00i": "Las billeteras de software en un teléfono o computadora son cómodas para montos pequeños que gastas. Para ahorros que piensas guardar durante años, una billetera física mantiene la llave lejos de un dispositivo que navega por la web, instala apps y se conecta a redes que no controlas.",
+  "hw00k": "Preguntas que debes hacerte antes de elegir una billetera",
+  "hw00m": "No hay una sola billetera de bitcoin ideal para todos. La correcta depende de cómo usas tus dispositivos, qué tan cómodo te sientes con los respaldos y quién podría tener que ayudarte a recuperar tu bitcoin más adelante. Estas son las preguntas que yo repasaría.",
+  "hw00o": "¿Tiene una pantalla que puedas leer?",
+  "hw00q": "Una pantalla en el dispositivo te permite revisar la dirección de recepción y la cantidad antes de aprobar. El malware en una computadora puede cambiar una dirección en pantalla, así que revisar en el propio dispositivo es tu última línea de defensa. Si una billetera no tiene pantalla, averigua cómo te permite verificar lo que firmas.",
+  "hw00s": "¿Cómo funciona el respaldo?",
+  "hw00u": "La mayoría de las billeteras físicas te dan una serie de palabras de recuperación para anotar. Algunas también guardan un respaldo en una tarjeta o reparten la recuperación entre más de un lugar. Pregúntate qué método vas a mantener de verdad. Un respaldo que entiendes y guardas bien vale más que uno ingenioso que configuras una vez y olvidas.",
+  "hw00w": "¿Se puede revisar el firmware?",
+  "hw00y": "Un firmware de código abierto permite que investigadores independientes revisen lo que hace el dispositivo. Eso no garantiza la seguridad, pero hace que los problemas sean más fáciles de encontrar. Revisa la documentación del fabricante para saber qué está publicado y qué no.",
+  "hw010": "¿Funciona con tu computadora o tu teléfono?",
+  "hw012": "Algunos dispositivos se conectan por USB, otros por USB-C y otros se emparejan con un teléfono por Bluetooth o NFC. Si usas un iPhone, un teléfono Android, una Mac o una PC con Windows, confirma que la billetera es compatible antes de comprar. Revisa también si el fabricante envía a Canadá y qué costos de envío e impuestos de importación pueden aplicar.",
+  "hw014": "¿Es solo de bitcoin?",
+  "hw016": "Algunos fabricantes venden una edición Bitcoin-only de su dispositivo, con un firmware que solo admite bitcoin. Si solo tienes bitcoin, eso mantiene el dispositivo enfocado en una sola tarea y reduce la cantidad de código involucrado.",
+  "hw018": "¿Dónde la vas a comprar?",
+  "hw01a": "Cómprala al fabricante o a un revendedor autorizado. Un dispositivo que pasó por manos desconocidas podría haber sido manipulado. Si el empaque parece abierto o el dispositivo te pide usar una frase de recuperación que venía incluida, detente y contacta al fabricante.",
+  "hw01c": "BitBox y Bitkey: dos enfoques distintos",
+  "hw01e": "Dos socios de billeteras físicas atienden a usuarios en Canadá en este sitio: BitBox y Bitkey. Tienen enfoques muy distintos sobre la autocustodia, y compararlos es una buena forma de ver qué te importa a ti.",
+  "hw01g": "BitBox",
+  "hw01i": "BitBox vende la BitBox02, incluida una edición Bitcoin-only. En nuestra guía sobre cómo comprar bitcoin en Canadá, contamos que el firmware de la edición Bitcoin-only solo admite bitcoin y que guarda un respaldo en una tarjeta microSD incluida durante la configuración. Ese tipo de respaldo sirve a quienes prefieren no copiar palabras a mano, aunque igual tienes que proteger la tarjeta.",
+  "hw01k": "BitBox también advierte que su archivo de respaldo en microSD no está cifrado, así que la tarjeta nunca debe meterse en una computadora o teléfono, y que una frase de contraseña opcional no se guarda en el respaldo. Si eliges BitBox, lee su guía de configuración y guarda la tarjeta en un lugar privado y seguro, lejos del dispositivo.",
+  "hw01m": "Bitkey",
+  "hw01o": "Bitkey es una billetera física solo de bitcoin que toma otro camino, pensada alrededor de una app del teléfono y un modelo de recuperación diseñado para depender menos de un solo respaldo escrito. Antes de decidir, revisa la documentación de Bitkey para ver cómo funciona su recuperación, qué teléfonos admite y cómo maneja la disponibilidad en Canadá. Bitkey todavía no tiene enlace de afiliado en este sitio, así que la mencionamos aquí sin enlace.",
+  "hw01q": "Ningún enfoque es mejor por sí solo. Si te gusta un dispositivo con su propia tarjeta de respaldo y una app de escritorio, BitBox puede encajar. Si prefieres manejar todo desde tu teléfono con una recuperación que reparte el riesgo, quizá valga la pena mirar Bitkey con más detalle. Lee la documentación actual de cada fabricante, porque las funciones y los dispositivos compatibles cambian.",
+  "hw01s": "Cómo configurar tu billetera física",
+  "hw01u": "Elijas el dispositivo que elijas, la configuración sigue un patrón parecido:",
+  "hw01w": "Descarga la app oficial desde el sitio del fabricante, no desde un anuncio o un resultado de búsqueda que no hayas revisado.",
+  "hw01y": "Conecta el dispositivo y elige crear una billetera nueva.",
+  "hw020": "Pon un PIN o una contraseña al dispositivo.",
+  "hw022": "Crea el respaldo, anotando las palabras de recuperación o con la tarjeta de respaldo que trae el dispositivo.",
+  "hw024": "Confirma el respaldo cuando el dispositivo te lo pida.",
+  "hw026": "Recibe una cantidad pequeña de prueba y revisa la dirección en la pantalla del dispositivo.",
+  "hw028": "Nunca escribas tus palabras de recuperación en un sitio web, una app, una computadora o un gestor de contraseñas. Nadie legítimo te las va a pedir, ni siquiera el soporte técnico. Si alguien lo hace, es una estafa.",
+  "hw02a": "Pasar bitcoin de una plataforma canadiense a tu billetera",
+  "hw02c": "Con la billetera configurada, mueve tu bitcoin por etapas. Envía primero un retiro pequeño de prueba, espera a que se confirme y revisa que el saldo aparezca en tu billetera. Luego envía el resto. Compara los primeros y los últimos caracteres de la dirección en la pantalla del dispositivo con lo que muestra la plataforma, porque el malware del portapapeles puede reemplazar una dirección después de que la copias.",
+  "hw02e": "Algunas plataformas procesan los retiros por lotes o a horas fijas, así que un retiro puede tardar más de lo que esperas. Revisa los tiempos que indica la plataforma antes de preocuparte. Mientras tu saldo todavía es pequeño, es buen momento para practicar restaurar tu billetera desde el respaldo, así sabes que funciona antes de depender de él.",
+  "hw02g": "Proteger tu respaldo a largo plazo",
+  "hw02i": "Lanzarte de lleno significa guardar durante años, no semanas. Tu respaldo también tiene que durar todo ese tiempo.",
+  "hw02k": "Guarda el respaldo en un lugar privado y seguro, separado del dispositivo.",
+  "hw02m": "No le tomes foto a tus palabras de recuperación ni las guardes en un correo o en la nube.",
+  "hw02o": "Considera un respaldo de metal para proteger las palabras escritas del fuego o del agua.",
+  "hw02q": "Si usas una frase de contraseña opcional, guárdala separada de las palabras de recuperación o de la tarjeta de respaldo.",
+  "hw02s": "Planea cómo una persona de confianza podría recuperar tu bitcoin si te pasa algo, con instrucciones que no revelen el respaldo mientras vivas.",
+  "hw02u": "Revisa el respaldo más o menos una vez al año para asegurarte de que siga legible y donde lo dejaste.",
+  "hw02w": "Si pierdes tus llaves o tus palabras de recuperación, puedes perder tu bitcoin. La mayoría de las pérdidas en autocustodia vienen de respaldos perdidos o expuestos, no del dispositivo, así que dale al respaldo tanta atención como a la billetera.",
+  "hw02y": "Llevar registros para la CRA",
+  "hw030": "Pasar bitcoin de una plataforma a una billetera que es tuya por lo general no es una disposición gravable, pero igual conviene registrarlo para que no se confunda con una venta. Anota la fecha, la cantidad, el ID de la transacción y las direcciones de billetera involucradas. La CRA pide guardar los libros y registros al menos seis años desde el final del último año fiscal al que corresponden. Llevar un registro simple de cada retiro facilita la temporada de impuestos más adelante.",
+  "hw032": "Elegir una billetera con la que puedas vivir",
+  "hw034": "La mejor billetera física de bitcoin para ti es la que vas a configurar bien, respaldar con cuidado y seguir usando. Empieza con las preguntas de arriba, compara cómo manejan BitBox y Bitkey el respaldo y la recuperación, y compra directo al fabricante o a un vendedor autorizado. Luego practica con una cantidad pequeña antes de mover tus ahorros. La autocustodia pide algo de cuidado al principio, y después se vuelve parte de la rutina de vivir con el estándar bitcoin."
+ }
+}

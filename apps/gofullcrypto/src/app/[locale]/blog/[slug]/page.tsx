@@ -80,8 +80,9 @@ export async function generateMetadata({ params }: IPageProps): Promise<Metadata
     // A category with no guides in this language yet lists the English ones: keep it out of search results.
     const { fallback } = await guidesIn(postsByCategory, locale, { category: slug });
     return buildPageMetadata(brandFor(locale), {
-      title: category.seo?.metaTitle || category.title,
-      description: category.seo?.metaDescription || category.description,
+      // The SEO fields are English only; other languages use the translated title and description.
+      title: (locale === 'en' && category.seo?.metaTitle) || category.title,
+      description: (locale === 'en' && category.seo?.metaDescription) || category.description,
       path: '/blog/' + slug,
       locale,
       robots: fallback ? { index: false, follow: true } : undefined,

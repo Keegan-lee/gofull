@@ -1,0 +1,237 @@
+{
+ "author-keegan-francis": {
+  "fr": {
+   "role": "Fondateur et rédacteur",
+   "bio": "Keegan Francis écrit les guides de GoFullCrypto sur ce que veut dire miser à fond sur la crypto au Canada, de l’endroit où acheter jusqu’aux portefeuilles et aux outils fiscaux à utiliser."
+  },
+  "es": {
+   "role": "Fundador y autor",
+   "bio": "Keegan Francis escribe las guías de GoFullCrypto sobre cómo es lanzarse de lleno a las criptomonedas en Canadá, desde dónde comprar hasta qué billeteras y herramientas de impuestos usar."
+  },
+  "hi": {
+   "role": "संस्थापक और लेखक",
+   "bio": "Keegan Francis, GoFullCrypto की गाइड लिखते हैं कि कनाडा में क्रिप्टो को पूरी तरह अपनाना कैसा दिखता है: कहाँ से खरीदें से लेकर कौन-से वॉलेट और टैक्स टूल इस्तेमाल करें तक।"
+  }
+ },
+ "category-buy-and-trade": {
+  "fr": {
+   "title": "Acheter et échanger",
+   "description": "Choisir une plateforme d’échange, passer votre premier ordre et comprendre les frais que vous payez."
+  },
+  "es": {
+   "title": "Comprar y operar",
+   "description": "Elegir un exchange, hacer tu primera orden y entender las comisiones que pagas."
+  },
+  "hi": {
+   "title": "खरीदें और ट्रेड करें",
+   "description": "एक्सचेंज चुनना, पहला ऑर्डर देना और आप जो फ़ीस चुकाते हैं उसे समझना।"
+  }
+ },
+ "category-comparisons": {
+  "fr": {
+   "title": "Comparatifs",
+   "description": "Des guides côte à côte des plateformes, portefeuilles et outils fiscaux offerts au Canada."
+  },
+  "es": {
+   "title": "Comparativas",
+   "description": "Guías lado a lado de exchanges, billeteras y herramientas de impuestos disponibles en Canadá."
+  },
+  "hi": {
+   "title": "तुलना",
+   "description": "कनाडा में उपलब्ध एक्सचेंज, वॉलेट और टैक्स टूल की आमने-सामने तुलना वाली गाइड।"
+  }
+ },
+ "category-hold-and-secure": {
+  "fr": {
+   "title": "Détenir et sécuriser",
+   "description": "Guides sur les portefeuilles : retirer vos cryptos d’une plateforme, portefeuilles matériels et sauvegarde des mots de récupération."
+  },
+  "es": {
+   "title": "Guardar y proteger",
+   "description": "Guías de billeteras: sacar tus monedas de un exchange, billeteras físicas y respaldo de las palabras de recuperación."
+  },
+  "hi": {
+   "title": "रखें और सुरक्षित करें",
+   "description": "वॉलेट गाइड: एक्सचेंज से कॉइन निकालना, हार्डवेयर वॉलेट और रिकवरी शब्दों का बैकअप।"
+  }
+ },
+ "category-start-here": {
+  "fr": {
+   "title": "Commencer ici",
+   "description": "Les premiers pas pour organiser votre vie crypto : ouvrir un compte, sécuriser un portefeuille et tenir des registres pour l’impôt."
+  },
+  "es": {
+   "title": "Empieza aquí",
+   "description": "Los primeros pasos para armar tu vida cripto: abrir una cuenta, proteger una billetera y llevar registros para los impuestos."
+  },
+  "hi": {
+   "title": "यहाँ से शुरू करें",
+   "description": "अपनी क्रिप्टो ज़िंदगी शुरू करने के पहले कदम: अकाउंट खोलना, वॉलेट सुरक्षित करना और टैक्स के लिए रिकॉर्ड रखना।"
+  }
+ },
+ "category-track-and-report": {
+  "fr": {
+   "title": "Suivre et déclarer",
+   "description": "Garder une trace de chaque opération et déclarer vos gains et pertes au moment des impôts."
+  },
+  "es": {
+   "title": "Registrar y declarar",
+   "description": "Llevar registro de cada operación y declarar ganancias y pérdidas en temporada de impuestos."
+  },
+  "hi": {
+   "title": "हिसाब रखें और रिपोर्ट करें",
+   "description": "हर ट्रेड का रिकॉर्ड रखना और टैक्स के समय मुनाफ़ा और नुकसान दिखाना।"
+  }
+ },
+ "category-use-it": {
+  "fr": {
+   "title": "S’en servir",
+   "description": "Payer en crypto, cartes crypto et applications du quotidien."
+  },
+  "es": {
+   "title": "Usarlas",
+   "description": "Pagar con cripto, tarjetas cripto y las apps que usarías en el día a día."
+  },
+  "hi": {
+   "title": "इस्तेमाल करें",
+   "description": "क्रिप्टो से भुगतान, क्रिप्टो कार्ड और रोज़मर्रा के ऐप।"
+  }
+ },
+ "category-wallets": {
+  "fr": {
+   "title": "Portefeuilles",
+   "description": "Guides sur les portefeuilles crypto, les portefeuilles matériels et la sauvegarde des mots de récupération."
+  },
+  "es": {
+   "title": "Billeteras",
+   "description": "Guías de billeteras cripto, billeteras físicas y respaldo de las palabras de recuperación."
+  },
+  "hi": {
+   "title": "वॉलेट",
+   "description": "क्रिप्टो वॉलेट, हार्डवेयर वॉलेट और रिकवरी शब्दों के बैकअप पर गाइड।"
+  }
+ },
+ "cta-bitbox": {
+  "fr": {
+   "heading": "Détenez vos propres clés avec le BitBox02",
+   "body": "Le BitBox02 existe en éditions Multi et Bitcoin-only et se sauvegarde sur la carte microSD incluse. Si vous perdez vos clés ou vos mots de récupération, vous pouvez perdre vos cryptos.",
+   "ctaLabel": "Voir le BitBox02"
+  },
+  "es": {
+   "heading": "Guarda tus propias llaves con la BitBox02",
+   "body": "La BitBox02 viene en ediciones Multi y Bitcoin-only y guarda su respaldo en la tarjeta microSD incluida. Si pierdes tus llaves o tus palabras de recuperación, puedes perder tus criptomonedas.",
+   "ctaLabel": "Ver la BitBox02"
+  },
+  "hi": {
+   "heading": "BitBox02 के साथ अपनी चाबियाँ ख़ुद रखें",
+   "body": "BitBox02 Multi और Bitcoin-only एडिशन में आता है और साथ आए microSD कार्ड पर बैकअप लेता है। अगर आपकी चाबियाँ या रिकवरी शब्द खो जाएँ, तो आपका क्रिप्टो भी खो सकता है।",
+   "ctaLabel": "BitBox02 देखें"
+  }
+ },
+ "cta-default": {
+  "fr": {
+   "heading": "Choisissez où acheter vos cryptos",
+   "body": "Shakepay est une plateforme d’échange canadienne. Lisez nos guides sur les frais et les portefeuilles avant d’ouvrir un compte. Le prix des cryptos peut chuter rapidement et vous pouvez perdre de l’argent.",
+   "ctaLabel": "S’inscrire à Shakepay"
+  },
+  "es": {
+   "heading": "Elige dónde comprar criptomonedas",
+   "body": "Shakepay es un exchange canadiense. Lee nuestras guías sobre comisiones y billeteras antes de abrir una cuenta. El precio de las criptomonedas puede caer rápido y puedes perder dinero.",
+   "ctaLabel": "Regístrate en Shakepay"
+  },
+  "hi": {
+   "heading": "चुनें कि क्रिप्टो कहाँ से खरीदें",
+   "body": "Shakepay कनाडा का एक एक्सचेंज है। अकाउंट खोलने से पहले फ़ीस और वॉलेट पर हमारी गाइड पढ़ें। क्रिप्टो की कीमतें तेज़ी से गिर सकती हैं और आपका पैसा डूब सकता है।",
+   "ctaLabel": "Shakepay पर साइन अप करें"
+  }
+ },
+ "cta-koinly": {
+  "fr": {
+   "heading": "Suivez l’impôt sur vos cryptos avec Koinly",
+   "body": "Koinly utilise la méthode du prix de base rajusté pour le Canada et tient compte de la règle des pertes apparentes. Vérifiez les transactions importées avant de produire votre déclaration.",
+   "ctaLabel": "Voir Koinly"
+  },
+  "es": {
+   "heading": "Lleva los impuestos de tus criptomonedas con Koinly",
+   "body": "Koinly usa el método de costo base ajustado para Canadá y toma en cuenta la regla de pérdida superficial. Revisa las transacciones importadas antes de declarar.",
+   "ctaLabel": "Ver Koinly"
+  },
+  "hi": {
+   "heading": "Koinly से अपने क्रिप्टो टैक्स का हिसाब रखें",
+   "body": "Koinly कनाडा के लिए एडजस्टेड कॉस्ट बेस तरीका इस्तेमाल करता है और सुपरफ़िशियल लॉस नियम का ध्यान रखता है। रिटर्न भरने से पहले इम्पोर्ट हुए लेन-देन जाँचें।",
+   "ctaLabel": "Koinly देखें"
+  }
+ },
+ "cta-shakepay": {
+  "fr": {
+   "heading": "Achetez du bitcoin et de l’ether avec Shakepay",
+   "body": "Approvisionnez votre compte par virement Interac et retirez vers votre propre portefeuille. Le prix des cryptos peut chuter rapidement et vous pouvez perdre de l’argent.",
+   "ctaLabel": "S’inscrire à Shakepay"
+  },
+  "es": {
+   "heading": "Compra bitcoin y ether con Shakepay",
+   "body": "Deposita con transferencia Interac y retira a tu propia billetera. El precio de las criptomonedas puede caer rápido y puedes perder dinero.",
+   "ctaLabel": "Regístrate en Shakepay"
+  },
+  "hi": {
+   "heading": "Shakepay से बिटकॉइन और ईथर खरीदें",
+   "body": "Interac e-Transfer से पैसे डालें और अपने वॉलेट में निकालें। क्रिप्टो की कीमतें तेज़ी से गिर सकती हैं और आपका पैसा डूब सकता है।",
+   "ctaLabel": "Shakepay पर साइन अप करें"
+  }
+ },
+ "partner-bitbox": {
+  "fr": {
+   "disclosureText": "Nous touchons une commission si vous achetez au moyen de ce lien. Cela ne vous coûte rien de plus."
+  },
+  "es": {
+   "disclosureText": "Ganamos una comisión si compras desde este enlace. No te cuesta nada extra."
+  },
+  "hi": {
+   "disclosureText": "अगर आप इस लिंक से खरीदते हैं, तो हमें कमीशन मिलता है। आपको इसके लिए कुछ भी ज़्यादा नहीं देना पड़ता।"
+  }
+ },
+ "partner-bitkey": {
+  "fr": {
+   "disclosureText": "Nous touchons une commission si vous achetez au moyen de ce lien. Cela ne vous coûte rien de plus."
+  },
+  "es": {
+   "disclosureText": "Ganamos una comisión si compras desde este enlace. No te cuesta nada extra."
+  },
+  "hi": {
+   "disclosureText": "अगर आप इस लिंक से खरीदते हैं, तो हमें कमीशन मिलता है। आपको इसके लिए कुछ भी ज़्यादा नहीं देना पड़ता।"
+  }
+ },
+ "partner-bull-bitcoin": {
+  "fr": {
+   "disclosureText": "Nous touchons une commission si vous vous inscrivez au moyen de ce lien. Cela ne vous coûte rien de plus."
+  },
+  "es": {
+   "disclosureText": "Ganamos una comisión si te registras desde este enlace. No te cuesta nada extra."
+  },
+  "hi": {
+   "disclosureText": "अगर आप इस लिंक से साइन अप करते हैं, तो हमें कमीशन मिलता है। आपको इसके लिए कुछ भी ज़्यादा नहीं देना पड़ता।"
+  }
+ },
+ "partner-koinly": {
+  "fr": {
+   "disclosureText": "Nous touchons une commission si vous vous inscrivez au moyen de ce lien. Cela ne vous coûte rien de plus."
+  },
+  "es": {
+   "disclosureText": "Ganamos una comisión si te registras desde este enlace. No te cuesta nada extra."
+  },
+  "hi": {
+   "disclosureText": "अगर आप इस लिंक से साइन अप करते हैं, तो हमें कमीशन मिलता है। आपको इसके लिए कुछ भी ज़्यादा नहीं देना पड़ता।"
+  }
+ },
+ "partner-shakepay": {
+  "fr": {
+   "disclosureText": "Nous touchons une commission si vous vous inscrivez au moyen de ce lien. Cela ne vous coûte rien de plus."
+  },
+  "es": {
+   "disclosureText": "Ganamos una comisión si te registras desde este enlace. No te cuesta nada extra."
+  },
+  "hi": {
+   "disclosureText": "अगर आप इस लिंक से साइन अप करते हैं, तो हमें कमीशन मिलता है। आपको इसके लिए कुछ भी ज़्यादा नहीं देना पड़ता।"
+  }
+ }
+}

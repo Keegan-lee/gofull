@@ -1,6 +1,7 @@
 'use client';
 
 import { usePathname } from 'next/navigation';
+import { useEffect, useState } from 'react';
 import { LOCALES, LOCALE_INFO, localeFromPath, localePath, stripLocale, type Locale } from '../lib/i18n';
 
 interface ILanguageMenuProps {
@@ -11,15 +12,40 @@ interface ILanguageMenuProps {
   className?: string;
 }
 
+/** The page's hreflang alternates, as { hreflang: path }. A translated guide has its own slug in each language. */
+function readAlternates(): Record<string, string> {
+  const out: Record<string, string> = {};
+  document.head.querySelectorAll<HTMLLinkElement>('link[rel="alternate"][hreflang]').forEach((link) => {
+    try {
+      const url = new URL(link.href);
+      out[link.hreflang] = url.pathname + url.search;
+    } catch {
+      // Ignore a malformed href.
+    }
+  });
+  return out;
+}
+
 /**
  * Links to the current page in every language. Pages that exist in all
- * languages (home, glossary, disclosures) switch in place; a guide that has
- * no translation sends the reader to its original.
+ * languages (home, glossary, disclosures) switch in place. A translated guide
+ * links to its translation's own slug, read from the page's hreflang tags; a
+ * guide that has no translation sends the reader to its original.
  */
 export function LanguageMenu({ label, variant = 'menu', className = '' }: ILanguageMenuProps) {
   const pathname = usePathname() || '/';
   const current = localeFromPath(pathname);
   const rest = stripLocale(pathname);
+  const [alternates, setAlternates] = useState<Record<string, string>>({});
+
+  useEffect(() => {
+    // Next updates <head> after a client navigation, so re-read when it changes.
+    const update = () => setAlternates(readAlternates());
+    update();
+    const observer = new MutationObserver(update);
+    observer.observe(document.head, { childList: true, subtree: true, attributes: true, attributeFilter: ['href', 'hreflang'] });
+    return () => observer.disconnect();
+  }, [pathname]);
 
   const links = LOCALES.map((locale: Locale) => {
     const info = LOCALE_INFO[locale];
@@ -27,7 +53,7 @@ export function LanguageMenu({ label, variant = 'menu', className = '' }: ILangu
     return (
       <a
         key={locale}
-        href={localePath(locale, rest)}
+        href={alternates[info.hreflang] ?? localePath(locale, rest)}
         hrefLang={info.hreflang}
         lang={info.htmlLang}
         aria-current={active ? 'true' : undefined}

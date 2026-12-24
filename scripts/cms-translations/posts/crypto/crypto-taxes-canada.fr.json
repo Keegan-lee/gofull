@@ -1,0 +1,99 @@
+{
+ "slug": "impot-crypto-canada",
+ "title": "L’impôt sur les cryptos au Canada : ce qu’il faut noter dès votre première opération",
+ "excerpt": "Comment l’ARC traite les dispositions de cryptos, les gains en capital et le revenu d’entreprise au Canada, quels registres conserver pendant six ans et comment suivre chaque opération dès le premier jour.",
+ "seo": {
+  "metaTitle": "Impôt crypto au Canada : quoi noter dès la première opération",
+  "metaDescription": "Comment l’ARC traite les dispositions de cryptos, le prix de base rajusté et la tenue de registres au Canada. Quelles opérations sont imposables et quoi exporter pendant six ans.",
+  "keywords": ["impôt crypto canada", "impôt cryptomonnaie canada", "crypto impôt arc", "registres crypto arc", "prix de base rajusté crypto"]
+ },
+ "links": {
+  "k000f": "https://www.canada.ca/fr/agence-revenu/programmes/a-propos-agence-revenu-canada-arc/observation/cryptomonnaies-guide.html",
+  "k000m": "https://www.canada.ca/fr/agence-revenu/programmes/a-propos-agence-revenu-canada-arc/observation/cryptomonnaies-guide/revenu-transactions-cryptoactifs.html",
+  "k001y": "https://www.canada.ca/fr/agence-revenu/programmes/a-propos-agence-revenu-canada-arc/observation/cryptomonnaies-guide/valeur-cryptoactifs.html",
+  "k0029": "https://www.canada.ca/fr/agence-revenu/programmes/a-propos-agence-revenu-canada-arc/observation/cryptomonnaies-guide/registres-comptables-cryptoactifs.html"
+ },
+ "faq": [
+  {
+   "question": "Est-ce que je paie de l’impôt quand j’achète des cryptos avec des dollars canadiens?",
+   "answer": "Acheter des cryptos avec des dollars canadiens et les conserver n’entraîne généralement pas de disposition imposable. Notez la date, la quantité, les frais et le coût en dollars canadiens pour pouvoir calculer exactement votre gain ou votre perte quand vous les vendrez, les échangerez, les dépenserez ou les donnerez."
+  },
+  {
+   "question": "Transférer des cryptos vers mon propre portefeuille matériel est-il imposable au Canada?",
+   "answer": "Non. L’ARC indique que le transfert de cryptoactifs entre des portefeuilles qui vous appartiennent n’entraîne pas de disposition imposable. Conservez le relevé du transfert et l’identifiant de transaction pour que votre logiciel fiscal ne prenne pas le retrait pour une vente."
+  },
+  {
+   "question": "Les échanges d’une crypto contre une autre sont-ils imposables au Canada?",
+   "answer": "Oui. Selon les directives de l’ARC, échanger un cryptoactif contre un autre est une disposition. Vous calculez votre gain ou votre perte à partir de la juste valeur marchande en dollars canadiens au moment de l’échange."
+  },
+  {
+   "question": "Combien de temps dois-je conserver mes registres fiscaux crypto au Canada?",
+   "answer": "L’ARC exige de conserver tous les livres et registres requis pendant au moins six ans après la fin de la dernière année d’imposition à laquelle ils se rapportent. Exportez régulièrement vos relevés de plateforme plutôt que de compter sur la plateforme pour les conserver."
+  },
+  {
+   "question": "L’ARC traite-t-elle les profits sur les cryptos comme des gains en capital ou un revenu d’entreprise?",
+   "answer": "Cela dépend de votre activité. Les opérations qui ne font pas partie d’une entreprise sont généralement de nature capitale, alors que des opérations fréquentes, de courtes périodes de détention, un financement par emprunt ou un comportement commercial peuvent être traités comme un revenu d’entreprise. Consultez un CPA canadien en cas de doute."
+  }
+ ],
+ "body": {
+  "k0002": "Réponse rapide : au Canada, l’Agence du revenu du Canada (ARC) traite les cryptoactifs comme un bien imposable, et non comme une monnaie émise par un gouvernement. Acheter des cryptos avec des dollars canadiens et les déplacer entre vos propres portefeuilles ne sont généralement pas des événements imposables, alors que vendre contre de l’argent, échanger une crypto contre une autre, dépenser des cryptos pour des biens ou des services ou les donner sont des dispositions que vous devez déclarer. Conservez des registres complets en dollars canadiens pendant au moins six ans. Ce guide présente de l’information générale et non des conseils fiscaux. Le prix des cryptos peut chuter rapidement et vous pouvez perdre de l’argent.",
+  "k0007": "Divulgation : cette page contient des liens vers [Koinly](k0004). Nous touchons une commission si vous vous inscrivez au moyen de ce lien. Cela ne vous coûte rien de plus.",
+  "k0009": "Pourquoi le suivi fiscal commence dès votre première opération",
+  "k000b": "Quand vous misez à fond sur la crypto, ce n’est plus un simple pari où l’on achète et conserve. Vous achetez sur une plateforme canadienne, retirez vers l’autogarde, échangez des actifs, payez des services ou recevez des récompenses de staking. Chacune de ces étapes laisse une trace qui influence plus tard votre prix de base.",
+  "k000d": "La plupart des Canadiens se font prendre au moment des impôts parce qu’ils attendent avril pour reconstituer une année d’activité. D’ici là, une plateforme peut avoir changé son format CSV, limité l’historique exportable ou cessé de servir le Canada. Noter chaque transaction au fur et à mesure prend quelques minutes et évite des heures de devinettes plus tard.",
+  "k000i": "Cette page explique les règles générales publiées par l’ARC dans son [guide fiscal sur les cryptoactifs](k000f). Il ne s’agit pas de conseils fiscaux ou juridiques personnels. Si votre situation comprend des opérations d’entreprise, du minage, de la DeFi ou des soldes importants, parlez à un CPA canadien qui connaît les cryptoactifs.",
+  "k000k": "Quelles opérations crypto sont imposables au Canada",
+  "k000p": "Selon le guide de l’ARC sur la [déclaration du revenu provenant de transactions de cryptoactifs](k000m), les obligations fiscales découlent d’une disposition. Une disposition survient lorsque vous cessez d’être propriétaire d’un cryptoactif.",
+  "k000r": "Les opérations qui entraînent généralement une disposition",
+  "k000t": "Vendre des cryptos contre des dollars canadiens ou toute autre monnaie émise par un gouvernement.",
+  "k000v": "Échanger un cryptoactif contre un autre, par exemple de l’ether contre de l’USDC ou du bitcoin contre de l’ether.",
+  "k000x": "Dépenser des cryptos pour acheter des biens ou des services. Comme la crypto n’est pas une monnaie émise par un gouvernement, l’ARC traite un paiement en cryptos comme une opération de troc.",
+  "k000z": "Céder des cryptos sous forme de cadeau ou de don.",
+  "k0011": "L’ARC précise que cette liste n’est pas exhaustive. D’autres opérations qui changent la propriété ou réalisent une valeur peuvent aussi avoir des conséquences fiscales.",
+  "k0013": "Les opérations qui n’entraînent généralement pas de disposition",
+  "k0015": "Acheter des cryptos avec des dollars canadiens et les conserver. Vous devez quand même noter la date d’achat, la quantité, les frais et le coût en dollars canadiens pour calculer vos gains ou vos pertes au moment où vous en disposerez.",
+  "k001a": "Transférer des cryptos entre des portefeuilles ou des plateformes qui vous appartiennent. Transférer du bitcoin de [Shakepay](k0017) vers votre propre portefeuille matériel est un transfert à vous-même, pas une vente. Conservez tout de même le relevé du transfert et l’identifiant de transaction pour que votre logiciel ne prenne pas le retrait pour une disposition.",
+  "k001c": "Si vous retirez vers l’autogarde, sauvegardez soigneusement vos mots de récupération. Si vous perdez vos clés ou vos mots de récupération, vous pouvez perdre vos cryptos.",
+  "k001e": "Gains en capital ou revenu d’entreprise",
+  "k001g": "Quand vous disposez d’un cryptoactif, l’ARC classe le profit ou la perte soit comme un gain en capital (ou une perte en capital), soit comme un revenu d’entreprise (ou une perte d’entreprise). La différence compte, car les gains en capital et le revenu d’entreprise sont déclarés et imposés différemment dans votre déclaration canadienne.",
+  "k001i": "Selon l’ARC, une opération qui n’est pas effectuée au titre d’un revenu d’entreprise est généralement de nature capitale. Vous avez un gain en capital lorsque votre produit de disposition dépasse votre prix de base rajusté (ce que vous avez payé pour l’actif plus les frais d’acquisition) et les dépenses liées à la vente.",
+  "k001k": "Votre activité peut plutôt être traitée comme un revenu d’entreprise lorsque votre comportement ressemble à celui d’une personne qui exploite une entreprise, ou lorsqu’une opération isolée constitue un projet comportant un risque de caractère commercial. L’ARC renvoie au Bulletin d’interprétation IT-479R et énumère des facteurs comme :",
+  "k001m": "La fréquence des opérations, y compris un historique d’achats et de ventes nombreux.",
+  "k001o": "De courtes périodes de détention avec une rotation rapide.",
+  "k001q": "La connaissance du marché et beaucoup de temps consacré à l’étude des marchés de cryptoactifs.",
+  "k001s": "Le financement des achats par emprunt, ou le fait d’annoncer que vous êtes prêt à acheter des cryptoactifs.",
+  "k001u": "La classification dépend de l’ensemble de votre situation et se détermine au cas par cas. Un comptable canadien peut vous aider à établir quel traitement correspond à votre activité.",
+  "k001w": "Comment évaluer vos cryptos en dollars canadiens",
+  "k0021": "Les déclarations de revenus canadiennes se font en dollars canadiens, même si vous négociez en USD, en USDC ou en paires crypto contre crypto. Selon la page de l’ARC sur la [détermination de la valeur des cryptoactifs](k001y), vous calculez le coût d’acquisition et le produit de disposition à partir de la juste valeur marchande en dollars canadiens au moment de chaque transaction.",
+  "k0023": "L’ARC accepte toute méthode raisonnable pour établir la juste valeur marchande, comme le taux de change de la plateforme où vous avez fait l’opération ou une moyenne de plateformes à fort volume. Choisissez une méthode raisonnable, appliquez-la de façon constante d’une année à l’autre et documentez la façon dont vous avez calculé chaque valeur.",
+  "k0025": "Si vous détenez plusieurs cryptoactifs différents, chaque type d’actif est traité séparément et doit être suivi et évalué individuellement plutôt que regroupé avec les autres.",
+  "k0027": "Les registres exacts que l’ARC s’attend à ce que vous conserviez",
+  "k002c": "La page de l’ARC sur la [tenue des livres et registres de cryptoactifs](k0029) précise ce que les particuliers et les entreprises doivent conserver. Pour chaque transaction de cryptoactifs, conservez :",
+  "k002e": "Le nombre d’unités et le type exact de cryptoactif.",
+  "k002g": "La date et l’heure de la transaction.",
+  "k002i": "La juste valeur marchande en dollars canadiens au moment de la transaction.",
+  "k002k": "Une description de la transaction et de l’autre partie, même si vous n’avez que son adresse de portefeuille.",
+  "k002m": "Les adresses de portefeuille numérique associées à chaque portefeuille que vous utilisez.",
+  "k002o": "Le solde d’ouverture (avec son coût) et le solde de clôture de chaque portefeuille pour chaque cryptoactif, chaque année.",
+  "k002q": "Si vous utilisez des plateformes ou des services de garde, l’ARC s’attend aussi à ce que vous conserviez les relevés d’opérations (achats, ventes et échanges), les relevés de transferts (dépôts et retraits de cryptos et de dollars canadiens) et les registres de toute autre activité sur la plateforme. Gardez aussi les reçus des dépenses connexes, y compris les honoraires comptables et juridiques et les logiciels de suivi fiscal.",
+  "k002s": "Si vous minez des cryptos, conservez les reçus de matériel, les coûts d’électricité et d’entretien, les frais de pool, les spécifications du matériel, le temps de fonctionnement et les relevés exportés du pool.",
+  "k002u": "La conservation pendant six ans et pourquoi exporter régulièrement",
+  "k002w": "Vous êtes responsable de conserver tous les livres et registres requis pendant au moins six ans après la fin de la dernière année d’imposition à laquelle ils se rapportent. Ce délai de six ans court à partir de la fin de l’année d’imposition, et non de la date d’une opération.",
+  "k002y": "Ne comptez pas sur une plateforme pour conserver votre historique pendant six ans. L’ARC conseille expressément d’exporter régulièrement votre historique de transactions au cas où une plateforme fermerait, cesserait d’offrir ses services au Canada ou bloquerait votre accès. Programmez un rappel à la fin de chaque trimestre pour télécharger vos relevés CSV de chaque plateforme utilisée et les sauvegarder à deux endroits.",
+  "k0030": "Les exigences de déclaration se resserrent aussi au Canada. À la suite de la sanction royale du projet de loi C-31 le 16 décembre 2026, l’ARC a lancé sa page sur le Cadre de déclaration des cryptoactifs (CDC), qui couvre les nouvelles obligations de déclaration et de diligence raisonnable des fournisseurs de services de cryptoactifs, et d’autres directives sont prévues au début de 2027. Tenir des registres personnels propres vous place en bien meilleure position quand la déclaration par les plateformes s’élargira.",
+  "k0032": "Une routine de suivi pratique dès votre première opération",
+  "k0034": "Pas besoin d’un système compliqué au départ. Il vous faut une habitude répétable qui grandit à mesure que vous ajoutez des portefeuilles et des plateformes.",
+  "k0036": "Créez un dossier fiscal par année (par exemple, impots-crypto-2026) avec un sous-dossier pour chaque plateforme et chaque portefeuille matériel.",
+  "k0038": "Exportez vos fichiers CSV complets d’achats, de ventes et de transferts de chaque plateforme canadienne au moins une fois par trimestre.",
+  "k003d": "Étiquetez chaque transfert à vous-même quand vous retirez d’une plateforme vers votre propre portefeuille. Si vous choisissez encore un portefeuille, lisez notre [guide du meilleur portefeuille crypto au Canada](k003a).",
+  "k003i": "Connectez vos plateformes et vos adresses de portefeuille publiques à un logiciel fiscal canadien dès que vous dépassez quelques opérations. Lisez notre [avis sur Koinly au Canada](k003f) pour voir de plus près comment il gère le prix de base rajusté, les pertes apparentes et les rapports fiscaux canadiens.",
+  "k003k": "Passez en revue chaque avertissement avant de produire votre déclaration. Un logiciel aide à organiser les données, mais un prix de base manquant ou des transferts à vous-même non étiquetés demandent quand même votre attention.",
+  "k003p": "Si vous voulez un logiciel conçu pour les règles canadiennes du prix de base rajusté, vous pouvez [essayer Koinly ici](k003m). Nous touchons une commission si vous vous inscrivez au moyen de ce lien. Cela ne vous coûte rien de plus.",
+  "k003r": "Les erreurs courantes des Canadiens au moment des impôts",
+  "k003t": "Croire que les échanges crypto contre crypto sont libres d’impôt. Échanger du bitcoin contre de l’ether ou de l’ether contre de l’USDC est une disposition au Canada, même si aucun dollar canadien ne passe par votre compte bancaire.",
+  "k003v": "Oublier d’étiqueter les transferts à soi-même. Si votre outil fiscal ne sait pas que les deux portefeuilles vous appartiennent, il peut traiter un retrait comme une vente imposable à la valeur du marché.",
+  "k003x": "Remettre les exportations CSV à plus tard, jusqu’à ce que la plateforme ferme ou limite l’historique. Une fois une exportation disparue, prouver votre prix de base d’origine devient beaucoup plus difficile.",
+  "k003z": "Ignorer les petites transactions, comme payer un café en cryptos ou des frais de réseau. Les petites dispositions modifient quand même votre solde restant et votre prix de base rajusté.",
+  "k0041": "Prendre le résultat du logiciel pour définitif sans le vérifier. Vérifiez toujours que les soldes de clôture dans le logiciel correspondent à ce qui se trouve réellement dans vos portefeuilles et vos comptes de plateforme."
+ }
+}

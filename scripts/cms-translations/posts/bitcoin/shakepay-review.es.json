@@ -1,0 +1,85 @@
+{
+ "slug": "resena-shakepay",
+ "title": "Reseña de Shakepay para Canadá: comisiones, funciones y cómo pasar tu bitcoin a tu propia billetera",
+ "excerpt": "Una reseña canadiense de Shakepay centrada en bitcoin: regulación de CIRO, spread, retiros de bitcoin gratis a velocidad normal, compras recurrentes, la tarjeta Shakepay y el paso a la autocustodia.",
+ "seo": {
+  "metaTitle": "Reseña de Shakepay: comisiones, tarjeta y retiros de bitcoin",
+  "metaDescription": "Una reseña honesta de Shakepay para lanzarte de lleno al bitcoin en Canadá: estado ante CIRO, precio con spread, retiros de bitcoin gratis a velocidad normal, compras recurrentes y autocustodia.",
+  "keywords": ["reseña shakepay", "qué es shakepay", "shakepay es confiable", "shakepay"]
+ },
+ "faq": [
+  {
+   "question": "¿Qué es Shakepay?",
+   "answer": "Shakepay es una app financiera canadiense con sede en Montreal que permite fondear una cuenta en CAD por transferencia Interac, transferencia bancaria o depósito directo, comprar bitcoin al momento o con compras recurrentes, ganar reembolsos en bitcoin con la tarjeta Visa prepagada de Shakepay y retirar bitcoin a tu propia billetera."
+  },
+  {
+   "question": "¿Shakepay es confiable y está regulada en Canadá?",
+   "answer": "Sí. Shakepay Inc. está regulada por la Organización Canadiense de Regulación de Inversiones (CIRO) y registrada ante FINTRAC como empresa de servicios monetarios (MSB). Guarda los dólares canadienses en cuentas bancarias canadienses separadas y mantiene la gran mayoría de los activos digitales en almacenamiento en frío, sin conexión y separado, con un custodio regulado por el NYDFS."
+  },
+  {
+   "question": "¿Qué comisiones cobra Shakepay por comprar y retirar bitcoin?",
+   "answer": "Shakepay anuncia compras y ventas sin comisión y gana dinero con un spread incluido en el precio que muestra. Los depósitos y retiros por transferencia Interac son gratis (mínimo 5 $, máximo 10 000 $), y los retiros de bitcoin a velocidad normal (unas 12 horas, mínimo 0,00005 BTC) son gratis porque Shakepay cubre la comisión de la red. Los retiros rápidos de bitcoin (unos 10 minutos) pagan la comisión de la red."
+  },
+  {
+   "question": "¿Cuánto reembolso en bitcoin da la tarjeta Shakepay?",
+   "answer": "El reembolso se paga en bitcoin en compras elegibles con la tarjeta Visa prepagada de Shakepay y depende de tu nivel de recompensas del mes: 0,5 % en Base, 1 % en Bright (200 $ o más intercambiados o 200 $ o más en depósitos directos elegibles al mes) y 1,5 % en Blue (1000 $ o más intercambiados o 2000 $ o más en depósitos directos elegibles al mes)."
+  },
+  {
+   "question": "¿Debo dejar mi bitcoin en Shakepay o pasarlo a mi propia billetera?",
+   "answer": "Shakepay funciona mejor como puerta de entrada y herramienta para gastar CAD en el día a día que como almacenamiento a largo plazo. Como los retiros de bitcoin a velocidad normal son gratis (por encima de 0,00005 BTC), pasar tus ahorros acumulados a una billetera física donde tú tienes las llaves reduce el riesgo de custodia. Solo recuerda que la autocustodia te hace responsable de proteger tus palabras de recuperación."
+  },
+  {
+   "question": "¿Cómo funcionan las compras recurrentes en Shakepay?",
+   "answer": "Puedes programar compras automáticas de bitcoin diarias, semanales o mensuales en la app de Shakepay. Las compras recurrentes usan tu saldo disponible en CAD de Shakepay, así que necesitas suficientes CAD en la cuenta, por transferencia Interac o depósito directo, cuando se ejecuta cada compra programada."
+  }
+ ],
+ "body": {
+  "sp000": "Si te preguntas cómo sería tu vida si te lanzaras de lleno al bitcoin en Canadá, la primera pregunta práctica es dónde se convierten tus dólares canadienses en bitcoin. Shakepay es una de las apps canadienses más sencillas para ese primer paso: la fondeas con transferencia Interac o depósito directo, compras bitcoin al momento o de forma programada y retiras a tu propia billetera con retiros de bitcoin gratis a velocidad normal.",
+  "sp002": "El precio del bitcoin puede caer rápido y puedes perder dinero. La autocustodia suma otro riesgo: si pierdes tus llaves o tus palabras de recuperación, puedes perder tu bitcoin.",
+  "sp004": "Aviso: GoFullBitcoin usa un enlace de afiliado para Shakepay. Si abres una cuenta desde nuestro enlace, PalweFrancis puede ganar una comisión por recomendación sin costo extra para ti. Esa relación no cambia lo que cubrimos ni cuándo te recomendamos sacar tu bitcoin de la app.",
+  "sp006": "Esta reseña de Shakepay revisa qué es Shakepay, si es confiable en Canadá, cómo funcionan su spread y sus comisiones publicadas, cómo encajan las compras recurrentes y la tarjeta Shakepay en una rutina centrada en bitcoin, y dónde termina Shakepay para que tome el relevo tu propia billetera de autocustodia.",
+  "sp008": "¿Qué es Shakepay?",
+  "sp010": "Shakepay es una app financiera con sede en Montreal, pensada para quienes en Canadá quieren comprar, guardar y gastar alrededor del bitcoin sin lidiar con un libro de órdenes ni pantallas de trading complicadas. Puedes usarla en iOS, Android o la web.",
+  "sp012": "En el camino de GoFullBitcoin, Shakepay está en la etapa 1 (Empieza) y la etapa 2 (Acumula). Hace de puente entre tu cuenta bancaria canadiense y la red Bitcoin. Envías dólares canadienses, los conviertes en bitcoin, si quieres programas compras recurrentes o mandas parte de tu sueldo por depósito directo, y luego retiras tu bitcoin a una billetera donde tú tienes las llaves.",
+  "sp014": "Como Shakepay custodia tus monedas mientras están en la app, funciona mejor como puerta de entrada y compañera de gastos diarios que como bóveda permanente para tus ahorros a largo plazo.",
+  "sp016": "¿Shakepay es confiable y está regulada en Canadá?",
+  "sp018": "Sí. Shakepay Inc. tiene su sede en Montreal, Quebec, y está regulada por la Organización Canadiense de Regulación de Inversiones (CIRO). También está registrada ante FINTRAC como empresa de servicios monetarios (MSB). Eso la coloca dentro del marco regulatorio formal de Canadá, en lugar de operar desde el extranjero.",
+  "sp020": "En cuanto a seguridad, Shakepay afirma que la gran mayoría de los activos digitales que guarda están sin conexión, en almacenamiento en frío separado, con un custodio regulado por el NYDFS que tiene las certificaciones SOC 1 Type II y SOC 2 Type II, respaldado por una póliza de seguro para el almacenamiento en frío, aprobaciones de retiro de varias partes y una lista blanca estricta de direcciones. Los saldos en dólares canadienses se guardan en cuentas bancarias canadienses separadas, y Shakepay afirma que no opera con reserva fraccionaria.",
+  "sp022": "Para la seguridad de tu acceso, Shakepay activa por defecto la autenticación de dos factores por SMS, permite cambiar a una app de autenticación (TOTP), ofrece bloqueo del dispositivo con biometría o PIN y exige confirmar los retiros por correo. Si usas Shakepay, pasar del 2FA por SMS a una app de autenticación desde el primer día vale los dos minutos que toma.",
+  "sp024": "La regulación y el almacenamiento en frío reducen el riesgo de custodia, pero no lo eliminan. Cualquier saldo que dejes en un exchange o una app sigue siendo un pagaré hasta que lo retires a tu propia billetera.",
+  "sp026": "Comisiones, spread y límites publicados de Shakepay",
+  "sp028": "Shakepay anuncia compras y ventas sin comisión. En lugar de cobrar una comisión de trading aparte, Shakepay gana dinero con un spread incluido en el precio de compra y venta que muestra la app. Como el spread va dentro de la cotización, la forma más fácil de ver cuánto pagas en una compra es comparar el precio BTC/CAD de Shakepay con un precio de mercado al contado en vivo antes de confirmar.",
+  "sp030": "Depositar y retirar en dólares canadienses",
+  "sp032": "Los depósitos y retiros por transferencia Interac son gratis del lado de Shakepay, y el dinero suele estar disponible en minutos (algunos bancos canadienses retienen las transferencias Interac salientes hasta una hora). Los límites publicados son un mínimo de 5 $ y un máximo de 10 000 $ por transferencia.",
+  "sp034": "Las transferencias bancarias (wire) de entrada y salida también son gratis del lado de Shakepay, tardan de 1 a 2 días hábiles, tienen un mínimo de 10 000 $ y no tienen máximo publicado. Tu banco puede cobrarte su propia comisión.",
+  "sp036": "Depósitos y retiros de bitcoin",
+  "sp038": "Los depósitos de bitcoin entrantes son gratis, no tienen mínimo ni máximo y quedan disponibles después de 2 confirmaciones en la red Bitcoin (unos 20 minutos).",
+  "sp040": "Los retiros de bitcoin son una de las mejores funciones de Shakepay para quien pasa a la autocustodia. A velocidad normal (unas 12 horas), Shakepay cubre la comisión de la red, así que el retiro es gratis. Si necesitas una confirmación más rápida (unos 10 minutos), puedes elegir velocidad rápida y pagar la comisión de la red. El retiro mínimo de bitcoin es de 0,00005 BTC (5000 satoshis), sin máximo publicado.",
+  "sp042": "Comprar bitcoin y programar compras recurrentes",
+  "sp044": "Una compra puntual toma unos cuantos toques cuando ya tienes CAD en tu cuenta. Para crear un hábito de ahorro en bitcoin, las compras recurrentes importan más que elegir el momento: Shakepay te permite programar compras automáticas de bitcoin cada día, cada semana o cada mes.",
+  "sp046": "Un detalle a planear: las compras recurrentes usan tu saldo en CAD de Shakepay, no directamente tu cuenta bancaria. Si automatizas compras semanales, envía una transferencia Interac cada mes para mantener tu saldo en CAD o manda parte de tu sueldo a Shakepay por depósito directo, para que los CAD ya estén ahí cada vez que se ejecute una compra.",
+  "sp048": "La tarjeta Visa prepagada de Shakepay y los niveles de recompensas",
+  "sp050": "La tarjeta Visa prepagada de Shakepay te permite gastar desde tu saldo en CAD de Shakepay y ganar un reembolso que se paga automáticamente en bitcoin en compras diarias elegibles. No ganas reembolso en retiros de cajero, recargas de cuenta, pagos de facturas ni transferencias «Shakepay-a-friend».",
+  "sp052": "Los porcentajes de reembolso, las comisiones por cambio de divisa, los intereses sobre CAD y las recompensas diarias de ShakingSats dependen de tu nivel de recompensas del mes, que se evalúa cada mes calendario:",
+  "sp054": "Base (nivel inicial): 0,5 % de reembolso en bitcoin con la tarjeta, 3 % de comisión por cambio de divisa, 10 sats por sacudida e interés del 1,5 % en la cuenta principal y la cuenta de ahorro en CAD.",
+  "sp056": "Bright (se obtiene intercambiando 200 $ o más, o recibiendo 200 $ o más en depósitos directos elegibles en un mes calendario): 1 % de reembolso en bitcoin, 1,5 % de comisión por cambio de divisa, hasta 100 sats por sacudida (el tope se alcanza con una racha de 365 días) e interés del 2 % en CAD.",
+  "sp058": "Blue (se obtiene intercambiando 1000 $ o más, o recibiendo 2000 $ o más en depósitos directos elegibles en un mes calendario): 1,5 % de reembolso en bitcoin, 0 % de comisión por cambio de divisa, hasta 500 sats por sacudida (el tope se alcanza con una racha de 1000 días), interés del 3 % en CAD y soporte prioritario.",
+  "sp060": "En cuanto alcanzas Bright o Blue durante un mes, ese nivel se aplica de inmediato el resto del mes y todo el mes siguiente. Si un mes no llegas al umbral, tu cuenta vuelve a Base el mes siguiente.",
+  "sp062": "Para quien vive con el estándar bitcoin en Canadá, el valor práctico de la tarjeta no está en perseguir rachas. Está en poder gastar CAD en comercios canadienses normales mientras sumas de forma constante pequeñas cantidades de bitcoin a tu saldo.",
+  "sp064": "Pasar tu bitcoin de Shakepay a tu propia billetera",
+  "sp066": "Lanzarte de lleno al bitcoin no significa dejar los ahorros de tu vida dentro de una app móvil. El retiro gratis a velocidad normal de Shakepay hace práctico pasar tu bitcoin a tu propia billetera física con un ritmo fijo, por ejemplo una vez al mes o cada vez que el saldo de la app llegue a una cantidad que odiarías perder.",
+  "sp068": "Antes de retirar, configura tu billetera física (como una BitBox02 edición Bitcoin-only) y anota tu respaldo de recuperación sin conexión. Envía primero un retiro pequeño de prueba, confirma que llega en la pantalla del propio dispositivo y luego mueve el resto. Fíjate también en el tamaño de tus UTXO: retirar montos más grandes de vez en cuando, en lugar de cantidades diminutas, hace más fácil manejar las comisiones de tus futuros gastos en la cadena.",
+  "sp070": "Una vez que el bitcoin está en tu propia billetera, lo controlas directamente, y también eres el único responsable del respaldo. Si pierdes tus llaves o tus palabras de recuperación, ningún equipo de soporte puede recuperar tu bitcoin.",
+  "sp072": "Shakepay frente a Bull Bitcoin en Canadá",
+  "sp074": "Quienes en Canadá buscan una puerta de entrada solo de bitcoin suelen comparar Shakepay con Bull Bitcoin. Ambos atienden a usuarios en Canadá con depósitos por transferencia Interac y permiten comprar bitcoin sin tocar un libro de órdenes, pero tienen enfoques distintos sobre la custodia y las funciones del día a día.",
+  "sp076": "Shakepay es una app móvil custodiada con tarjeta Visa prepagada, depósito directo en CAD, intereses sobre saldos en CAD y retiros gratis a velocidad normal a tu propia billetera. Sirve a quien quiere una sola app canadiense clara para depositar, hacer compras recurrentes y gastar con tarjeta, antes de pasar sus ahorros al almacenamiento en frío.",
+  "sp078": "Bull Bitcoin es un servicio canadiense solo de bitcoin y sin custodia, pensado para enviar el bitcoin que compras directo a tu propia billetera en lugar de guardarte un saldo. Si ya usas tu propia billetera, quieres que tus compras lleguen directo a autocustodia o prefieres una empresa que no toca nada fuera de Bitcoin, vale la pena comparar Bull Bitcoin con Shakepay.",
+  "sp080": "Llevar tus registros fiscales para la CRA cuando usas Shakepay",
+  "sp082": "Comprar bitcoin con dólares canadienses no es en sí una disposición gravable en Canadá, y pasar tu bitcoin de Shakepay a tu propia billetera física es una transferencia entre tus propias billeteras, no una venta. Sin embargo, vender bitcoin, gastar bitcoin o ganar intereses y recompensas en CAD puede implicar obligaciones de declaración ante la Agencia de Ingresos de Canadá (CRA).",
+  "sp084": "Descarga con regularidad tu historial de transacciones de Shakepay para tener siempre a mano las fechas, los valores en CAD y las cantidades que necesitas para calcular el costo base ajustado (ACB) si más adelante vendes o gastas bitcoin. Llevar registros ordenados desde tu primera compra te ahorra horas en temporada de impuestos.",
+  "sp086": "Para quién es Shakepay y quién debería buscar otra opción",
+  "sp088": "Shakepay encaja bien si vives en Canadá, quieres depositar rápido por transferencia Interac con un mínimo de 5 $, piensas automatizar compras recurrentes de bitcoin, te gusta ganar reembolsos en bitcoin por tus gastos diarios con tarjeta en CAD y planeas usar el retiro gratis a velocidad normal para pasar tus ahorros a tu propia billetera.",
+  "sp090": "Shakepay encaja menos si haces compras puntuales muy grandes, donde incluso una pequeña diferencia de spread pesa más que la comodidad, si quieres una entrega estrictamente sin custodia directo a tu billetera física en cada compra (ahí Bull Bitcoin encaja mejor) o si vives fuera de Canadá.",
+  "sp092": "Si estás empezando la etapa 1 de lanzarte de lleno al bitcoin en Canadá, Shakepay te da un puente regulado y sin complicaciones entre tus dólares canadienses y tu primer retiro a autocustodia."
+ }
+}

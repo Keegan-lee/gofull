@@ -1,0 +1,91 @@
+{
+ "slug": "meilleur-portefeuille-materiel-bitcoin",
+ "title": "Meilleur portefeuille bitcoin : choisir un portefeuille matériel pour détenir vos propres clés",
+ "excerpt": "Choisir un portefeuille matériel bitcoin pour l’autogarde au Canada : quoi regarder, en quoi BitBox et Bitkey diffèrent, configuration, sauvegardes et registres pour l’ARC.",
+ "seo": {
+  "metaTitle": "Meilleur portefeuille bitcoin : le bon portefeuille matériel",
+  "metaDescription": "Comment choisir un portefeuille matériel bitcoin pour détenir vos propres clés au Canada : écran, sauvegarde, micrologiciel, appareils pris en charge, BitBox et Bitkey, configuration et sauvegardes.",
+  "keywords": ["portefeuille matériel bitcoin", "meilleur portefeuille bitcoin", "portefeuille bitcoin", "bitbox"]
+ },
+ "faq": [
+  {
+   "question": "Quel est le meilleur portefeuille matériel bitcoin?",
+   "answer": "Il n’y a pas de meilleur portefeuille unique pour tout le monde. Recherchez un écran sur l’appareil, une méthode de sauvegarde que vous comprenez, un micrologiciel qui peut être examiné, la prise en charge de votre téléphone ou ordinateur, et un achat auprès du fabricant ou d’un revendeur autorisé. BitBox et Bitkey sont deux partenaires de portefeuilles matériels qui servent les Canadiens, et ils gèrent la sauvegarde et la récupération différemment."
+  },
+  {
+   "question": "Ai-je besoin d’un portefeuille matériel pour détenir du bitcoin?",
+   "answer": "Non. Vous pouvez détenir du bitcoin dans un portefeuille logiciel sur un téléphone ou un ordinateur. Un portefeuille matériel garde la clé privée sur un appareil distinct : c’est pourquoi beaucoup de gens en utilisent un pour l’épargne qu’ils prévoient conserver pendant des années."
+  },
+  {
+   "question": "Un portefeuille « bitcoins » est-il la même chose qu’un portefeuille bitcoin?",
+   "answer": "Oui. Les termes de recherche varient, mais un portefeuille « bitcoins » et un portefeuille bitcoin désignent tous deux un logiciel ou un appareil qui gère les clés servant à recevoir et à dépenser du bitcoin."
+  },
+  {
+   "question": "Que se passe-t-il si je perds mon portefeuille matériel?",
+   "answer": "Si vous avez votre sauvegarde, vous pouvez restaurer votre portefeuille sur un appareil de remplacement. Si vous perdez vos clés ou vos mots de récupération, vous pouvez perdre votre bitcoin : protégez donc soigneusement la sauvegarde."
+  },
+  {
+   "question": "Dois-je acheter un portefeuille matériel auprès d’un vendeur sur une place de marché?",
+   "answer": "Achetez auprès du fabricant ou d’un revendeur autorisé pour vous assurer que l’appareil n’a pas été trafiqué. Si l’emballage semble ouvert ou si l’appareil arrive avec une phrase de récupération déjà configurée, communiquez avec le fabricant avant de l’utiliser."
+  }
+ ],
+ "body": {
+  "hw000": "Si vous vous demandez à quoi ressemblerait votre vie si vous misiez tout sur le bitcoin, la réponse tient moins à un achat qu’à la question de savoir qui détient les clés. Dès que le bitcoin devient votre façon d’épargner, l’endroit où il se trouve compte autant que la façon dont vous l’avez acheté. Un portefeuille matériel bitcoin est l’outil vers lequel la plupart des gens se tournent à ce moment-là, parce qu’il garde la clé privée qui contrôle votre bitcoin sur un petit appareil plutôt que dans un compte de plateforme ou une application de téléphone.",
+  "hw002": "Le prix du bitcoin peut chuter rapidement et vous pouvez perdre de l’argent. L’autogarde ajoute un autre risque : si vous perdez vos clés ou vos mots de récupération, vous pouvez perdre votre bitcoin.",
+  "hw004": "Ce guide s’adresse aux Canadiens qui possèdent déjà du bitcoin, ou prévoient en acheter, et veulent choisir un portefeuille matériel qui leur conviendra pendant des années. Il explique ce que fait un portefeuille matériel, les questions à se poser avant d’en choisir un, en quoi BitBox et Bitkey abordent le problème différemment, et quoi faire une fois l’appareil reçu.",
+  "hw006": "Pourquoi détenir vos propres clés change le quotidien",
+  "hw008": "Quand votre bitcoin reste sur la plateforme où vous l’avez acheté, c’est cette entreprise qui contrôle les clés. Elle décide quand les retraits sont traités, et si elle gèle des comptes ou ferme, vous dépendez de ses décisions. L’autogarde vous transfère cette responsabilité. Personne ne peut geler votre portefeuille, et personne ne peut non plus le récupérer à votre place.",
+  "hw00a": "Cet échange est au cœur du choix de miser tout. Vous gagnez le contrôle et prenez la responsabilité de protéger une sauvegarde. Pour bien des gens, la routine devient simple : acheter selon un calendrier, retirer vers un portefeuille matériel et vérifier la sauvegarde de temps en temps. Le portefeuille choisi détermine la facilité de cette routine : il vaut donc la peine de bien choisir plutôt que de prendre le premier appareil venu.",
+  "hw00c": "Ce que fait réellement un portefeuille matériel bitcoin",
+  "hw00e": "Un portefeuille matériel est un appareil dédié qui stocke votre clé privée et signe les transactions sans exposer cette clé à votre ordinateur ou à votre téléphone. Vous préparez une transaction dans l’application du portefeuille, l’appareil affiche les détails sur son propre écran et vous l’approuvez sur l’appareil. La transaction signée retourne à l’application, qui la diffuse sur le réseau Bitcoin.",
+  "hw00g": "Le bitcoin lui-même n’est pas stocké sur l’appareil. Il se trouve sur la chaîne de blocs. Ce que l’appareil contient, c’est la clé qui prouve que vous pouvez le dépenser. Voilà pourquoi la sauvegarde compte plus que le matériel : un appareil perdu ou brisé peut être remplacé, mais une sauvegarde perdue sans copie ne peut généralement pas l’être.",
+  "hw00i": "Les portefeuilles logiciels sur un téléphone ou un ordinateur sont pratiques pour les petits montants que vous dépensez. Pour l’épargne que vous prévoyez conserver pendant des années, un portefeuille matériel tient la clé loin d’un appareil qui navigue sur le Web, installe des applications et se connecte à des réseaux que vous ne contrôlez pas.",
+  "hw00k": "Les questions à se poser avant de choisir un portefeuille",
+  "hw00m": "Il n’y a pas de meilleur portefeuille bitcoin unique pour tout le monde. Le bon dépend de la façon dont vous utilisez vos appareils, de votre aisance avec les sauvegardes et de qui pourrait devoir vous aider à récupérer votre bitcoin plus tard. Voici les questions que je passerais en revue.",
+  "hw00o": "A-t-il un écran lisible?",
+  "hw00q": "Un écran sur l’appareil vous permet de vérifier l’adresse de réception et le montant avant d’approuver. Un logiciel malveillant sur un ordinateur peut remplacer une adresse à l’écran : vérifier sur l’appareil lui-même est donc votre dernière ligne de défense. Si un portefeuille n’a pas d’écran, renseignez-vous sur la façon dont il vous permet de vérifier ce que vous signez.",
+  "hw00s": "Comment fonctionne la sauvegarde?",
+  "hw00u": "La plupart des portefeuilles matériels vous donnent une série de mots de récupération à noter. Certains font aussi une sauvegarde sur une carte ou répartissent la récupération entre plusieurs endroits. Demandez-vous quelle méthode vous entretiendrez vraiment. Une sauvegarde que vous comprenez et rangez bien vaut mieux qu’une méthode astucieuse configurée une fois puis oubliée.",
+  "hw00w": "Le micrologiciel peut-il être examiné?",
+  "hw00y": "Un micrologiciel à code source ouvert permet à des chercheurs indépendants de vérifier ce que fait l’appareil. Cela ne garantit pas la sécurité, mais rend les problèmes plus faciles à trouver. Consultez la documentation du fabricant pour savoir ce qui est publié et ce qui ne l’est pas.",
+  "hw010": "Fonctionne-t-il avec votre ordinateur ou votre téléphone?",
+  "hw012": "Certains appareils se branchent en USB, d’autres en USB-C, et d’autres s’associent à un téléphone par Bluetooth ou NFC. Si vous utilisez un iPhone, un téléphone Android, un Mac ou un PC Windows, confirmez que le portefeuille le prend en charge avant d’acheter. Vérifiez aussi si le fabricant livre au Canada, et quels frais de livraison et droits peuvent s’appliquer.",
+  "hw014": "Est-il exclusivement bitcoin?",
+  "hw016": "Certains fabricants vendent une édition Bitcoin-only de leur appareil, avec un micrologiciel qui ne prend en charge que le bitcoin. Si vous ne détenez que du bitcoin, l’appareil reste ainsi concentré sur une seule tâche et la quantité de code en jeu diminue.",
+  "hw018": "Où l’achèterez-vous?",
+  "hw01a": "Achetez auprès du fabricant ou d’un revendeur autorisé. Un appareil passé entre des mains inconnues pourrait avoir été trafiqué. Si l’emballage semble ouvert ou si l’appareil vous demande d’utiliser une phrase de récupération fournie avec lui, arrêtez-vous et communiquez avec le fabricant.",
+  "hw01c": "BitBox et Bitkey : deux approches différentes",
+  "hw01e": "Deux partenaires de portefeuilles matériels servent les Canadiens sur ce site : BitBox et Bitkey. Leurs approches de l’autogarde diffèrent nettement, et les comparer est une bonne façon de voir ce qui compte pour vous.",
+  "hw01g": "BitBox",
+  "hw01i": "BitBox vend le BitBox02, y compris une édition Bitcoin-only. Dans notre guide sur l’achat de bitcoin au Canada, nous avons noté que le micrologiciel de l’édition Bitcoin-only ne prend en charge que le bitcoin et qu’il fait sa sauvegarde sur une carte microSD incluse pendant la configuration. Ce type de sauvegarde convient à ceux qui préfèrent ne pas recopier des mots à la main, mais il faut tout de même protéger la carte.",
+  "hw01k": "BitBox précise aussi que son fichier de sauvegarde microSD n’est pas chiffré, que la carte ne doit donc jamais être insérée dans un ordinateur ou un téléphone, et qu’une phrase secrète facultative n’est pas stockée dans la sauvegarde. Si vous choisissez BitBox, lisez son guide de configuration et rangez la carte dans un endroit privé et sûr, loin de l’appareil.",
+  "hw01m": "Bitkey",
+  "hw01o": "Bitkey est un portefeuille matériel exclusivement bitcoin qui emprunte une autre voie, conçu autour d’une application de téléphone et d’un modèle de récupération pensé pour réduire la dépendance à une seule sauvegarde écrite. Consultez la documentation de Bitkey pour savoir comment fonctionne sa récupération, quels téléphones il prend en charge et comment il gère la disponibilité au Canada avant de vous décider. Bitkey n’a pas encore de lien d’affiliation sur ce site : nous le mentionnons donc ici sans lien.",
+  "hw01q": "Aucune approche n’est automatiquement meilleure. Si vous aimez un appareil avec sa propre carte de sauvegarde et une application pour ordinateur, BitBox peut vous convenir. Si vous préférez tout gérer depuis votre téléphone avec une récupération qui répartit le risque, Bitkey mérite peut-être un examen attentif. Lisez la documentation à jour de chaque fabricant, car les fonctions et les appareils pris en charge changent.",
+  "hw01s": "Configurer votre portefeuille matériel",
+  "hw01u": "Quel que soit l’appareil choisi, la configuration suit un schéma semblable :",
+  "hw01w": "Téléchargez l’application officielle depuis le site du fabricant, et non depuis une publicité ou un résultat de recherche que vous n’avez pas vérifié.",
+  "hw01y": "Branchez l’appareil et choisissez de créer un nouveau portefeuille.",
+  "hw020": "Choisissez un NIP ou un mot de passe pour l’appareil.",
+  "hw022": "Créez la sauvegarde, en notant les mots de récupération ou au moyen de la carte de sauvegarde fournie avec l’appareil.",
+  "hw024": "Confirmez la sauvegarde quand l’appareil le demande.",
+  "hw026": "Recevez un petit montant d’essai et vérifiez l’adresse sur l’écran de l’appareil.",
+  "hw028": "Ne tapez jamais vos mots de récupération dans un site Web, une application, un ordinateur ou un gestionnaire de mots de passe. Personne de légitime ne vous les demandera, pas même le soutien technique. Si quelqu’un le fait, c’est une arnaque.",
+  "hw02a": "Transférer du bitcoin d’une plateforme canadienne vers votre portefeuille",
+  "hw02c": "Une fois le portefeuille configuré, transférez votre bitcoin par étapes. Envoyez d’abord un petit retrait d’essai, attendez sa confirmation et vérifiez que le solde apparaît dans votre portefeuille. Envoyez ensuite le reste. Comparez les premiers et les derniers caractères de l’adresse sur l’écran de l’appareil avec ce qu’affiche la plateforme, car un logiciel malveillant peut remplacer une adresse dans le presse-papiers après que vous l’avez copiée.",
+  "hw02e": "Certaines plateformes traitent les retraits par lots ou à heures fixes : un retrait peut donc prendre plus de temps que prévu. Vérifiez les délais indiqués par la plateforme avant de vous inquiéter. Pendant que votre solde est encore petit, c’est le bon moment pour vous exercer à restaurer votre portefeuille à partir de la sauvegarde, afin de savoir qu’elle fonctionne avant de compter sur elle.",
+  "hw02g": "Protéger votre sauvegarde à long terme",
+  "hw02i": "Miser tout, c’est conserver pendant des années, pas des semaines. Votre sauvegarde doit durer aussi longtemps.",
+  "hw02k": "Rangez la sauvegarde dans un endroit privé et sûr, séparé de l’appareil.",
+  "hw02m": "Ne photographiez pas vos mots de récupération et ne les enregistrez pas dans un courriel ou un nuage.",
+  "hw02o": "Envisagez une sauvegarde en métal pour protéger les mots écrits contre le feu et l’eau.",
+  "hw02q": "Si vous utilisez une phrase secrète facultative, conservez-la séparément des mots de récupération ou de la carte de sauvegarde.",
+  "hw02s": "Prévoyez comment une personne de confiance pourrait récupérer votre bitcoin s’il vous arrivait quelque chose, avec des instructions qui ne révèlent pas la sauvegarde de votre vivant.",
+  "hw02u": "Vérifiez la sauvegarde environ une fois par année pour vous assurer qu’elle est lisible et à l’endroit où vous l’avez laissée.",
+  "hw02w": "Si vous perdez vos clés ou vos mots de récupération, vous pouvez perdre votre bitcoin. La plupart des pertes en autogarde viennent de sauvegardes perdues ou exposées, pas de l’appareil lui-même : accordez donc à la sauvegarde autant d’attention qu’au portefeuille.",
+  "hw02y": "Tenir des registres pour l’ARC",
+  "hw030": "Transférer du bitcoin d’une plateforme vers un portefeuille qui vous appartient n’est généralement pas une disposition imposable, mais vous devriez tout de même le noter pour qu’il ne soit pas confondu avec une vente. Notez la date, le montant, l’identifiant de transaction et les adresses de portefeuille en cause. L’ARC demande de conserver les livres et registres pendant au moins six ans après la fin de la dernière année d’imposition à laquelle ils se rapportent. Tenir un registre simple de chaque retrait facilite la période des impôts plus tard.",
+  "hw032": "Choisir un portefeuille qui vous convient pour longtemps",
+  "hw034": "Le meilleur portefeuille matériel bitcoin pour vous est celui que vous configurerez correctement, sauvegarderez soigneusement et continuerez d’utiliser. Commencez par les questions ci-dessus, comparez la façon dont BitBox et Bitkey gèrent la sauvegarde et la récupération, et achetez directement auprès du fabricant ou d’un revendeur autorisé. Exercez-vous ensuite avec un petit montant avant de transférer votre épargne. L’autogarde demande un peu de soin au départ, puis elle devient une partie de la routine d’une vie selon l’étalon bitcoin."
+ }
+}

@@ -1,0 +1,93 @@
+{
+ "slug": "impuestos-cripto-canada",
+ "title": "Impuestos cripto en Canadá: qué registrar desde tu primera operación",
+ "excerpt": "Cómo trata la CRA las disposiciones de criptomonedas, las ganancias de capital y el ingreso de negocio en Canadá, qué registros guardar durante seis años y cómo seguir cada operación desde el primer día.",
+ "seo": {
+  "metaTitle": "Impuestos cripto en Canadá: qué registrar desde el inicio",
+  "metaDescription": "Cómo trata la CRA las disposiciones cripto, el costo base ajustado y el registro de operaciones en Canadá. Qué eventos pagan impuestos y qué exportar durante seis años.",
+  "keywords": ["impuestos cripto canadá", "impuestos criptomonedas canadá", "cra criptomonedas", "registros cripto cra", "costo base ajustado cripto"]
+ },
+ "faq": [
+  {
+   "question": "¿Pago impuestos cuando compro criptomonedas con dólares canadienses?",
+   "answer": "Comprar criptomonedas con dólares canadienses y guardarlas por lo general no genera una disposición gravable. Anota la fecha, la cantidad, las comisiones y el costo en dólares canadienses para calcular bien tu ganancia o pérdida cuando más adelante las vendas, intercambies, gastes o regales."
+  },
+  {
+   "question": "¿Pasar criptomonedas a mi propia billetera física paga impuestos en Canadá?",
+   "answer": "No. La CRA indica que transferir criptoactivos entre billeteras que son tuyas no genera una disposición gravable. Guarda el registro de la transferencia y el ID de la transacción para que tu software de impuestos no confunda el retiro con una venta."
+  },
+  {
+   "question": "¿Los intercambios de una cripto por otra pagan impuestos en Canadá?",
+   "answer": "Sí. Según la guía de la CRA, intercambiar un criptoactivo por otro es una disposición. Calculas tu ganancia o pérdida con el valor justo de mercado en dólares canadienses en el momento del intercambio."
+  },
+  {
+   "question": "¿Cuánto tiempo debo guardar mis registros fiscales cripto en Canadá?",
+   "answer": "La CRA exige guardar todos los libros y registros requeridos al menos seis años desde el final del último año fiscal al que corresponden. Exporta con regularidad tus registros de los exchanges en lugar de confiar en que el exchange los guarde."
+  },
+  {
+   "question": "¿La CRA trata las ganancias cripto como ganancias de capital o como ingreso de negocio?",
+   "answer": "Depende de tu actividad. Las operaciones que no forman parte de un negocio suelen ser de capital, mientras que operar con frecuencia, mantener por poco tiempo, financiarte con deuda o actuar de forma comercial puede tratarse como ingreso de negocio. Consulta con un contador (CPA) en Canadá si tienes dudas."
+  }
+ ],
+ "body": {
+  "k0002": "Respuesta rápida: en Canadá, la Agencia de Ingresos de Canadá (CRA) trata los criptoactivos como bienes gravables, no como moneda emitida por un gobierno. Comprar criptomonedas con dólares canadienses y moverlas entre tus propias billeteras por lo general no son eventos gravables, mientras que vender por efectivo, cambiar una moneda por otra, gastar criptomonedas en bienes o servicios o regalarlas son disposiciones que debes declarar. Guarda registros completos en dólares canadienses durante al menos seis años. Esta guía es información general, no asesoría fiscal. El precio de las criptomonedas puede caer rápido y puedes perder dinero.",
+  "k0007": "Aviso de afiliados: esta página enlaza a [Koinly](k0004). Ganamos una comisión si te registras desde este enlace. No te cuesta nada extra.",
+  "k0009": "Por qué el registro fiscal empieza con tu primera operación",
+  "k000b": "Cuando te lanzas de lleno a las criptomonedas, dejas de verlas como una sola apuesta de comprar y guardar. Compras en un exchange canadiense, retiras a autocustodia, intercambias activos, pagas servicios o recibes recompensas de staking. Cada uno de esos pasos deja un rastro que más adelante afecta tu costo base.",
+  "k000d": "A la mayoría de las personas en Canadá la temporada de impuestos les toma por sorpresa porque esperan hasta abril para reconstruir un año de actividad. Para entonces, un exchange puede haber cambiado su formato CSV, limitado cuánto historial se puede exportar o dejado de dar servicio en Canadá. Registrar cada transacción sobre la marcha toma minutos y evita horas de adivinanzas después.",
+  "k000i": "Esta página explica las reglas generales que publica la CRA en su [guía fiscal sobre criptoactivos](k000f). No es asesoría fiscal ni legal personal. Si tu situación incluye operaciones de negocio, minería, DeFi o saldos grandes, habla con un contador (CPA) en Canadá que trabaje con criptoactivos.",
+  "k000k": "Qué eventos cripto pagan impuestos en Canadá",
+  "k000p": "Según la guía de la CRA sobre [cómo declarar ingresos de transacciones con criptoactivos](k000m), las obligaciones fiscales surgen con una disposición. Hay una disposición cuando dejas de ser dueño de un criptoactivo.",
+  "k000r": "Eventos que por lo general generan una disposición",
+  "k000t": "Vender criptomonedas por dólares canadienses o por cualquier otra moneda emitida por un gobierno.",
+  "k000v": "Intercambiar un criptoactivo por otro, por ejemplo ether por USDC o bitcoin por ether.",
+  "k000x": "Gastar criptomonedas para comprar bienes o servicios. Como las criptomonedas no son moneda emitida por un gobierno, la CRA trata el pago con cripto como un trueque.",
+  "k000z": "Transferir la propiedad de criptomonedas como regalo o donación.",
+  "k0011": "La CRA aclara que esta lista no es exhaustiva. Otras operaciones que cambian la propiedad o realizan valor también pueden tener consecuencias fiscales.",
+  "k0013": "Eventos que por lo general no generan una disposición",
+  "k0015": "Comprar criptomonedas con dólares canadienses y guardarlas. Aun así debes anotar la fecha de compra, la cantidad, las comisiones y el costo en dólares canadienses para calcular ganancias o pérdidas cuando finalmente te deshagas de ellas.",
+  "k001a": "Transferir criptomonedas entre billeteras o exchanges que son tuyos. Pasar bitcoin de [Shakepay](k0017) a tu propia billetera física es una transferencia a ti mismo, no una venta. Igual guarda el registro de la transferencia y el ID de la transacción para que tu software no confunda el retiro con una disposición.",
+  "k001c": "Si retiras a autocustodia, respalda con cuidado tus palabras de recuperación. Si pierdes tus llaves o tus palabras de recuperación, puedes perder tus criptomonedas.",
+  "k001e": "Ganancias de capital frente a ingreso de negocio",
+  "k001g": "Cuando te deshaces de un criptoactivo, la CRA clasifica la ganancia o pérdida como ganancia de capital (o pérdida de capital) o como ingreso de negocio (o pérdida de negocio). La diferencia importa porque las ganancias de capital y el ingreso de negocio se declaran y pagan impuestos de forma distinta en tu declaración canadiense.",
+  "k001i": "Según la CRA, una operación que no se hace como ingreso de negocio suele ser de capital. Tienes una ganancia de capital cuando lo que recibes por la disposición supera tu costo base ajustado (lo que pagaste por el activo más los gastos de adquisición) y los gastos ligados a la venta.",
+  "k001k": "Tu actividad puede tratarse como ingreso de negocio cuando tu conducta se parece a la de alguien que tiene un negocio, o cuando una operación aislada cuenta como una aventura o empresa de naturaleza comercial. La CRA remite al Boletín de Interpretación IT-479R y menciona factores como:",
+  "k001m": "La frecuencia de las operaciones, incluido un historial de muchas compras y ventas.",
+  "k001o": "Periodos cortos de tenencia con rotación rápida.",
+  "k001q": "Conocimiento del mercado y mucho tiempo dedicado a estudiar los mercados de criptoactivos.",
+  "k001s": "Financiar compras con deuda, o anunciar que estás dispuesto a comprar criptoactivos.",
+  "k001u": "La clasificación depende de toda tu situación y se decide caso por caso. Un contador en Canadá puede ayudarte a decidir qué tratamiento corresponde a tu actividad.",
+  "k001w": "Cómo valorar tus criptomonedas en dólares canadienses",
+  "k0021": "Las declaraciones de impuestos en Canadá se hacen en dólares canadienses, aunque operes en USD, USDC o pares cripto contra cripto. Según la página de la CRA sobre [cómo determinar el valor de los criptoactivos](k001y), calculas el costo de adquisición y lo recibido por la disposición con el valor justo de mercado en dólares canadienses en el momento de cada transacción.",
+  "k0023": "La CRA acepta cualquier método razonable para obtener el valor justo de mercado, como usar el tipo de cambio de la plataforma donde operaste o un promedio de exchanges con mucho volumen. Elige un método razonable, aplícalo de forma constante año con año y documenta cómo calculaste cada valor.",
+  "k0025": "Si tienes varios criptoactivos distintos, cada tipo se trata por separado y debe seguirse y valorarse por sí solo, sin agruparlo con los demás.",
+  "k0027": "Los registros exactos que la CRA espera que guardes",
+  "k002c": "La página de la CRA sobre [cómo llevar libros y registros de criptoactivos](k0029) detalla lo que deben conservar las personas y las empresas. De cada transacción con criptoactivos, guarda:",
+  "k002e": "El número de unidades y el tipo exacto de criptoactivo.",
+  "k002g": "La fecha y la hora de la transacción.",
+  "k002i": "El valor justo de mercado en dólares canadienses en el momento de la transacción.",
+  "k002k": "Una descripción de la transacción y de la otra parte, aunque solo tengas su dirección de billetera.",
+  "k002m": "Las direcciones de billetera digital de cada billetera que usas.",
+  "k002o": "El saldo inicial (con su costo) y el saldo final de cada billetera para cada criptoactivo, cada año.",
+  "k002q": "Si usas exchanges o plataformas custodiadas, la CRA también espera que guardes los registros de operaciones (compras, ventas e intercambios), los registros de transferencias (depósitos y retiros de cripto y de dólares canadienses) y los registros de cualquier otra actividad en la plataforma. Guarda también los recibos de gastos relacionados, como honorarios contables y legales y el software de seguimiento fiscal.",
+  "k002s": "Si minas criptomonedas, guarda los recibos del equipo, los costos de electricidad y mantenimiento, las comisiones del pool, las especificaciones del equipo, el tiempo de operación y los registros exportados del pool.",
+  "k002u": "Guardar seis años y por qué debes exportar con regularidad",
+  "k002w": "Eres responsable de guardar todos los libros y registros requeridos al menos seis años desde el final del último año fiscal al que corresponden. Ese plazo de seis años corre desde el final del año fiscal, no desde la fecha de una operación.",
+  "k002y": "No confíes en que un exchange guarde tu historial seis años. La CRA recomienda expresamente exportar tu historial de transacciones con regularidad por si un exchange cierra, deja de dar servicio en Canadá o te bloquea el acceso. Pon un recordatorio al final de cada trimestre para descargar tus registros CSV de cada exchange que uses y respaldarlos en dos lugares.",
+  "k0030": "Las obligaciones de reporte en Canadá también se están endureciendo. Tras la sanción real del proyecto de ley C-31 el 16 de diciembre de 2026, la CRA lanzó su página sobre el Marco de Reporte de Criptoactivos (CARF), que cubre nuevas obligaciones de reporte y debida diligencia para los proveedores de servicios de criptoactivos, con más guías previstas para principios de 2027. Llevar registros personales ordenados te deja en una posición mucho más sólida cuando se amplíe el reporte de las plataformas.",
+  "k0032": "Una rutina práctica de registro desde tu primera operación",
+  "k0034": "Al empezar no necesitas un sistema complicado. Necesitas un hábito repetible que crezca a medida que sumas billeteras y plataformas.",
+  "k0036": "Crea una carpeta de impuestos por año (por ejemplo, impuestos-cripto-2026) con subcarpetas para cada exchange y cada billetera física.",
+  "k0038": "Exporta tus CSV completos de compras, ventas y transferencias de cada exchange canadiense al menos una vez por trimestre.",
+  "k003d": "Etiqueta cada transferencia a ti mismo cuando retires de un exchange a tu propia billetera. Si todavía estás eligiendo billetera, lee nuestra [guía de la mejor billetera cripto en Canadá](k003a).",
+  "k003i": "Conecta tus exchanges y tus direcciones públicas de billetera a un software de impuestos canadiense en cuanto pases de unas pocas operaciones. Lee nuestra [reseña de Koinly en Canadá](k003f) para ver más de cerca cómo maneja el costo base ajustado, las pérdidas superficiales y los reportes fiscales canadienses.",
+  "k003k": "Revisa cada advertencia antes de declarar. El software ayuda a ordenar los datos, pero un costo base faltante o transferencias a ti mismo sin etiquetar siguen necesitando tu revisión.",
+  "k003p": "Si quieres un software pensado para las reglas canadienses de costo base ajustado, puedes [probar Koinly aquí](k003m). Ganamos una comisión si te registras desde este enlace. No te cuesta nada extra.",
+  "k003r": "Errores comunes en la temporada de impuestos en Canadá",
+  "k003t": "Suponer que los intercambios cripto contra cripto no pagan impuestos. Cambiar bitcoin por ether o ether por USDC es una disposición en Canadá, aunque ningún dólar canadiense pase por tu cuenta bancaria.",
+  "k003v": "Olvidar etiquetar las transferencias a ti mismo. Si tu herramienta de impuestos no sabe que ambas billeteras son tuyas, puede tratar un retiro como una venta gravable a valor de mercado.",
+  "k003x": "Dejar las exportaciones CSV para después, hasta que el exchange cierre o limite el historial antiguo. Una vez que una exportación desaparece, demostrar tu costo base original se vuelve mucho más difícil.",
+  "k003z": "Ignorar transacciones pequeñas, como pagar un café con cripto o las comisiones de red. Las disposiciones pequeñas también cambian tu saldo restante y tu costo base ajustado.",
+  "k0041": "Tomar como definitivo lo que da el software sin revisarlo. Verifica siempre que los saldos finales del software coincidan con lo que realmente hay en tus billeteras y cuentas de exchange."
+ }
+}
