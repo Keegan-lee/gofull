@@ -1,0 +1,89 @@
+{
+ "slug": "mejor-billetera-cripto-canada",
+ "title": "La mejor billetera cripto en Canadá: guardar tus propias llaves cuando te lanzas de lleno",
+ "excerpt": "Cómo elegir una billetera cripto en Canadá cuando te lanzas de lleno: billeteras calientes, billeteras físicas y cuentas de exchange, sacar tus monedas de un exchange y hábitos de respaldo.",
+ "seo": {
+  "metaTitle": "La mejor billetera cripto en Canadá: guarda tus llaves",
+  "metaDescription": "Cómo elegir una billetera cripto en Canadá cuando te lanzas de lleno: billetera caliente o física, sacar tus monedas de un exchange, la BitBox02 y hábitos de respaldo.",
+  "keywords": ["mejor billetera cripto canadá", "billetera cripto canadá", "billetera física canadá", "autocustodia"]
+ },
+ "faq": [
+  {
+   "question": "¿Cuál es la mejor billetera cripto en Canadá para guardar a largo plazo?",
+   "answer": "No hay una sola billetera ideal para todos. Si piensas guardar criptomonedas durante años y quieres controlar tus propias llaves, una billetera física como la BitBox02 mantiene la llave privada sin conexión. Si operas seguido o tienes montos pequeños, una billetera de software o una cuenta de exchange puede servirte, siempre que sepas quién tiene las llaves."
+  },
+  {
+   "question": "¿Cuál es la diferencia entre una billetera caliente y una billetera física?",
+   "answer": "Una billetera caliente es una app en un teléfono, computadora o navegador que se mantiene conectada a internet. Una billetera física guarda la llave privada dentro de un dispositivo aparte y firma las transacciones ahí, lo que mantiene la llave lejos de una computadora que podría estar infectada."
+  },
+  {
+   "question": "¿Es seguro dejar mis criptomonedas en un exchange?",
+   "answer": "Una cuenta de exchange es cómoda para comprar y vender, pero el exchange tiene las llaves, así que dependes de su seguridad y de sus reglas de retiro. Muchas personas que guardan a largo plazo pasan sus monedas a una billetera que controlan."
+  },
+  {
+   "question": "¿Cómo paso criptomonedas de un exchange a mi propia billetera?",
+   "answer": "Configura primero la billetera y su respaldo, confirma que la moneda y la red sean compatibles en ambos lados, copia y revisa la dirección de recepción, envía una cantidad pequeña de prueba, luego envía el resto y guarda registro de la transferencia."
+  },
+  {
+   "question": "¿Qué pasa si pierdo mis palabras de recuperación?",
+   "answer": "Si pierdes tus llaves o tus palabras de recuperación y no existe ningún respaldo, puedes perder tus criptomonedas para siempre. Nadie puede restablecer un respaldo de autocustodia por ti, así que guárdalo en privado y en un lugar seguro, y considera hacer una restauración de prueba."
+  }
+ ],
+ "body": {
+  "k0001": "Si te lanzas de lleno a las criptomonedas, tu billetera deja de ser un detalle. Se convierte en el lugar donde está una parte creciente de tu dinero, y en lo que decide quién puede moverlo. En Canadá hay muchas opciones, desde la cuenta dentro de una app de exchange hasta una billetera física que guarda tus llaves sin conexión. Esta guía explica las diferencias, muestra cómo sacar tus monedas de un exchange de forma segura y explica por qué elegimos la BitBox02 para la autocustodia.",
+  "k0003": "Respuesta rápida: si piensas guardar criptomonedas durante años, una billetera física te da el control de tus propias llaves y las mantiene lejos de tu teléfono y tu computadora. Si operas seguido o solo tienes montos pequeños, una billetera de software o una cuenta de exchange puede servirte más, siempre que entiendas quién tiene las llaves. El precio de las criptomonedas puede caer rápido y puedes perder dinero, y la autocustodia suma un segundo riesgo: si pierdes tus llaves o tus palabras de recuperación, puedes perder tus criptomonedas.",
+  "k0005": "Qué guarda realmente una billetera cripto",
+  "k0007": "Una billetera no guarda tus monedas. Las monedas viven en la blockchain. Lo que guarda la billetera es la llave privada, el secreto que te permite firmar transacciones y mover esas monedas. Quien controla la llave privada controla los fondos.",
+  "k0009": "Por eso la primera pregunta sobre cualquier billetera es simple: ¿quién tiene las llaves?",
+  "k000b": "Si las tiene una empresa, tienes una cuenta custodiada. Entras con una contraseña y la empresa firma las transacciones por ti.",
+  "k000d": "Si las tienes tú, tienes una billetera de autocustodia. Controlas una frase de recuperación, normalmente de 12 o 24 palabras, que puede restaurar la billetera si pierdes el dispositivo.",
+  "k000f": "La autocustodia elimina el riesgo de que una empresa congele tu cuenta, quiebre o sufra un hackeo. A cambio, proteger las llaves pasa a ser tu trabajo. Nadie puede restablecer tu frase de recuperación por ti.",
+  "k000h": "Billeteras calientes, billeteras físicas y cuentas de exchange",
+  "k000j": "Cuentas de exchange",
+  "k000o": "Cuando compras en una plataforma canadiense como [Shakepay](k000l), la plataforma guarda las monedas por ti. Es cómodo para comprar y vender, y no tienes que manejar un respaldo. A cambio, dependes de la seguridad de la plataforma y de sus reglas de retiro.",
+  "k000q": "Billeteras calientes",
+  "k000s": "Una billetera caliente es una app en tu teléfono, computadora o navegador. Normalmente tú tienes las llaves, pero el dispositivo está conectado a internet. Eso hace que las billeteras calientes sean prácticas para montos pequeños, para gastar y para conectarte a apps, pero están más expuestas a malware, phishing y apps falsas de billetera.",
+  "k000u": "Billeteras físicas",
+  "k000w": "Una billetera física es un dispositivo pequeño que guarda la llave privada adentro. La conectas a una computadora o teléfono para preparar una transacción, revisas los detalles en la pantalla del propio dispositivo y la apruebas ahí. La llave nunca sale del dispositivo, lo que la mantiene lejos de una computadora que podría estar infectada.",
+  "k000y": "Las billeteras físicas no son magia. Igual tienes que proteger el respaldo, revisar las direcciones en la pantalla del dispositivo y comprar en un lugar de confianza.",
+  "k0010": "Cómo sacar tus monedas de un exchange de forma segura",
+  "k0012": "Pasar monedas a tu propia billetera es el paso donde ocurren la mayoría de los errores. Una rutina cuidadosa los vuelve raros.",
+  "k0014": "Configura primero la billetera. Instala la app oficial, crea la billetera y anota el respaldo antes de enviar nada.",
+  "k0016": "Revisa la red. Asegúrate de que la moneda y la red que eliges sean compatibles con el exchange y con tu billetera. Enviar por la red equivocada puede hacerte perder fondos.",
+  "k0018": "Copia la dirección de recepción desde tu billetera y compárala en la pantalla de la billetera física, carácter por carácter al principio y al final.",
+  "k001a": "Envía una cantidad pequeña de prueba. Espera a que llegue y confirma el saldo en tu billetera.",
+  "k001c": "Envía el resto y luego revisa la transacción en un explorador de bloques.",
+  "k001e": "Guarda el registro. Anota la fecha, la cantidad, el valor en dólares canadienses y las comisiones, porque las transferencias entre tus propias billeteras deben estar en tus registros aunque normalmente no sean una venta gravable.",
+  "k001g": "Cuidado con el envenenamiento de direcciones y el malware del portapapeles, que cambian tu dirección por una que se parece. Revisa siempre la dirección en la pantalla del dispositivo, nunca solo en tu computadora.",
+  "k001i": "Por qué elegimos la BitBox02 para la autocustodia",
+  "k001n": "Elegimos la [BitBox02](k001k) como billetera física de nuestro kit por algunas razones prácticas.",
+  "k001p": "Viene en dos ediciones. La edición Multi admite Bitcoin, Ethereum y muchos tokens ERC20, lo que sirve a quien tiene varias monedas. La edición Bitcoin-only usa un firmware que solo admite Bitcoin.",
+  "k001r": "El respaldo es sencillo. Durante la configuración escribe un respaldo en la tarjeta microSD incluida, y también puedes anotar palabras de recuperación si lo prefieres.",
+  "k001t": "El firmware es totalmente de código abierto, y BitBox dice que el código ha pasado auditorías independientes. Usa un diseño de dos chips con un chip seguro.",
+  "k001v": "Se conecta por USB-C y funciona con Windows, macOS, Linux y Android. La nueva BitBox02 Nova añade soporte para iPhone y iPad por Bluetooth, mientras que la BitBox02 estándar no admite iPhone.",
+  "k001x": "Hay límites que considerar. La BitBox02 estándar no admite iPhone, así que quienes usan iPhone deberían mirar la Nova. Y, como cualquier billetera física, solo te protege si tu respaldo se mantiene seguro y privado.",
+  "k001z": "Ganamos una comisión si compras en BitBox desde los enlaces de esta página. No te cuesta nada extra.",
+  "k0021": "Hábitos de respaldo que protegen tus criptomonedas",
+  "k0023": "Tu respaldo es la verdadera billetera. El dispositivo se puede reemplazar, pero el respaldo es lo que te devuelve el acceso.",
+  "k0025": "Guarda la tarjeta microSD o las palabras de recuperación escritas en un lugar privado y seguro, lejos del dispositivo.",
+  "k0027": "Nunca le tomes foto a tus palabras de recuperación, nunca las escribas en un sitio web y nunca las guardes en la nube o en un correo.",
+  "k0029": "Nunca metas la tarjeta microSD de respaldo de BitBox en una computadora o teléfono. BitBox advierte que el archivo de respaldo de la tarjeta no está cifrado, así que cualquiera que pueda leer la tarjeta podría restaurar la billetera.",
+  "k002b": "Si usas una frase de contraseña opcional, guárdala por separado. BitBox dice que el respaldo en microSD no incluye la frase de contraseña.",
+  "k002d": "Considera un respaldo de metal si te preocupa que el fuego o el agua dañen el papel.",
+  "k002f": "Dile a una persona de confianza dónde está el respaldo y cómo usarlo, sin darle las palabras mientras vivas, a menos que lo hayas planeado con cuidado.",
+  "k002h": "Haz una restauración de prueba con un saldo pequeño antes de depender del respaldo.",
+  "k002j": "Si pierdes tus llaves o tus palabras de recuperación, puedes perder tus criptomonedas.",
+  "k002l": "Riesgos que debes considerar antes de elegir",
+  "k002n": "Riesgo de precio. El precio de las criptomonedas puede caer rápido y puedes perder dinero, uses la billetera que uses.",
+  "k002p": "Riesgo de custodia en plataformas. Un exchange puede sufrir un hackeo, congelar los retiros o quebrar.",
+  "k002r": "Riesgo de la autocustodia. Un respaldo perdido, robado o expuesto puede significar una pérdida permanente.",
+  "k002t": "Phishing. Mensajes falsos de soporte y apps falsas de billetera intentan conseguir tus palabras de recuperación. Ninguna empresa legítima te las va a pedir.",
+  "k002v": "Registros fiscales. Cada venta, intercambio o gasto puede tener consecuencias fiscales en Canadá, así que lleva registros desde tu primera transacción.",
+  "k002x": "Qué billetera encaja con tu situación",
+  "k002z": "Compras y guardas un monto pequeño y operas seguido: una cuenta de exchange o una billetera caliente puede bastar por ahora.",
+  "k0031": "Guardas varias monedas a largo plazo y quieres tener el control: una billetera física como la BitBox02 edición Multi.",
+  "k0033": "Solo tienes bitcoin y quieres un firmware más simple: una billetera física Bitcoin-only, como la BitBox02 edición Bitcoin-only.",
+  "k0035": "Usas un iPhone como dispositivo principal: revisa el soporte móvil antes de comprar. La BitBox02 Nova admite iPhone y iPad.",
+  "k0037": "Muchas personas usan más de una: un exchange para comprar, una billetera caliente para montos pequeños del día a día y una billetera física para lo que guardan a largo plazo."
+ }
+}

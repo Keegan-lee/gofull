@@ -1,6 +1,8 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { formatDate } from '../lib/formatDate';
+import { DEFAULT_LOCALE, LOCALE_INFO, type Locale } from '../lib/i18n';
+import { UI } from '../lib/ui';
 
 export interface IPostListItem {
   id: string;
@@ -12,6 +14,8 @@ export interface IPostListItem {
   categoryTitle?: string | null;
   categoryHref?: string | null;
   cover?: { src: string; alt: string; width: number; height: number } | null;
+  /** Language of the guide, when it differs from the page (an English guide on a French page). */
+  language?: Locale | null;
 }
 
 interface IPostListProps {
@@ -22,6 +26,8 @@ interface IPostListProps {
   lead?: boolean;
   emptyText?: string;
   className?: string;
+  /** Language of the page, for dates and the "in English" label. */
+  locale?: Locale;
 }
 
 /**
@@ -33,15 +39,23 @@ export function PostList({
   items,
   titleAs: Title = 'h2',
   lead = false,
-  emptyText = 'No guides here yet.',
+  emptyText,
   className = '',
+  locale = DEFAULT_LOCALE,
 }: IPostListProps) {
+  const date = (value: string) => formatDate(value, locale);
+  const foreign = (item: IPostListItem) =>
+    item.language && item.language !== locale ? (
+      <span lang={LOCALE_INFO[locale].htmlLang} className="ml-2 font-ui text-sm font-medium text-ink-muted">
+        ({UI[locale].inEnglish})
+      </span>
+    ) : null;
   if (items.length === 0) {
     return (
       <p
         className={`rounded-panel border border-dashed border-rule px-6 py-10 font-ui text-ink-muted ${className}`}
       >
-        {emptyText}
+        {emptyText ?? UI[locale].noGuides}
       </p>
     );
   }
@@ -57,13 +71,14 @@ export function PostList({
               <div className={`min-w-0 lg:py-2 ${item.cover ? 'lg:col-span-5' : 'lg:col-span-9'}`}>
                 {item.date && (
                   <time dateTime={item.date} className="font-ui text-sm text-ink-muted">
-                    {formatDate(item.date)}
+                    {date(item.date)}
                   </time>
                 )}
                 <Title className="display mt-3 max-w-[24ch] text-[clamp(1.75rem,1.2rem+2vw,2.75rem)] font-bold leading-[1.05] text-ink">
-                  <Link href={item.href} data-card-link className="link-quiet group-hover:decoration-current">
+                  <Link href={item.href} data-card-link className="link-quiet group-hover:decoration-current" hrefLang={item.language ? LOCALE_INFO[item.language].hreflang : undefined}>
                     {item.title}
                   </Link>
+                  {foreign(item)}
                 </Title>
                 {item.excerpt && (
                   <p className="mt-4 line-clamp-4 max-w-[52ch] font-serif text-lg leading-relaxed text-ink-muted">
@@ -100,13 +115,14 @@ export function PostList({
             className="card-link group grid gap-x-8 gap-y-2 border-b border-rule py-6 transition-colors hover:bg-surface md:grid-cols-[9rem_minmax(0,1fr)_auto] md:px-3"
           >
             <div className="font-ui text-sm text-ink-muted md:pt-1.5">
-              {item.date && <time dateTime={item.date}>{formatDate(item.date)}</time>}
+              {item.date && <time dateTime={item.date}>{date(item.date)}</time>}
             </div>
             <div className="min-w-0">
               <Title className="display text-xl font-bold leading-snug text-ink sm:text-[1.375rem]">
-                <Link href={item.href} data-card-link className="link-quiet group-hover:decoration-current">
+                <Link href={item.href} data-card-link className="link-quiet group-hover:decoration-current" hrefLang={item.language ? LOCALE_INFO[item.language].hreflang : undefined}>
                   {item.title}
                 </Link>
+                {foreign(item)}
               </Title>
               {item.excerpt && (
                 <p className="mt-2 line-clamp-2 max-w-[65ch] font-serif text-base leading-relaxed text-ink-muted">

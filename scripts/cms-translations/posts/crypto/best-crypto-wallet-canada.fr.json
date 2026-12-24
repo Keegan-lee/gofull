@@ -1,0 +1,89 @@
+{
+ "slug": "meilleur-portefeuille-crypto-canada",
+ "title": "Meilleur portefeuille crypto au Canada : détenir vos propres clés quand vous misez à fond",
+ "excerpt": "Comment choisir un portefeuille crypto au Canada quand vous misez à fond : portefeuilles chauds, portefeuilles matériels et comptes de plateforme, retirer vos cryptos d’une plateforme et bonnes habitudes de sauvegarde.",
+ "seo": {
+  "metaTitle": "Meilleur portefeuille crypto au Canada : détenir vos clés",
+  "metaDescription": "Comment choisir un portefeuille crypto au Canada quand vous misez à fond : portefeuille chaud ou matériel, retirer vos cryptos d’une plateforme, le BitBox02 et les habitudes de sauvegarde.",
+  "keywords": ["meilleur portefeuille crypto canada", "portefeuille crypto canada", "portefeuille matériel canada", "autogarde"]
+ },
+ "faq": [
+  {
+   "question": "Quel est le meilleur portefeuille crypto au Canada pour conserver à long terme?",
+   "answer": "Il n’y a pas de meilleur portefeuille unique pour tout le monde. Si vous prévoyez conserver des cryptos pendant des années et voulez contrôler vos propres clés, un portefeuille matériel comme le BitBox02 garde la clé privée hors ligne. Si vous faites souvent des opérations ou détenez de petits montants, un portefeuille logiciel ou un compte de plateforme peut vous convenir, tant que vous savez qui détient les clés."
+  },
+  {
+   "question": "Quelle est la différence entre un portefeuille chaud et un portefeuille matériel?",
+   "answer": "Un portefeuille chaud est une application sur un téléphone, un ordinateur ou un navigateur qui reste connectée à Internet. Un portefeuille matériel garde la clé privée dans un appareil distinct et y signe les transactions, ce qui la tient loin d’un ordinateur qui pourrait être infecté."
+  },
+  {
+   "question": "Est-il sûr de garder ses cryptos sur une plateforme d’échange?",
+   "answer": "Un compte de plateforme est pratique pour acheter et vendre, mais c’est la plateforme qui détient les clés : vous dépendez donc de sa sécurité et de ses règles de retrait. Beaucoup de gens qui conservent à long terme transfèrent leurs cryptos vers un portefeuille qu’ils contrôlent."
+  },
+  {
+   "question": "Comment transférer des cryptos d’une plateforme vers mon propre portefeuille?",
+   "answer": "Configurez d’abord le portefeuille et sa sauvegarde, confirmez que la crypto et le réseau sont pris en charge des deux côtés, copiez et vérifiez l’adresse de réception, envoyez un petit montant d’essai, puis envoyez le reste et gardez une trace du transfert."
+  },
+  {
+   "question": "Que se passe-t-il si je perds mes mots de récupération?",
+   "answer": "Si vous perdez vos clés ou vos mots de récupération et qu’aucune sauvegarde n’existe, vous pouvez perdre vos cryptos pour de bon. Personne ne peut réinitialiser une sauvegarde d’autogarde à votre place : conservez-la en privé et en sécurité, et envisagez de faire un essai de restauration."
+  }
+ ],
+ "body": {
+  "k0001": "Si vous misez à fond sur la crypto, votre portefeuille n’est plus un détail. Il devient l’endroit où se trouve une part croissante de votre argent, et ce qui détermine qui peut le déplacer. Au Canada, le choix ne manque pas, du compte intégré à une application de plateforme jusqu’au portefeuille matériel qui garde vos clés hors ligne. Ce guide explique les différences, montre comment retirer vos cryptos d’une plateforme en toute sécurité et explique pourquoi nous avons choisi le BitBox02 pour l’autogarde.",
+  "k0003": "Réponse rapide : si vous prévoyez conserver des cryptos pendant des années, un portefeuille matériel vous donne le contrôle de vos propres clés et les tient loin de votre téléphone et de votre ordinateur. Si vous faites souvent des opérations ou ne détenez que de petits montants, un portefeuille logiciel ou un compte de plateforme peut mieux vous convenir, tant que vous comprenez qui détient les clés. Le prix des cryptos peut chuter rapidement et vous pouvez perdre de l’argent, et l’autogarde ajoute un second risque : si vous perdez vos clés ou vos mots de récupération, vous pouvez perdre vos cryptos.",
+  "k0005": "Ce que contient vraiment un portefeuille crypto",
+  "k0007": "Un portefeuille ne stocke pas vos cryptos. Elles se trouvent sur la chaîne de blocs. Ce que le portefeuille contient, c’est la clé privée, le secret qui vous permet de signer des transactions et de déplacer ces cryptos. Quiconque contrôle la clé privée contrôle les fonds.",
+  "k0009": "Voilà pourquoi la première question à poser sur n’importe quel portefeuille est simple : qui détient les clés?",
+  "k000b": "Si c’est une entreprise, vous avez un compte de garde par un tiers. Vous vous connectez avec un mot de passe, et l’entreprise signe les transactions pour vous.",
+  "k000d": "Si c’est vous, vous avez un portefeuille en autogarde. Vous contrôlez une phrase de récupération, habituellement de 12 ou 24 mots, qui peut restaurer le portefeuille si l’appareil est perdu.",
+  "k000f": "L’autogarde élimine le risque qu’une entreprise gèle votre compte, fasse faillite ou soit piratée. En contrepartie, c’est à vous de protéger les clés. Personne ne peut réinitialiser votre phrase de récupération à votre place.",
+  "k000h": "Portefeuilles chauds, portefeuilles matériels et comptes de plateforme",
+  "k000j": "Comptes de plateforme",
+  "k000o": "Quand vous achetez sur une plateforme canadienne comme [Shakepay](k000l), la plateforme détient les cryptos pour vous. C’est pratique pour acheter et vendre, et vous n’avez pas de sauvegarde à gérer. En contrepartie, vous dépendez de la sécurité de la plateforme et de ses règles de retrait.",
+  "k000q": "Portefeuilles chauds",
+  "k000s": "Un portefeuille chaud est une application sur votre téléphone, votre ordinateur ou votre navigateur. Vous détenez habituellement les clés vous-même, mais l’appareil est connecté à Internet. Les portefeuilles chauds sont donc pratiques pour de petits montants, les dépenses et la connexion à des applications, mais plus exposés aux logiciels malveillants, à l’hameçonnage et aux fausses applications de portefeuille.",
+  "k000u": "Portefeuilles matériels",
+  "k000w": "Un portefeuille matériel est un petit appareil qui garde la clé privée à l’intérieur. Vous le branchez à un ordinateur ou à un téléphone pour préparer une transaction, vérifiez les détails sur l’écran de l’appareil lui-même et l’approuvez sur l’appareil. La clé ne quitte jamais l’appareil, ce qui la tient loin d’un ordinateur qui pourrait être infecté.",
+  "k000y": "Les portefeuilles matériels n’ont rien de magique. Vous devez quand même protéger la sauvegarde, vérifier les adresses sur l’écran de l’appareil et acheter auprès d’une source de confiance.",
+  "k0010": "Comment retirer vos cryptos d’une plateforme en toute sécurité",
+  "k0012": "Transférer des cryptos vers votre propre portefeuille est l’étape où la plupart des erreurs surviennent. Une routine soignée les rend rares.",
+  "k0014": "Configurez d’abord le portefeuille. Installez l’application officielle, créez le portefeuille et notez la sauvegarde avant d’envoyer quoi que ce soit.",
+  "k0016": "Vérifiez le réseau. Assurez-vous que la crypto et le réseau choisis sont pris en charge par la plateforme et par votre portefeuille. Envoyer sur le mauvais réseau peut faire perdre des fonds.",
+  "k0018": "Copiez l’adresse de réception depuis votre portefeuille et comparez-la sur l’écran du portefeuille matériel, caractère par caractère au début et à la fin.",
+  "k001a": "Envoyez un petit montant d’essai. Attendez qu’il arrive et confirmez le solde dans votre portefeuille.",
+  "k001c": "Envoyez le reste, puis vérifiez la transaction dans un explorateur de blocs.",
+  "k001e": "Gardez une trace. Notez la date, le montant, la valeur en dollars canadiens et les frais, car les transferts entre vos propres portefeuilles font partie de vos registres même s’ils ne sont habituellement pas une vente imposable.",
+  "k001g": "Méfiez-vous de l’empoisonnement d’adresse et des logiciels malveillants qui modifient le presse-papiers en y glissant une adresse qui ressemble à la vôtre. Vérifiez toujours l’adresse sur l’écran de l’appareil, jamais seulement sur votre ordinateur.",
+  "k001i": "Pourquoi nous avons choisi le BitBox02 pour l’autogarde",
+  "k001n": "Nous avons choisi le [BitBox02](k001k) comme portefeuille matériel dans nos outils pour quelques raisons pratiques.",
+  "k001p": "Il existe en deux éditions. L’édition Multi prend en charge Bitcoin, Ethereum et de nombreux jetons ERC20, ce qui convient à quelqu’un qui détient plusieurs cryptos. L’édition Bitcoin-only fonctionne avec un micrologiciel qui ne prend en charge que Bitcoin.",
+  "k001r": "La sauvegarde est simple. Pendant la configuration, il écrit une sauvegarde sur la carte microSD incluse, et vous pouvez aussi noter des mots de récupération si vous préférez.",
+  "k001t": "Le micrologiciel est entièrement à code source ouvert, et BitBox indique que le code a fait l’objet d’audits indépendants. Il utilise une conception à deux puces avec une puce sécurisée.",
+  "k001v": "Il se branche en USB-C et fonctionne avec Windows, macOS, Linux et Android. Le nouveau BitBox02 Nova ajoute la prise en charge de l’iPhone et de l’iPad par Bluetooth, alors que le BitBox02 standard ne prend pas en charge l’iPhone.",
+  "k001x": "Il y a des limites à considérer. Le BitBox02 standard ne prend pas en charge l’iPhone : les utilisateurs d’iPhone devraient regarder le Nova. Et comme tout portefeuille matériel, il ne vous protège que si votre sauvegarde reste sûre et privée.",
+  "k001z": "Nous touchons une commission si vous achetez chez BitBox au moyen des liens de cette page. Cela ne vous coûte rien de plus.",
+  "k0021": "Les habitudes de sauvegarde qui protègent vos cryptos",
+  "k0023": "Votre sauvegarde est le vrai portefeuille. L’appareil peut être remplacé, mais c’est la sauvegarde qui rétablit l’accès.",
+  "k0025": "Rangez la carte microSD ou les mots de récupération écrits dans un endroit privé et sûr, loin de l’appareil.",
+  "k0027": "Ne photographiez jamais vos mots de récupération, ne les tapez jamais dans un site Web et ne les enregistrez jamais dans un nuage ou un courriel.",
+  "k0029": "N’insérez jamais la carte microSD de sauvegarde BitBox dans un ordinateur ou un téléphone. BitBox précise que le fichier de sauvegarde sur la carte n’est pas chiffré : quiconque peut lire la carte pourrait restaurer le portefeuille.",
+  "k002b": "Si vous utilisez une phrase secrète facultative, conservez-la séparément. BitBox indique que la sauvegarde microSD n’inclut pas la phrase secrète.",
+  "k002d": "Envisagez une sauvegarde en métal si vous craignez qu’un incendie ou un dégât d’eau abîme le papier.",
+  "k002f": "Dites à une personne de confiance où se trouve la sauvegarde et comment l’utiliser, sans lui remettre les mots de votre vivant, à moins d’avoir bien planifié cela.",
+  "k002h": "Faites un essai de restauration avec un petit solde avant de compter sur la sauvegarde.",
+  "k002j": "Si vous perdez vos clés ou vos mots de récupération, vous pouvez perdre vos cryptos.",
+  "k002l": "Les risques à peser avant de choisir",
+  "k002n": "Risque de prix. Le prix des cryptos peut chuter rapidement et vous pouvez perdre de l’argent, quel que soit votre portefeuille.",
+  "k002p": "Risque de garde sur les plateformes. Une plateforme peut être piratée, geler les retraits ou faire faillite.",
+  "k002r": "Risque de l’autogarde. Une sauvegarde perdue, volée ou exposée peut entraîner une perte définitive.",
+  "k002t": "Hameçonnage. De faux messages de soutien et de fausses applications de portefeuille tentent d’obtenir vos mots de récupération. Aucune entreprise légitime ne vous les demandera.",
+  "k002v": "Registres fiscaux. Chaque vente, échange ou dépense peut avoir des conséquences fiscales au Canada : tenez vos registres dès votre première transaction.",
+  "k002x": "Quel portefeuille correspond à votre situation",
+  "k002z": "Vous achetez et conservez un petit montant et faites souvent des opérations : un compte de plateforme ou un portefeuille chaud peut suffire pour l’instant.",
+  "k0031": "Vous conservez plusieurs cryptos à long terme et voulez en garder le contrôle : un portefeuille matériel comme le BitBox02 édition Multi.",
+  "k0033": "Vous ne détenez que du bitcoin et voulez un micrologiciel plus simple : un portefeuille matériel Bitcoin-only, comme le BitBox02 édition Bitcoin-only.",
+  "k0035": "Votre appareil principal est un iPhone : vérifiez la prise en charge mobile avant d’acheter. Le BitBox02 Nova prend en charge l’iPhone et l’iPad.",
+  "k0037": "Beaucoup de gens en utilisent plus d’un : une plateforme pour acheter, un portefeuille chaud pour de petits montants au quotidien et un portefeuille matériel pour ce qu’ils gardent à long terme."
+ }
+}

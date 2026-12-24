@@ -1,13 +1,15 @@
 import type { IPartnerGroup } from '@gofull/blog/components';
+import { DEFAULT_LOCALE, type Locale } from '@gofull/blog/lib/i18n';
+import { siteCopy } from '@/content';
+import type { StageKey } from '@/content/types';
 
 /**
  * GoFullBitcoin's information architecture: the path from first buy to fully
- * in. Labels and Sanity category slugs live here so they can be remapped once
- * keyword data exists. None of these slugs exist in Sanity yet; a stage with
- * no matching category shows its description only.
+ * in. Sanity category slugs live here; the words for each language live in
+ * src/content. A stage with no matching category shows its description only.
  */
 export interface IPathStage {
-  key: string;
+  key: StageKey;
   number: number;
   name: string;
   focus: string;
@@ -15,65 +17,36 @@ export interface IPathStage {
   categorySlugs: readonly string[];
 }
 
-export const PATH_STAGES: readonly IPathStage[] = [
-  {
-    key: 'start',
-    number: 1,
-    name: 'Start',
-    focus: 'Your first buy',
-    description: 'Choosing where to buy bitcoin in Canada and making your first purchase.',
-    categorySlugs: ['start'],
-  },
-  {
-    key: 'stack',
-    number: 2,
-    name: 'Stack',
-    focus: 'Buying regularly',
-    description: 'Setting up recurring buys so you add bitcoin on a schedule you choose.',
-    categorySlugs: ['stack'],
-  },
-  {
-    key: 'hold-your-keys',
-    number: 3,
-    name: 'Hold your keys',
-    focus: 'Self-custody',
-    description:
-      'Moving your bitcoin to a wallet where you hold the keys, and keeping your recovery words safe.',
-    categorySlugs: ['hold-your-keys', 'wallets'],
-  },
-  {
-    key: 'live-on-it',
-    number: 4,
-    name: 'Live on it',
-    focus: 'Getting paid and spending',
-    description: 'Receiving bitcoin as pay and spending it where it is accepted.',
-    categorySlugs: ['live-on-it'],
-  },
-  {
-    key: 'keep-records',
-    number: 5,
-    name: 'Keep records',
-    focus: 'Tax',
-    description: 'Tracking each buy, sale and spend so you can report it at tax time.',
-    categorySlugs: ['keep-records'],
-  },
+const STAGE_SLUGS: ReadonlyArray<readonly [StageKey, readonly string[]]> = [
+  ['start', ['start']],
+  ['stack', ['stack']],
+  ['hold-your-keys', ['hold-your-keys', 'wallets']],
+  ['live-on-it', ['live-on-it']],
+  ['keep-records', ['keep-records']],
 ];
+
+export function pathStages(locale: Locale = DEFAULT_LOCALE): IPathStage[] {
+  const copy = siteCopy(locale);
+  return STAGE_SLUGS.map(([key, categorySlugs], i) => ({ key, number: i + 1, ...copy.stages[key], categorySlugs }));
+}
+
+/** Partner groups for the stack, keyed by the partner `kind` field. */
+export function stackGroups(locale: Locale = DEFAULT_LOCALE): IPartnerGroup[] {
+  const groups = siteCopy(locale).stackGroups;
+  return (['exchange', 'hardware-wallet', 'tax-software'] as const).map((kind) => ({ kind, ...groups[kind] }));
+}
+
+export const PATH_STAGES = pathStages();
+export const STACK_GROUPS = stackGroups();
 
 export const WALLETS_CATEGORY_SLUGS = ['wallets'] as const;
 export const COMPARISONS_CATEGORY_SLUGS = ['comparisons'] as const;
 
-/** Partner groups for the stack, keyed by the partner `kind` field. */
-export const STACK_GROUPS: IPartnerGroup[] = [
-  { kind: 'exchange', label: 'Buy and stack', note: 'Stages 1 and 2 of the path' },
-  { kind: 'hardware-wallet', label: 'Hold your keys', note: 'Stage 3 of the path' },
-  { kind: 'tax-software', label: 'Keep records', note: 'Stage 5 of the path' },
-];
-
-export const RISK_LINE = "Bitcoin's price can fall fast and you can lose money.";
-export const CUSTODY_RISK_LINE = 'If you lose your keys or recovery words, you can lose your bitcoin.';
+export const RISK_LINE = siteCopy(DEFAULT_LOCALE).riskLine;
+export const CUSTODY_RISK_LINE = siteCopy(DEFAULT_LOCALE).custodyRiskLine;
 
 /** The path stage a category belongs to, if any. */
-export function stageForCategory(slug: string | null | undefined): IPathStage | undefined {
+export function stageForCategory(slug: string | null | undefined, locale: Locale = DEFAULT_LOCALE): IPathStage | undefined {
   if (!slug) return undefined;
-  return PATH_STAGES.find((stage) => stage.categorySlugs.includes(slug));
+  return pathStages(locale).find((stage) => stage.categorySlugs.includes(slug));
 }

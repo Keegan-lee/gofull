@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { DEFAULT_LOCALE, LOCALES, LOCALE_INFO, languageAlternates, localePath, type Locale } from './i18n';
 
 /** The brand facts every metadata builder needs. Each app defines one in src/lib/brand.ts. */
 export interface IBrandSite {
@@ -17,8 +18,16 @@ export const BRAND_ICON_PATH = '/brand/icon-512.png';
 interface IPageMetadataInput {
   title: string;
   description?: string;
-  /** Path on this site, e.g. "/blog". */
+  /** Path on this site without a language prefix, e.g. "/blog". */
   path: string;
+  /** Language of the page. Defaults to English. */
+  locale?: Locale;
+  /**
+   * The page in each language, as unprefixed paths, when it is not simply
+   * `path` in every language (blog posts have their own slug per language and
+   * may exist in only some). Defaults to `path` in every locale.
+   */
+  languages?: Partial<Record<Locale, string>>;
   /** Use the title as-is instead of the "%s | Site" template. */
   absoluteTitle?: boolean;
   type?: 'website' | 'article';
@@ -50,7 +59,10 @@ function socialTitle(site: IBrandSite, title: string, absolute?: boolean) {
  * otherwise add opengraph-image.tsx and twitter-image.tsx next to the page.
  */
 export function buildPageMetadata(site: IBrandSite, input: IPageMetadataInput): Metadata {
-  const url = absoluteUrl(site, input.path);
+  const locale = input.locale ?? DEFAULT_LOCALE;
+  const ogLocale = LOCALE_INFO[locale].ogLocale;
+  const url = absoluteUrl(site, localePath(locale, input.path));
+  const languages = input.languages ? alternatesFromPaths(site, input.languages) : languageAlternates(site.url, input.path);
   const ogTitle = socialTitle(site, input.title, input.absoluteTitle);
   const images = input.image
     ? [{ url: input.image.url, width: OG_IMAGE_SIZE.width, height: OG_IMAGE_SIZE.height, alt: input.image.alt }]
@@ -61,7 +73,7 @@ export function buildPageMetadata(site: IBrandSite, input: IPageMetadataInput): 
       ? {
           type: 'article',
           siteName: site.name,
-          locale: 'en_CA',
+          locale: ogLocale,
           title: ogTitle,
           description: input.description,
           url,
@@ -74,7 +86,7 @@ export function buildPageMetadata(site: IBrandSite, input: IPageMetadataInput): 
       : {
           type: 'website',
           siteName: site.name,
-          locale: 'en_CA',
+          locale: ogLocale,
           title: ogTitle,
           description: input.description,
           url,
@@ -84,7 +96,7 @@ export function buildPageMetadata(site: IBrandSite, input: IPageMetadataInput): 
   return {
     title: input.absoluteTitle ? { absolute: input.title } : input.title,
     description: input.description,
-    alternates: { canonical: url },
+    alternates: { canonical: url, languages },
     openGraph,
     twitter: {
       card: 'summary_large_image',
@@ -96,8 +108,26 @@ export function buildPageMetadata(site: IBrandSite, input: IPageMetadataInput): 
   };
 }
 
+/** hreflang map from per-locale unprefixed paths, with x-default on the English page when there is one. */
+export function alternatesFromPaths(site: IBrandSite, paths: Partial<Record<Locale, string>>): Record<string, string> {
+  const languages: Record<string, string> = {};
+  for (const locale of LOCALES) {
+    const path = paths[locale];
+    if (path) languages[LOCALE_INFO[locale].hreflang] = absoluteUrl(site, localePath(locale, path));
+  }
+  if (paths[DEFAULT_LOCALE]) languages['x-default'] = absoluteUrl(site, paths[DEFAULT_LOCALE] as string);
+  return languages;
+}
+
+/** The llms.txt and RSS feed paths for a locale. */
+export function discoveryPaths(locale: Locale = DEFAULT_LOCALE) {
+  return { llms: localePath(locale, '/llms.txt'), rss: localePath(locale, '/feed/blog') };
+}
+
 /** Root layout metadata: metadataBase, title template, default social tags and the default card. */
-export function buildRootMetadata(site: IBrandSite): Metadata {
+export function buildRootMetadata(site: IBrandSite, locale: Locale = DEFAULT_LOCALE): Metadata {
+  const home = absoluteUrl(site, localePath(locale, '/'));
+  const discovery = discoveryPaths(locale);
   const image = {
     url: DEFAULT_OG_IMAGE_PATH,
     width: OG_IMAGE_SIZE.width,
@@ -110,19 +140,21 @@ export function buildRootMetadata(site: IBrandSite): Metadata {
     description: site.description,
     applicationName: site.name,
     alternates: {
-      canonical: site.url,
+      canonical: home,
+      languages: languageAlternates(site.url, '/'),
       types: {
-        'text/plain': '/llms.txt',
-        'application/rss+xml': '/feed/blog',
+        'text/plain': discovery.llms,
+        'application/rss+xml': discovery.rss,
       },
     },
     openGraph: {
       type: 'website',
       siteName: site.name,
-      locale: 'en_CA',
+      locale: LOCALE_INFO[locale].ogLocale,
+      alternateLocale: LOCALES.filter((l) => l !== locale).map((l) => LOCALE_INFO[l].ogLocale),
       title: site.name,
       description: site.description,
-      url: site.url,
+      url: home,
       images: [image],
     },
     twitter: {
@@ -137,6 +169,9 @@ export function buildRootMetadata(site: IBrandSite): Metadata {
 
 interface IPostMetadataInput {
   slug: string;
+  locale?: Locale;
+  /** The post's slug in each language it exists in. */
+  translations?: Partial<Record<Locale, string>>;
   title: string;
   excerpt?: string;
   seo?: { metaTitle?: string; metaDescription?: string };
@@ -152,6 +187,10 @@ export function buildPostMetadata(site: IBrandSite, post: IPostMetadataInput): M
     title: post.seo?.metaTitle || post.title,
     description: post.seo?.metaDescription || post.excerpt,
     path: '/blog/' + post.slug,
+    locale: post.locale,
+    languages: Object.fromEntries(
+      Object.entries(post.translations ?? { [post.locale ?? DEFAULT_LOCALE]: post.slug }).map(([l, slug]) => [l, '/blog/' + slug]),
+    ),
     type: 'article',
     publishedTime: post.publishedAt,
     modifiedTime: post.lastReviewed || post.publishedAt,

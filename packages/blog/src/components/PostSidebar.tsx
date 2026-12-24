@@ -1,5 +1,7 @@
 import type { ISidebarCta } from '../types';
 import { PartnerLogo } from './PartnerLogo';
+import { DEFAULT_LOCALE, localePath, type Locale } from '../lib/i18n';
+import { UI } from '../lib/ui';
 
 interface IPostSidebarProps {
   cta: ISidebarCta | null;
@@ -10,19 +12,20 @@ interface IPostSidebarProps {
   /** Logo of the partner the sidebar CTA links to (a /go/<partner> link), if any. */
   partnerLogo?: { src: string; name: string } | null;
   className?: string;
+  locale?: Locale;
 }
 
 /**
  * Sticky right rail: contextual CTA panel. The CTA is Sanity-driven via the
  * resolution chain (post override → category → country → site default).
  */
-export function PostSidebar({ cta, slug, title, siteUrl, partnerLogo, className = '' }: IPostSidebarProps) {
+export function PostSidebar({ cta, slug, title, siteUrl, partnerLogo, className = '', locale = DEFAULT_LOCALE }: IPostSidebarProps) {
   if (!cta) return null;
-
-  const shareUrl = `${siteUrl.replace(/\/$/, '')}/blog/${slug}`;
+  const strings = UI[locale];
+  const shareUrl = siteUrl.replace(/\/$/, '') + localePath(locale, `/blog/${slug}`);
 
   return (
-    <aside className={`min-w-0 ${className}`} aria-label="Sidebar">
+    <aside className={`min-w-0 ${className}`} aria-label={strings.sidebar}>
       <div className="sticky top-24 flex max-h-[calc(100dvh-8rem)] flex-col gap-6 overflow-y-auto">
         <div
           data-track-view
@@ -57,7 +60,7 @@ export function PostSidebar({ cta, slug, title, siteUrl, partnerLogo, className 
         </div>
 
         <div className="rounded-panel border border-rule px-6 py-5 font-ui">
-          <h2 className="text-[15px] font-semibold text-ink">Share this guide</h2>
+          <h2 className="text-[15px] font-semibold text-ink">{strings.shareThisGuide}</h2>
           <a
             href={`https://twitter.com/intent/tweet?text=${encodeURIComponent(title)}&url=${encodeURIComponent(shareUrl)}`}
             target="_blank"
@@ -66,7 +69,7 @@ export function PostSidebar({ cta, slug, title, siteUrl, partnerLogo, className 
             data-track-block="share"
             data-track-id="twitter"
           >
-            Share on X
+            {strings.shareOnX}
           </a>
         </div>
       </div>

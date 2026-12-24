@@ -1,0 +1,92 @@
+{
+ "slug": "resena-shakepay",
+ "title": "Reseña de Shakepay para quienes se lanzan de lleno a las criptomonedas en Canadá",
+ "excerpt": "Una reseña de Shakepay para quienes en Canadá se lanzan de lleno a las criptomonedas: depósitos por transferencia Interac, cómo funciona el spread, retiros a autocustodia, límites y para quién es.",
+ "seo": {
+  "metaTitle": "Reseña de Shakepay: el exchange cripto canadiense a fondo",
+  "metaDescription": "Reseña de Shakepay para Canadá: qué es Shakepay, depósitos por transferencia Interac, cómo funciona su spread, retiros a tu propia billetera, límites y para quién es.",
+  "keywords": ["reseña shakepay", "qué es shakepay", "shakepay", "comisiones shakepay"]
+ },
+ "faq": [
+  {
+   "question": "¿Qué es Shakepay?",
+   "answer": "Shakepay es una plataforma canadiense para comprar, vender y guardar bitcoin y ether, con soporte para USDC. Su centro de ayuda dice que no admite otras monedas como SOL, DOGE o BCH, ni para operar ni para custodia."
+  },
+  {
+   "question": "¿Shakepay cobra comisiones por comprar bitcoin?",
+   "answer": "Shakepay anuncia compras y ventas sin comisión y dice que gana dinero aplicando un spread, que va incluido en el precio que te muestra. Compara ese precio con un precio de mercado para ver el costo."
+  },
+  {
+   "question": "¿Puedo depositar en Shakepay con transferencia Interac?",
+   "answer": "Sí. Shakepay indica que las transferencias Interac entrantes son gratis, suelen estar disponibles en minutos y tienen un mínimo de 5 $ y un máximo de 10 000 $ por transferencia. Revisa los límites actuales en la app."
+  },
+  {
+   "question": "¿Puedo retirar bitcoin de Shakepay a mi propia billetera?",
+   "answer": "Sí. Shakepay permite enviar bitcoin a billeteras externas. Indica que los retiros a velocidad normal son gratis y que los retiros más rápidos tienen una comisión."
+  },
+  {
+   "question": "¿Shakepay está regulada en Canadá?",
+   "answer": "Shakepay afirma que está registrada ante FINTRAC, que es miembro de CIRO y que está registrada como agente de inversiones ante la AMF y los reguladores de valores de todas las provincias y territorios de Canadá. El registro no te protege de las caídas de precio."
+  }
+ ],
+ "body": {
+  "k006h": "Si te estás lanzando de lleno a las criptomonedas en Canadá, la primera pieza de tu configuración suele ser una puerta de entrada: un lugar donde tus dólares canadienses se convierten en bitcoin o ether. Shakepay es una app canadiense muy conocida para eso. Esta reseña explica qué es, cómo funcionan los depósitos y las comisiones, cómo retirar a tu propia billetera y cuáles son sus límites.",
+  "k006j": "Respuesta rápida: Shakepay es una plataforma canadiense para comprar, vender y guardar bitcoin y ether, que se fondea sobre todo con transferencia Interac. No cobra comisión y gana dinero con un spread incluido en el precio. Permite retiros a tu propia billetera, algo importante si piensas guardar tus propias llaves. No es un exchange completo de altcoins. El precio de las criptomonedas puede caer rápido y puedes perder dinero.",
+  "k006l": "¿Qué es Shakepay?",
+  "k006n": "Shakepay es una plataforma cripto con sede en Montreal, pensada alrededor de una app móvil y con versión de escritorio. Su centro de ayuda dice que admite depósitos y custodia de bitcoin en la red Bitcoin, de ether en la red Ethereum y de USDC en la red Ethereum. No admite otras monedas como SOL, DOGE o BCH, ni para operar ni para custodia.",
+  "k006p": "En cuanto a regulación, la página de comisiones de Shakepay indica que está registrada ante FINTRAC, que es miembro de la Organización Canadiense de Regulación de Inversiones (CIRO) y que está registrada como agente de inversiones ante la Autorité des marchés financiers y los reguladores de valores de todas las provincias y territorios de Canadá. El registro fija reglas sobre cómo opera una plataforma. No te protege de las caídas de precio.",
+  "k006r": "Depositar con transferencia Interac",
+  "k006t": "La mayoría de las personas en Canadá fondean Shakepay con una transferencia Interac desde su banco. Según la página de comisiones de Shakepay:",
+  "k006v": "Las transferencias Interac entrantes son gratis y el dinero suele estar disponible en minutos. El mínimo indicado es de 5 $ y el máximo, de 10 000 $ por transferencia. Algunos bancos retrasan el envío de una transferencia Interac hasta una hora.",
+  "k006x": "Las transferencias bancarias (wire) son gratis del lado de Shakepay, tardan de uno a dos días hábiles y tienen un mínimo de 10 000 $. Tu banco puede cobrarte por ellas.",
+  "k006z": "Los depósitos de bitcoin y ether son gratis del lado de Shakepay.",
+  "k0071": "Antes de enviar una cantidad grande, revisa los límites actuales en la app, porque pueden cambiar.",
+  "k0073": "Cómo funciona el spread de Shakepay",
+  "k0075": "Shakepay anuncia compras y ventas sin comisión. Dice que gana dinero aplicando un spread, que es la diferencia entre el precio de mercado y el precio que te cotiza. El spread forma parte del precio que ves, así que es fácil pasarlo por alto si solo buscas una línea de comisión.",
+  "k0077": "Para saber cuánto te cuesta una compra, compara el precio cotizado con un precio de mercado de otra fuente en el mismo momento y anota la diferencia. El spread puede cambiar según el mercado, así que revisa la cotización cada vez en lugar de suponer una tasa fija.",
+  "k0079": "Las compras recurrentes son otra función. Si piensas comprar de forma programada como parte de lanzarte de lleno, revisa también cómo se aplica el spread a esas compras.",
+  "k007b": "Retirar a autocustodia",
+  "k007d": "Lanzarte de lleno a las criptomonedas muchas veces significa guardar tus propias llaves para lo que mantienes a largo plazo. Shakepay permite retiros a billeteras externas.",
+  "k007f": "Los retiros de bitcoin a velocidad normal, que según Shakepay tardan unas 12 horas, son gratis porque Shakepay cubre la comisión de la red. Una opción más rápida, de unos 10 minutos, tiene comisión.",
+  "k007h": "Los retiros de ether funcionan de forma parecida: gratis a velocidad estándar y con comisión si son rápidos. El ether se puede retirar en Ethereum, Base, Arbitrum o Polygon.",
+  "k007j": "El retiro mínimo de bitcoin indicado es de 0,00005 BTC.",
+  "k007l": "Una rutina sensata para tu primer retiro:",
+  "k007n": "Configura primero tu propia billetera y anota su respaldo.",
+  "k007p": "Copia tu dirección de recepción y revísala con cuidado, también en la pantalla de tu billetera física si usas una.",
+  "k007r": "Confirma que la red coincide en ambos lados.",
+  "k007t": "Retira una cantidad pequeña de prueba y espera a que llegue.",
+  "k007v": "Retira el resto.",
+  "k007x": "Anota la fecha, la cantidad y las comisiones.",
+  "k007z": "Si pierdes tus llaves o tus palabras de recuperación, puedes perder tus criptomonedas. Lee nuestra guía sobre la mejor billetera cripto en Canadá antes de mover lo que mantienes a largo plazo.",
+  "k0081": "El lugar de Shakepay en tu kit cripto",
+  "k0083": "En nuestro kit para lanzarte de lleno, Shakepay es el exchange: el lugar donde conviertes dólares canadienses en criptomonedas. Una billetera física como la BitBox02 es donde puede vivir lo que mantienes a largo plazo, y una herramienta de impuestos como Koinly te ayuda a llevar tus registros.",
+  "k0087": "[Regístrate en Shakepay](k0084). Ganamos una comisión si te registras en Shakepay desde los enlaces de esta página. No te cuesta nada extra.",
+  "k0089": "Límites que debes conocer",
+  "k008b": "Pocas monedas. Shakepay se centra en bitcoin y ether, además de USDC. Si quieres operar directamente una gran variedad de altcoins, necesitarás otra plataforma.",
+  "k008d": "La conversión automática no es soporte. Los tokens ERC-20 elegibles que envíes a Shakepay pueden convertirse en CAD, USD, BTC o ETH si tienes activado Auto-swap, pero el token original no se guarda en tu cuenta.",
+  "k008f": "Precio con spread. Sin comisión no significa sin costo.",
+  "k008h": "Custodia de terceros mientras el dinero esté ahí. Las monedas que dejas en Shakepay las guarda Shakepay.",
+  "k008j": "Riesgo de red equivocada. Shakepay advierte que las monedas enviadas por una red no compatible podrían no recuperarse.",
+  "k008l": "Confirmación de retiros. El centro de ayuda de Shakepay indica que, si tienes activadas las confirmaciones de retiro por correo, debes confirmar cada retiro desde el correo que recibes.",
+  "k008n": "Menos herramientas para traders activos. La app está pensada para comprar y vender de forma simple, lo que encaja mejor con quien guarda a largo plazo que con quien quiere tipos de órdenes avanzados.",
+  "k008p": "Para quién es Shakepay",
+  "k008r": "Shakepay puede servirte si:",
+  "k008t": "vives en Canadá y quieres pagar tus compras con transferencia Interac",
+  "k008v": "quieres sobre todo comprar y guardar bitcoin o ether",
+  "k008x": "quieres retirar a tu propia billetera",
+  "k008z": "prefieres una app simple a una plataforma de trading con muchos tipos de órdenes",
+  "k0091": "Puede no servirte si quieres operar muchas altcoins, usar tipos de órdenes avanzados o necesitas funciones pensadas para traders activos.",
+  "k0093": "Otras funciones de Shakepay",
+  "k0095": "El sitio de Shakepay también menciona una cuenta de efectivo, una cuenta de ahorro, una tarjeta y compras recurrentes. Pueden ser útiles si quieres una sola app para varias partes de tu vida financiera, pero revisa en la app las condiciones, los requisitos y las comisiones actuales antes de depender de cualquiera de ellas. Para lanzarte de lleno a las criptomonedas, lo que más importa es cómo depositas, cuánto cuesta cada compra y poder retirar a una billetera que tú controlas.",
+  "k0097": "Antes de tu primera compra",
+  "k0099": "Completa la verificación de identidad y activa la autenticación de dos factores.",
+  "k009b": "Compara el precio cotizado con un precio de mercado para ver el spread.",
+  "k009d": "Empieza con una cantidad que te sientas cómodo guardando durante una gran caída de precio.",
+  "k009f": "Decide de antemano si las monedas se quedarán en Shakepay o pasarán a tu propia billetera.",
+  "k009h": "Guarda el registro de la transacción, con la cantidad en dólares canadienses y la fecha.",
+  "k009j": "Shakepay y lanzarte de lleno",
+  "k009l": "Lanzarte de lleno a las criptomonedas suele significar que, con el tiempo, las cripto pasan a formar parte de cómo ahorras y gastas. Para eso, una puerta de entrada debe ser confiable y fácil de fondear, y tiene que dejarte sacar tus monedas. Shakepay cubre bien los depósitos para quienes en Canadá usan transferencia Interac, y permite retiros a billeteras externas. Los hábitos importan más que la app: compra según un plan que elegiste de antemano, pasa lo que mantienes a largo plazo a llaves que tú controlas y lleva registro de cada transacción desde el principio.",
+  "k009n": "Registros e impuestos",
+  "k009p": "Cada venta, intercambio o gasto de criptomonedas puede ser una disposición para efectos fiscales en Canadá. Descarga o exporta con regularidad tu historial de transacciones de Shakepay y guárdalo con tus registros. La CRA (la agencia tributaria de Canadá) pide conservar los registros al menos seis años desde el final del último año fiscal al que corresponden."
+ }
+}

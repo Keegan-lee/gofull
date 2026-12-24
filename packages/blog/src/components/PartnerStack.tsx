@@ -1,5 +1,7 @@
 import { PartnerLogo } from './PartnerLogo';
 import { selectStackPartners, type IStackPartner } from '../lib/partners';
+import { DEFAULT_LOCALE, type Locale } from '../lib/i18n';
+import { UI, type IUiStrings } from '../lib/ui';
 
 export interface IPartnerGroup {
   /** Partner `kind` value from Sanity, e.g. "exchange". */
@@ -24,19 +26,9 @@ interface IPartnerStackProps {
   /** Heading level for group labels. */
   groupHeading?: 'h3' | 'h4';
   className?: string;
+  locale?: Locale;
+  strings?: IUiStrings;
 }
-
-const KIND_LABELS: Record<string, string> = {
-  exchange: 'Exchange',
-  'hardware-wallet': 'Hardware wallet',
-  'tax-software': 'Tax software',
-  custody: 'Custody',
-  defi: 'DeFi',
-  education: 'Education',
-  other: 'Other',
-};
-
-const OTHER_GROUP = 'Other tools';
 
 /**
  * Honest availability label for a row: "Global", or the countries the partner
@@ -65,7 +57,9 @@ export function PartnerStack({
   groups,
   countryCode,
   bitcoinOnly = false,
-  linkLabel = (p) => `Sign up with ${p.name}`,
+  locale = DEFAULT_LOCALE,
+  strings = UI[locale],
+  linkLabel = (p) => strings.signUpWith(p.name),
   logoSrc,
   groupHeading: GroupHeading = 'h3',
   className = '',
@@ -76,15 +70,14 @@ export function PartnerStack({
   const knownKinds = new Set(groups.map((g) => g.kind));
   const sections = [
     ...groups.map((g) => ({ label: g.label, note: g.note, items: eligible.filter((p) => p.kind === g.kind) })),
-    { label: OTHER_GROUP, note: undefined, items: eligible.filter((p) => !p.kind || !knownKinds.has(p.kind)) },
+    { label: strings.otherTools, note: undefined, items: eligible.filter((p) => !p.kind || !knownKinds.has(p.kind)) },
   ].filter((s) => s.items.length > 0);
 
   return (
     <div className={className}>
       {scope !== 'country' && (
         <p className="mb-6 rounded-panel bg-highlight px-5 py-4 font-ui text-[15px] leading-relaxed text-on-highlight">
-          We haven&rsquo;t picked services for your country yet. These are the ones we recommend in the
-          meantime. Each one lists where it is set up, so check that it serves you before you sign up.
+          {strings.fallbackPartners}
         </p>
       )}
       <div className="border-t border-ink">
@@ -110,10 +103,10 @@ export function PartnerStack({
                     <div className="min-w-0 flex-1 basis-44">
                       <p className="display text-xl font-bold leading-tight text-ink">{partner.name}</p>
                       <p className="mt-1 font-ui text-sm text-ink-muted">
-                        {KIND_LABELS[partner.kind ?? ''] ?? partner.kind ?? 'Service'}
+                        {strings.partnerKinds[partner.kind ?? ''] ?? partner.kind ?? strings.service}
                         {availability && (
                           <span className="block">
-                            {availability === 'Global' ? 'Set up worldwide' : `Set up for ${availability}`}
+                            {availability === 'Global' ? strings.setUpWorldwide : strings.setUpFor(availability)}
                           </span>
                         )}
                       </p>
@@ -128,7 +121,7 @@ export function PartnerStack({
                       >
                         {linkLabel(partner)}
                       </a>
-                      <span className="text-[13px] text-ink-muted">We earn a commission</span>
+                      <span className="text-[13px] text-ink-muted">{strings.weEarnCommission}</span>
                     </div>
                   </li>
                 );

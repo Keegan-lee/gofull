@@ -1,32 +1,28 @@
+import { DEFAULT_LOCALE, type Locale } from '../lib/i18n';
+import { UI, joinList } from '../lib/ui';
+
 interface IAffiliateDisclosureProps {
   partnerNames?: string[];
   /** Site-specific risk sentence, e.g. "Bitcoin's price can fall fast and you can lose money." */
   riskLine: string;
   className?: string;
-}
-
-function joinNames(names: string[]): string {
-  if (names.length <= 1) return names[0] ?? '';
-  return `${names.slice(0, -1).join(', ')} and ${names[names.length - 1]}`;
+  locale?: Locale;
 }
 
 /**
  * Affiliate disclosure note shown on every post that contains partner links,
  * followed by the site's risk line.
  */
-export function AffiliateDisclosure({ partnerNames = [], riskLine, className = '' }: IAffiliateDisclosureProps) {
+export function AffiliateDisclosure({ partnerNames = [], riskLine, className = '', locale = DEFAULT_LOCALE }: IAffiliateDisclosureProps) {
   if (partnerNames.length === 0) return null;
 
   return (
     <aside
       className={`max-w-[70ch] rounded-panel bg-highlight px-5 py-4 font-ui text-[15px] leading-relaxed text-on-highlight ${className}`}
       role="note"
-      aria-label="Affiliate disclosure"
+      aria-label={UI[locale].affiliateDisclosure}
     >
-      <p>
-        We earn a commission if you sign up with {joinNames(partnerNames)} through links on this page. It
-        costs you nothing extra and doesn&rsquo;t change what we write.
-      </p>
+      <p>{UI[locale].affiliateNote(joinList(locale, partnerNames))}</p>
       <p className="mt-1 font-semibold">{riskLine}</p>
     </aside>
   );

@@ -130,6 +130,15 @@ export interface IPost {
   ctaOverride?: ICta;
   faq?: Array<{ question: string; answer: string; includeInSchema?: boolean }>;
   partnerLinks?: IPartner[];
+  /** Language of the post. Posts without one are English. */
+  language?: string;
+  /** The same guide in other languages. */
+  translations?: IPostTranslation[];
+}
+
+export interface IPostTranslation {
+  language: string;
+  slug: string;
 }
 
 export interface ISiteSettings {

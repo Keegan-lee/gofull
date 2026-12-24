@@ -1,10 +1,16 @@
 import { renderOgImage } from '@gofull/blog/og';
+import { UI } from '@gofull/blog/lib/ui';
 import { OG_THEME, loadOgFonts } from '@/lib/brand';
+import { siteCopy } from '@/content';
+import { ogParams, type IOgProps } from './params';
 
-export default async function Card() {
+/** Social card for /blog. */
+export default async function Card(props: IOgProps) {
+  const { card } = await ogParams(props);
+  const copy = siteCopy(card);
   return renderOgImage(
     OG_THEME,
-    {"title":"All guides","subtitle":"Crypto guides from GoFullCrypto: buying and trading, wallets and security, using crypto day to day, and tax records in Canada.","label":"Guides"},
+    { title: UI[card].allGuides, subtitle: copy.blogDescription, label: copy.og.guidesLabel },
     await loadOgFonts(),
   );
 }

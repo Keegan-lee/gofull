@@ -1,22 +1,28 @@
 import { renderOgImage } from '@gofull/blog/og';
+import { UI } from '@gofull/blog/lib/ui';
 import { OG_THEME, loadOgFonts } from '@/lib/brand';
-import { GLOSSARY, GLOSSARY_INTRO, GLOSSARY_TITLE } from '@/lib/glossary';
+import { glossaryFor } from '@/lib/glossary-i18n';
+import { ogParams, type IOgProps } from './params';
 
 /** Social card for /glossary. */
-export default async function Card() {
+export default async function Card(props: IOgProps) {
+  const { card } = await ogParams(props);
+  const glossary = glossaryFor(card);
   return renderOgImage(
     OG_THEME,
-    { title: GLOSSARY_TITLE, subtitle: GLOSSARY_INTRO, label: GLOSSARY.length + ' terms' },
+    { title: glossary.title, subtitle: glossary.intro, label: UI[card].termCount(glossary.terms.length).replace(/[.।]$/, '') },
     await loadOgFonts(),
   );
 }
 
 /** Social card for /glossary/[slug]: the term and its short definition. */
-export async function glossaryTermCard(slug: string) {
-  const term = GLOSSARY.find((t) => t.slug === slug);
+export async function glossaryTermCard(props: IOgProps) {
+  const { card, slug } = await ogParams(props);
+  const glossary = glossaryFor(card);
+  const term = glossary.matcher.terms.get(slug);
   return renderOgImage(
     OG_THEME,
-    term ? { title: term.term, subtitle: term.short, label: GLOSSARY_TITLE } : { title: GLOSSARY_TITLE, subtitle: GLOSSARY_INTRO },
+    term ? { title: term.term, subtitle: term.short, label: glossary.title } : { title: glossary.title, subtitle: glossary.intro },
     await loadOgFonts(),
   );
 }

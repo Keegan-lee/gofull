@@ -1,5 +1,6 @@
 import { UserIcon } from '@sanity/icons';
 import { defineArrayMember, defineField, defineType } from 'sanity';
+import { translationsField } from './translations';
 
 export const authorType = defineType({
   name: 'author',
@@ -64,6 +65,10 @@ export const authorType = defineType({
       type: 'boolean',
       initialValue: false,
     }),
+    translationsField(() => [
+      defineField({ name: 'role', type: 'string' }),
+      defineField({ name: 'bio', type: 'text', rows: 3 }),
+    ]),
   ],
   preview: {
     select: { title: 'name', subtitle: 'role' },

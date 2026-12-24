@@ -1,0 +1,186 @@
+{
+ "author-keegan-francis": {
+  "fr": {
+   "role": "Fondateur et rédacteur",
+   "bio": "Keegan Francis écrit les guides de GoFullBitcoin sur ce que veut dire miser tout sur le bitcoin au Canada, de votre premier achat jusqu’à la détention de vos propres clés et la tenue de vos registres."
+  },
+  "es": {
+   "role": "Fundador y autor",
+   "bio": "Keegan Francis escribe las guías de GoFullBitcoin sobre cómo es lanzarse de lleno al bitcoin en Canadá, desde tu primera compra hasta guardar tus propias llaves y llevar tus registros."
+  },
+  "hi": {
+   "role": "संस्थापक और लेखक",
+   "bio": "Keegan Francis, GoFullBitcoin की गाइड लिखते हैं कि कनाडा में बिटकॉइन को पूरी तरह अपनाना कैसा दिखता है: पहली खरीद से लेकर अपनी चाबियाँ ख़ुद रखने और रिकॉर्ड रखने तक।"
+  }
+ },
+ "category-comparisons": {
+  "fr": {
+   "title": "Comparatifs",
+   "description": "Des guides côte à côte des plateformes bitcoin et des portefeuilles offerts au Canada."
+  },
+  "es": {
+   "title": "Comparativas",
+   "description": "Guías lado a lado de exchanges de bitcoin y billeteras disponibles en Canadá."
+  },
+  "hi": {
+   "title": "तुलना",
+   "description": "कनाडा में उपलब्ध बिटकॉइन एक्सचेंज और वॉलेट की आमने-सामने तुलना वाली गाइड।"
+  }
+ },
+ "category-hold-your-keys": {
+  "fr": {
+   "title": "Détenir vos clés",
+   "description": "Transférer votre bitcoin dans un portefeuille dont vous détenez les clés, et garder vos mots de récupération en sécurité."
+  },
+  "es": {
+   "title": "Guarda tus llaves",
+   "description": "Pasar tu bitcoin a una billetera donde tú tienes las llaves, y guardar tus palabras de recuperación en un lugar seguro."
+  },
+  "hi": {
+   "title": "अपनी चाबियाँ रखें",
+   "description": "अपने बिटकॉइन को ऐसे वॉलेट में ले जाना जिसकी चाबियाँ आपके पास हों, और रिकवरी शब्दों को सुरक्षित रखना।"
+  }
+ },
+ "category-keep-records": {
+  "fr": {
+   "title": "Tenir des registres",
+   "description": "Noter chaque achat, vente et dépense pour pouvoir les déclarer au moment des impôts."
+  },
+  "es": {
+   "title": "Lleva registros",
+   "description": "Anotar cada compra, venta y gasto para declararlos en temporada de impuestos."
+  },
+  "hi": {
+   "title": "रिकॉर्ड रखें",
+   "description": "हर खरीद, बिक्री और खर्च का हिसाब रखना, ताकि टैक्स के समय रिपोर्ट कर सकें।"
+  }
+ },
+ "category-live-on-it": {
+  "fr": {
+   "title": "En vivre",
+   "description": "Recevoir votre paie en bitcoin et le dépenser là où il est accepté."
+  },
+  "es": {
+   "title": "Vive de él",
+   "description": "Recibir tu pago en bitcoin y gastarlo donde lo aceptan."
+  },
+  "hi": {
+   "title": "इसी पर जिएँ",
+   "description": "वेतन बिटकॉइन में पाना और जहाँ स्वीकार हो वहाँ खर्च करना।"
+  }
+ },
+ "category-stack": {
+  "fr": {
+   "title": "Accumuler",
+   "description": "Mettre en place des achats récurrents pour ajouter du bitcoin au rythme que vous choisissez."
+  },
+  "es": {
+   "title": "Acumula",
+   "description": "Programar compras recurrentes para sumar bitcoin al ritmo que elijas."
+  },
+  "hi": {
+   "title": "जमा करें",
+   "description": "नियमित खरीद सेट करना, ताकि आप अपने चुने हुए समय पर बिटकॉइन जोड़ते रहें।"
+  }
+ },
+ "category-start": {
+  "fr": {
+   "title": "Commencer",
+   "description": "Choisir où acheter du bitcoin au Canada et faire votre premier achat."
+  },
+  "es": {
+   "title": "Empieza",
+   "description": "Elegir dónde comprar bitcoin en Canadá y hacer tu primera compra."
+  },
+  "hi": {
+   "title": "शुरुआत",
+   "description": "कनाडा में बिटकॉइन कहाँ से खरीदें, यह चुनना और पहली खरीद करना।"
+  }
+ },
+ "category-wallets": {
+  "fr": {
+   "title": "Portefeuilles",
+   "description": "Guides sur les portefeuilles bitcoin, les portefeuilles matériels et la protection des mots de récupération."
+  },
+  "es": {
+   "title": "Billeteras",
+   "description": "Guías de billeteras de bitcoin, billeteras físicas y cómo guardar bien las palabras de recuperación."
+  },
+  "hi": {
+   "title": "वॉलेट",
+   "description": "बिटकॉइन वॉलेट, हार्डवेयर वॉलेट और रिकवरी शब्दों को सुरक्षित रखने पर गाइड।"
+  }
+ },
+ "cta-default": {
+  "fr": {
+   "heading": "Suivez le parcours dès votre premier achat",
+   "body": "Le parcours va de votre premier achat de bitcoin à l’accumulation, à la détention de vos propres clés, à la vie en bitcoin et à la tenue de vos registres fiscaux.",
+   "ctaLabel": "Commencer le parcours"
+  },
+  "es": {
+   "heading": "Sigue el camino desde tu primera compra",
+   "body": "El camino va desde tu primera compra de bitcoin hasta acumular, guardar tus propias llaves, vivir de bitcoin y llevar tus registros fiscales.",
+   "ctaLabel": "Empieza el camino"
+  },
+  "hi": {
+   "heading": "पहली खरीद से सफ़र शुरू करें",
+   "body": "यह सफ़र आपकी पहली बिटकॉइन खरीद से शुरू होकर जमा करने, अपनी चाबियाँ ख़ुद रखने, बिटकॉइन पर जीने और टैक्स रिकॉर्ड रखने तक जाता है।",
+   "ctaLabel": "सफ़र शुरू करें"
+  }
+ },
+ "partner-bitbox": {
+  "fr": {
+   "disclosureText": "Nous touchons une commission si vous achetez au moyen de ce lien. Cela ne vous coûte rien de plus."
+  },
+  "es": {
+   "disclosureText": "Ganamos una comisión si compras desde este enlace. No te cuesta nada extra."
+  },
+  "hi": {
+   "disclosureText": "अगर आप इस लिंक से खरीदते हैं, तो हमें कमीशन मिलता है। आपको इसके लिए कुछ भी ज़्यादा नहीं देना पड़ता।"
+  }
+ },
+ "partner-bitkey": {
+  "fr": {
+   "disclosureText": "Nous touchons une commission si vous achetez au moyen de ce lien. Cela ne vous coûte rien de plus."
+  },
+  "es": {
+   "disclosureText": "Ganamos una comisión si compras desde este enlace. No te cuesta nada extra."
+  },
+  "hi": {
+   "disclosureText": "अगर आप इस लिंक से खरीदते हैं, तो हमें कमीशन मिलता है। आपको इसके लिए कुछ भी ज़्यादा नहीं देना पड़ता।"
+  }
+ },
+ "partner-bull-bitcoin": {
+  "fr": {
+   "disclosureText": "Nous touchons une commission si vous vous inscrivez au moyen de ce lien. Cela ne vous coûte rien de plus."
+  },
+  "es": {
+   "disclosureText": "Ganamos una comisión si te registras desde este enlace. No te cuesta nada extra."
+  },
+  "hi": {
+   "disclosureText": "अगर आप इस लिंक से साइन अप करते हैं, तो हमें कमीशन मिलता है। आपको इसके लिए कुछ भी ज़्यादा नहीं देना पड़ता।"
+  }
+ },
+ "partner-koinly": {
+  "fr": {
+   "disclosureText": "Nous touchons une commission si vous vous inscrivez au moyen de ce lien. Cela ne vous coûte rien de plus."
+  },
+  "es": {
+   "disclosureText": "Ganamos una comisión si te registras desde este enlace. No te cuesta nada extra."
+  },
+  "hi": {
+   "disclosureText": "अगर आप इस लिंक से साइन अप करते हैं, तो हमें कमीशन मिलता है। आपको इसके लिए कुछ भी ज़्यादा नहीं देना पड़ता।"
+  }
+ },
+ "partner-shakepay": {
+  "fr": {
+   "disclosureText": "Nous touchons une commission si vous vous inscrivez au moyen de ce lien. Cela ne vous coûte rien de plus."
+  },
+  "es": {
+   "disclosureText": "Ganamos una comisión si te registras desde este enlace. No te cuesta nada extra."
+  },
+  "hi": {
+   "disclosureText": "अगर आप इस लिंक से साइन अप करते हैं, तो हमें कमीशन मिलता है। आपको इसके लिए कुछ भी ज़्यादा नहीं देना पड़ता।"
+  }
+ }
+}

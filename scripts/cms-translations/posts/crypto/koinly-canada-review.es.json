@@ -1,0 +1,91 @@
+{
+ "slug": "resena-koinly-canada",
+ "title": "Reseña de Koinly en Canadá: cómo llevar los impuestos de tus criptomonedas cuando te lanzas de lleno",
+ "excerpt": "Una reseña de Koinly en Canadá para quienes se lanzan de lleno a las criptomonedas: cómo trata la CRA las disposiciones y el costo base ajustado, las pérdidas superficiales y los reportes de Koinly.",
+ "seo": {
+  "metaTitle": "Reseña de Koinly en Canadá: impuestos cripto con ACB",
+  "metaDescription": "Reseña de Koinly en Canadá para quienes se lanzan de lleno a las cripto: disposiciones según la CRA, costo base ajustado, regla de pérdida superficial, pros, contras y configuración.",
+  "keywords": ["koinly", "koinly canadá", "reseña koinly", "impuestos cripto canadá"]
+ },
+ "faq": [
+  {
+   "question": "¿Koinly sirve para los impuestos cripto en Canadá?",
+   "answer": "Sí. Koinly dice que el método de costo más común en Canadá es el costo base ajustado (ACB) y que las ganancias y pérdidas en Canadá están sujetas a la regla de pérdida superficial. Aplica ajustes recomendados según el país de residencia que elijas."
+  },
+  {
+   "question": "¿Qué es el costo base ajustado de las criptomonedas en Canadá?",
+   "answer": "El costo base ajustado suele ser lo que pagaste por un activo más los gastos para adquirirlo. En Canadá, las unidades idénticas se agrupan, así que cada compra cambia el costo promedio que se usa para calcular una ganancia o pérdida cuando te deshaces de algunas unidades."
+  },
+  {
+   "question": "¿Cambiar una criptomoneda por otra paga impuestos en Canadá?",
+   "answer": "Sí. La CRA considera que intercambiar un criptoactivo por otro tipo de criptoactivo es una disposición, que puede generar una ganancia o pérdida de capital, o un ingreso o pérdida de negocio."
+  },
+  {
+   "question": "¿Mover criptomonedas entre mis propias billeteras paga impuestos?",
+   "answer": "La CRA dice que algunas operaciones no generan una disposición gravable, como las transferencias de criptoactivos entre billeteras que son tuyas. Guarda registro de esas transferencias para que no se confundan con ventas."
+  },
+  {
+   "question": "¿Cuánto tiempo debo guardar mis registros fiscales cripto en Canadá?",
+   "answer": "La CRA dice que eres responsable de guardar los libros y registros requeridos durante al menos seis años desde el final del último año fiscal al que corresponden."
+  }
+ ],
+ "body": {
+  "k0039": "Lanzarte de lleno a las criptomonedas en Canadá cambia cómo vives la temporada de impuestos. Unas cuantas compras al año se anotan fácil en una libreta. Pero cuando cambias unas monedas por otras, gastas cripto, recibes recompensas de staking y mueves fondos entre varias billeteras y exchanges, el registro crece rápido. Esta reseña de Koinly en Canadá revisa cómo aplica el software las reglas canadienses, dónde ayuda, dónde se queda corto y cómo configurarlo.",
+  "k003b": "Respuesta rápida: Koinly importa tus transacciones de exchanges y billeteras, aplica el método de costo base ajustado (ACB) que se usa en Canadá, toma en cuenta la regla de pérdida superficial y genera reportes fiscales que tú o tu contador pueden usar para declarar. Aun así, depende de datos completos y bien etiquetados, así que tienes que revisar lo que importa.",
+  "k003d": "Esta guía es información general, no asesoría fiscal. Para tu caso, revisa la guía de la CRA (la agencia tributaria de Canadá) o habla con un profesional en impuestos.",
+  "k003f": "Cómo trata la CRA las disposiciones de criptomonedas",
+  "k003h": "La CRA trata los criptoactivos como una mercancía, no como moneda emitida por un gobierno. Puede haber una disposición cuando:",
+  "k003j": "vendes criptomonedas por dólares canadienses",
+  "k003l": "cambias un criptoactivo por otro",
+  "k003n": "usas criptomonedas para comprar bienes o servicios",
+  "k003p": "regalas criptomonedas",
+  "k003r": "Cada disposición puede generar una ganancia o pérdida de capital, o un ingreso o pérdida de negocio, según tu situación. Para decidir si una actividad es ingreso de negocio, la CRA considera factores como qué tan seguido operas, cuánto tiempo mantienes tus monedas y cuánto tiempo le dedicas a los mercados.",
+  "k003t": "Un punto ayuda a planear tus registros: la CRA dice que transferir criptomonedas entre billeteras que son tuyas no es una disposición gravable. Aun así, conviene registrar esas transferencias para que no se confundan con ventas.",
+  "k003v": "El costo base ajustado, explicado",
+  "k003x": "Para las ganancias de capital, la CRA compara lo que recibes por la disposición con tu costo base ajustado, que suele ser lo que pagaste más los gastos para adquirirlo. En Canadá, los bienes idénticos se agrupan, así que el costo base es un promedio de todas las unidades de la misma moneda que tienes. Cada compra nueva cambia ese promedio.",
+  "k003z": "Un ejemplo simplificado. Supón que compras 1 ETH por 3000 $ con comisiones incluidas y luego otro ETH por 4000 $ con comisiones incluidas. Tu grupo tiene 2 ETH con un costo total de 7000 $, así que el costo promedio es de 3500 $ por ETH. Si después vendes 0,5 ETH, el costo base de esa parte es de 1750 $. Si recibiste 2000 $ por ella, tu ganancia de capital es de 250 $.",
+  "k0041": "Hacer esto a mano es manejable con unas pocas operaciones. Se complica cuando tienes decenas de compras, intercambios y gastos en varias plataformas, cada una con sus propias comisiones y horarios.",
+  "k0043": "La regla de pérdida superficial",
+  "k0045": "La regla canadiense de pérdida superficial puede negarte una pérdida de capital si tú, o una persona afiliada como tu pareja, adquieren el mismo bien o uno idéntico dentro de los 30 días antes o después de la venta, y todavía lo tienen al final de ese periodo. La pérdida negada normalmente se suma al costo base del bien de reemplazo.",
+  "k0047": "Si compras con un calendario fijo, esto importa. Vender con pérdida y seguir con una compra recurrente semanal puede activar la regla sin que te des cuenta. Koinly dice que toma en cuenta la regla de pérdida superficial para Canadá, que es una razón para usar software en lugar de una simple hoja de cálculo.",
+  "k0049": "Por qué las hojas de cálculo fallan cuando te lanzas de lleno",
+  "k004b": "Una hoja de cálculo funciona cuando cada fila es una compra o una venta en dólares canadienses. Empieza a fallar cuando:",
+  "k004d": "cambias una moneda por otra, lo que es una disposición de la moneda que entregas",
+  "k004f": "gastas criptomonedas, lo que también es una disposición",
+  "k004h": "mueves monedas entre tus propias billeteras y la hoja trata el retiro como una venta",
+  "k004j": "las comisiones se pagan en criptomonedas",
+  "k004l": "recibes recompensas de staking u otras, que pueden ser ingreso",
+  "k004n": "usas varios exchanges y billeteras con formatos de exportación distintos",
+  "k004p": "La CRA dice que debes llevar libros y registros adecuados de cada transacción, con las unidades, la fecha y la hora, el valor en dólares canadienses, una descripción de la transacción, las direcciones de billetera y los saldos de apertura y cierre de cada año. También pide guardar los registros al menos seis años desde el final del último año fiscal al que corresponden, y recomienda guardarlos en formato electrónico. Sugiere exportar con regularidad los registros de los exchanges por si uno deja de operar o pierdes el acceso.",
+  "k004r": "Cómo genera Koinly los reportes fiscales canadienses",
+  "k004v": "[Koinly](k004s) se conecta a exchanges y billeteras mediante claves API, direcciones de billetera o archivos importados. Luego empareja las transferencias entre tus propias cuentas, calcula ganancias y pérdidas y genera reportes.",
+  "k004x": "Para Canadá, el centro de ayuda de Koinly dice que el método de costo más común es el ACB y que las ganancias y pérdidas en Canadá están sujetas a la regla de pérdida superficial. Koinly usa ajustes recomendados según el país de residencia que eliges al registrarte, y puedes cambiar el método de costo en la configuración.",
+  "k004z": "Sus reportes incluyen un reporte fiscal completo en PDF, un reporte del historial de transacciones, un reporte de ganancias de capital con cada disposición, su costo, lo recibido y la ganancia o pérdida, y un reporte de ingresos. Los reportes cubren el año fiscal que elijas, y Koinly aclara que las pérdidas arrastradas de años anteriores no se incluyen en la cifra de ganancia o pérdida que muestra, así que quizá tengas que considerarlas al declarar.",
+  "k0051": "Ganamos una comisión si te registras en Koinly desde los enlaces de esta página. No te cuesta nada extra.",
+  "k0053": "Pros y contras",
+  "k0055": "Dónde ayuda Koinly",
+  "k0057": "Aplica el método ACB y la regla de pérdida superficial para Canadá.",
+  "k0059": "Reúne en un solo lugar las transacciones de muchos exchanges y billeteras.",
+  "k005b": "Empareja las transferencias entre tus propias billeteras, lo que reduce las ventas falsas.",
+  "k005d": "Genera reportes que puedes entregarle a un contador.",
+  "k005f": "Mantiene un historial continuo, lo que ayuda con la obligación de guardar registros seis años.",
+  "k005h": "Dónde tener cuidado",
+  "k005j": "Las importaciones pueden tener huecos, sobre todo con exportaciones antiguas de exchanges, actividad DeFi o redes no compatibles.",
+  "k005l": "Las transferencias entre tus billeteras pueden emparejarse mal si falta una cuenta, lo que puede crear ganancias que nunca ocurrieron.",
+  "k005n": "Las recompensas y los ingresos necesitan etiquetas correctas.",
+  "k005p": "Descargar los reportes fiscales requiere un plan de pago.",
+  "k005r": "Lo que da el software solo es tan bueno como los datos, así que revísalo antes de declarar.",
+  "k005t": "Cómo configurar Koinly en Canadá",
+  "k005v": "Crea una cuenta y elige Canadá como país de residencia y CAD como moneda. Revisa que el método de costo sea ACB.",
+  "k005x": "Conecta cada exchange que hayas usado, incluso las cuentas cerradas, con claves API de solo lectura o exportaciones CSV.",
+  "k005z": "Agrega cada dirección de billetera que controlas, incluidas las de tus billeteras físicas.",
+  "k0061": "Importa todo tu historial, no solo el año actual, porque el ACB depende de compras anteriores.",
+  "k0063": "Revisa los avisos de historial de compras faltante o transferencias sin emparejar. Corrígelos antes de generar reportes.",
+  "k0065": "Revisa que las recompensas de staking, los airdrops y los gastos estén bien etiquetados.",
+  "k0067": "Genera los reportes del año fiscal y compara algunas transacciones con los registros de tus exchanges.",
+  "k0069": "Exporta y guarda los reportes y el historial de transacciones con tus registros fiscales.",
+  "k006b": "Para quién es Koinly",
+  "k006d": "Koinly es para quienes en Canadá tienen más de una moneda, usan más de una plataforma, cambian unas monedas por otras, gastan cripto o reciben recompensas. Si compraste bitcoin unas cuantas veces en un solo exchange y nunca vendiste, por ahora puede bastar con un registro simple, aunque empezar temprano facilita los años siguientes.",
+  "k006f": "Si también tienes bitcoin y quieres una mirada centrada en Bitcoin, nuestro sitio hermano GoFullBitcoin trata de vivir con el estándar bitcoin."
+ }
+}

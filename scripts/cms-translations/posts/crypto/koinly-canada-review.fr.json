@@ -1,0 +1,91 @@
+{
+ "slug": "avis-koinly-canada",
+ "title": "Avis sur Koinly au Canada : suivre l’impôt sur vos cryptos quand vous misez à fond",
+ "excerpt": "Un avis sur Koinly au Canada pour ceux qui misent à fond sur la crypto : comment l’ARC traite les dispositions et le prix de base rajusté, les pertes apparentes et les rapports de Koinly.",
+ "seo": {
+  "metaTitle": "Avis sur Koinly au Canada : l’impôt crypto et le PBR",
+  "metaDescription": "Avis sur Koinly au Canada pour ceux qui misent à fond sur la crypto : dispositions selon l’ARC, prix de base rajusté, règle des pertes apparentes, avantages, inconvénients et configuration.",
+  "keywords": ["koinly", "koinly canada", "avis koinly", "impôt crypto canada"]
+ },
+ "faq": [
+  {
+   "question": "Koinly prend-il en charge l’impôt sur les cryptos au Canada?",
+   "answer": "Oui. Koinly indique que la méthode de calcul du coût la plus courante au Canada est le prix de base rajusté (PBR) et que les gains et pertes au Canada sont soumis à la règle des pertes apparentes. Il applique des paramètres recommandés selon le pays de résidence que vous choisissez."
+  },
+  {
+   "question": "Qu’est-ce que le prix de base rajusté pour les cryptos au Canada?",
+   "answer": "Le prix de base rajusté correspond habituellement à ce que vous avez payé pour un bien, plus les frais engagés pour l’acquérir. Au Canada, les unités identiques sont regroupées : chaque achat modifie donc le coût moyen utilisé pour calculer un gain ou une perte lorsque vous disposez de certaines unités."
+  },
+  {
+   "question": "Échanger une crypto contre une autre est-il imposable au Canada?",
+   "answer": "Oui. L’ARC considère que le fait d’échanger une cryptomonnaie contre un autre type de cryptomonnaie est une disposition, qui peut entraîner un gain ou une perte en capital, ou un revenu ou une perte d’entreprise."
+  },
+  {
+   "question": "Transférer des cryptos entre mes propres portefeuilles est-il imposable?",
+   "answer": "L’ARC indique que certaines opérations n’entraînent pas de disposition imposable, comme les transferts de cryptomonnaies entre des portefeuilles qui vous appartiennent. Gardez une trace de ces transferts pour qu’ils ne soient pas confondus avec des ventes."
+  },
+  {
+   "question": "Combien de temps faut-il conserver ses registres fiscaux crypto au Canada?",
+   "answer": "L’ARC indique que vous êtes responsable de conserver les livres et registres requis pendant au moins six ans après la fin de la dernière année d’imposition à laquelle ils se rapportent."
+  }
+ ],
+ "body": {
+  "k0039": "Miser à fond sur la crypto au Canada change votre façon d’aborder la période des impôts. Quelques achats par année se suivent facilement dans un carnet. Mais dès que vous échangez une crypto contre une autre, dépensez des cryptos, recevez des récompenses de staking et déplacez des fonds entre plusieurs portefeuilles et plateformes, la tenue de registres s’alourdit vite. Cet avis sur Koinly au Canada examine comment le logiciel applique les règles canadiennes, où il aide, où il est moins efficace et comment le configurer.",
+  "k003b": "Réponse rapide : Koinly importe vos transactions depuis les plateformes et les portefeuilles, applique la méthode du prix de base rajusté (PBR) utilisée au Canada, tient compte de la règle des pertes apparentes et produit des rapports fiscaux que vous ou votre comptable pouvez utiliser pour produire votre déclaration. Il dépend toutefois de données complètes et bien étiquetées : vous devez donc vérifier ce qu’il importe.",
+  "k003d": "Ce guide présente de l’information générale et non des conseils fiscaux. Pour votre situation, consultez les directives de l’ARC ou parlez à un fiscaliste.",
+  "k003f": "Comment l’ARC traite les dispositions de cryptos",
+  "k003h": "L’ARC traite les cryptomonnaies comme une marchandise, et non comme une monnaie émise par un gouvernement. Une disposition peut survenir lorsque vous :",
+  "k003j": "vendez des cryptos contre des dollars canadiens",
+  "k003l": "échangez une cryptomonnaie contre une autre",
+  "k003n": "utilisez des cryptos pour acheter des biens ou des services",
+  "k003p": "donnez des cryptos",
+  "k003r": "Chaque disposition peut produire un gain ou une perte en capital, ou un revenu ou une perte d’entreprise, selon votre situation. Pour déterminer si une activité est un revenu d’entreprise, l’ARC tient compte de facteurs comme la fréquence de vos opérations, la durée de détention et le temps que vous consacrez aux marchés.",
+  "k003t": "Un point aide à planifier vos registres : l’ARC indique que le transfert de cryptos entre des portefeuilles qui vous appartiennent n’est pas une disposition imposable. Vous voulez quand même noter ces transferts pour qu’ils ne soient pas confondus avec des ventes.",
+  "k003v": "Le prix de base rajusté, expliqué",
+  "k003x": "Pour les gains en capital, l’ARC compare votre produit de disposition à votre prix de base rajusté, qui correspond habituellement à ce que vous avez payé plus les frais d’acquisition. Au Canada, les biens identiques sont regroupés : le prix de base est donc une moyenne de toutes les unités d’une même crypto que vous détenez. Chaque nouvel achat modifie cette moyenne.",
+  "k003z": "Voici un exemple simplifié. Supposons que vous achetez 1 ETH pour 3 000 $, frais compris, puis plus tard 1 ETH pour 4 000 $, frais compris. Votre groupe contient 2 ETH pour un coût total de 7 000 $ : le coût moyen est donc de 3 500 $ par ETH. Si vous vendez ensuite 0,5 ETH, le prix de base de cette portion est de 1 750 $. Si vous avez reçu 2 000 $, votre gain en capital est de 250 $.",
+  "k0041": "Faire ce calcul à la main reste faisable pour quelques opérations. Cela se complique quand vous avez des dizaines d’achats, d’échanges et de dépenses sur plusieurs plateformes, chacune avec ses propres frais et horodatages.",
+  "k0043": "La règle des pertes apparentes",
+  "k0045": "La règle canadienne des pertes apparentes peut refuser une perte en capital si vous, ou une personne affiliée comme votre conjoint, acquérez le même bien ou un bien identique dans les 30 jours avant ou après la vente, et le détenez toujours à la fin de cette période. La perte refusée est habituellement ajoutée au prix de base du bien de remplacement.",
+  "k0047": "Pour quelqu’un qui achète selon un calendrier régulier, c’est important. Vendre à perte tout en poursuivant un achat récurrent hebdomadaire peut déclencher la règle sans que vous vous en rendiez compte. Koinly indique tenir compte de la règle des pertes apparentes pour le Canada, ce qui est une raison d’utiliser un logiciel plutôt qu’un simple tableur.",
+  "k0049": "Pourquoi les tableurs ne suffisent plus quand vous misez à fond",
+  "k004b": "Un tableur fonctionne quand chaque ligne est un achat ou une vente en dollars canadiens. Il commence à flancher quand :",
+  "k004d": "vous échangez une crypto contre une autre, ce qui est une disposition de la crypto cédée",
+  "k004f": "vous dépensez des cryptos, ce qui est aussi une disposition",
+  "k004h": "vous déplacez des cryptos entre vos propres portefeuilles et que le tableur traite le retrait comme une vente",
+  "k004j": "les frais sont payés en cryptos",
+  "k004l": "vous recevez des récompenses de staking ou autres, qui peuvent être un revenu",
+  "k004n": "vous utilisez plusieurs plateformes et portefeuilles aux formats d’exportation différents",
+  "k004p": "L’ARC indique que vous devez tenir des livres et registres adéquats pour chaque transaction, y compris le nombre d’unités, la date et l’heure, la valeur en dollars canadiens, une description de la transaction, les adresses de portefeuille et les soldes d’ouverture et de clôture de chaque année. Elle demande aussi de conserver les registres pendant au moins six ans après la fin de la dernière année d’imposition à laquelle ils se rapportent, et encourage à les conserver sous forme électronique. Elle recommande d’exporter régulièrement les relevés des plateformes, au cas où une plateforme cesserait ses activités ou que vous perdriez l’accès.",
+  "k004r": "Comment Koinly produit les rapports fiscaux canadiens",
+  "k004v": "[Koinly](k004s) se connecte aux plateformes et aux portefeuilles au moyen de clés API, d’adresses de portefeuille ou d’importations de fichiers. Il associe ensuite les transferts entre vos propres comptes, calcule les gains et les pertes et produit des rapports.",
+  "k004x": "Pour le Canada, le centre d’aide de Koinly indique que la méthode de calcul du coût la plus courante est le PBR et que les gains et pertes au Canada sont soumis à la règle des pertes apparentes. Koinly applique des paramètres recommandés selon le pays de résidence choisi à l’inscription, et vous pouvez changer la méthode de calcul du coût dans les paramètres.",
+  "k004z": "Ses rapports comprennent un rapport fiscal complet en PDF, un rapport d’historique des transactions, un rapport des gains en capital qui liste chaque disposition avec le coût, le produit et le gain ou la perte, ainsi qu’un rapport de revenus. Les rapports couvrent l’année d’imposition choisie, et Koinly précise que les pertes reportées d’années antérieures ne sont pas incluses dans le gain ou la perte affichés : il faudra peut-être en tenir compte au moment de produire votre déclaration.",
+  "k0051": "Nous touchons une commission si vous vous inscrivez à Koinly au moyen des liens de cette page. Cela ne vous coûte rien de plus.",
+  "k0053": "Avantages et inconvénients",
+  "k0055": "Là où Koinly aide",
+  "k0057": "Il applique la méthode du PBR et la règle des pertes apparentes pour le Canada.",
+  "k0059": "Il regroupe au même endroit les transactions de nombreuses plateformes et de nombreux portefeuilles.",
+  "k005b": "Il associe les transferts entre vos propres portefeuilles, ce qui réduit les fausses ventes.",
+  "k005d": "Il produit des rapports que vous pouvez remettre à un comptable.",
+  "k005f": "Il conserve un historique continu, ce qui aide à respecter l’obligation de conserver vos registres six ans.",
+  "k005h": "Là où être prudent",
+  "k005j": "Les importations peuvent comporter des trous, surtout pour les anciennes exportations de plateformes, l’activité DeFi ou les réseaux non pris en charge.",
+  "k005l": "Les transferts entre vos portefeuilles peuvent être mal associés s’il manque un compte, ce qui peut créer des gains qui n’ont jamais eu lieu.",
+  "k005n": "Les récompenses et les revenus doivent être bien étiquetés.",
+  "k005p": "Le téléchargement des rapports fiscaux exige un forfait payant.",
+  "k005r": "Le résultat d’un logiciel ne vaut que les données qu’il reçoit : vérifiez-le avant de produire votre déclaration.",
+  "k005t": "Comment configurer Koinly au Canada",
+  "k005v": "Créez un compte et choisissez le Canada comme pays de résidence et le CAD comme devise. Vérifiez que la méthode de calcul du coût est le PBR.",
+  "k005x": "Connectez chaque plateforme que vous avez utilisée, y compris les comptes fermés, au moyen de clés API en lecture seule ou d’exportations CSV.",
+  "k005z": "Ajoutez chaque adresse de portefeuille que vous contrôlez, y compris celles de vos portefeuilles matériels.",
+  "k0061": "Importez tout votre historique, pas seulement l’année en cours, car le PBR dépend de vos achats antérieurs.",
+  "k0063": "Passez en revue les avertissements sur un historique d’achat manquant ou des transferts non associés. Corrigez-les avant de générer les rapports.",
+  "k0065": "Vérifiez que les récompenses de staking, les airdrops et les dépenses sont bien étiquetés.",
+  "k0067": "Générez les rapports de l’année d’imposition et comparez quelques transactions avec les relevés de vos plateformes.",
+  "k0069": "Exportez et conservez les rapports et l’historique des transactions avec vos registres fiscaux.",
+  "k006b": "À qui Koinly convient",
+  "k006d": "Koinly convient aux Canadiens qui détiennent plus d’une crypto, utilisent plus d’une plateforme, échangent une crypto contre une autre, dépensent des cryptos ou reçoivent des récompenses. Si vous avez acheté du bitcoin quelques fois sur une seule plateforme sans jamais vendre, un simple registre peut suffire pour l’instant, mais commencer tôt facilite les années suivantes.",
+  "k006f": "Si vous détenez aussi du bitcoin et voulez un point de vue centré sur Bitcoin, notre site jumeau GoFullBitcoin traite de la vie selon l’étalon bitcoin."
+ }
+}
