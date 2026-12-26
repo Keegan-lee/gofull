@@ -55,6 +55,7 @@ Both sites share Doppler project `gofull` / config `prd`. Secrets there are **si
 | Doppler (shared `prd` config) | Mapped for the app |
 |---|---|
 | `GOFULLCRYPTO_SANITY_PROJECT_ID` / `_DATASET` / `_READ_TOKEN` / `_WRITE_TOKEN` | `NEXT_PUBLIC_SANITY_*` / `SANITY_API_*` |
+| `GOFULLCRYPTO_SANITY_REVALIDATE_SECRET` / `GOFULLBITCOIN_SANITY_REVALIDATE_SECRET` | `SANITY_REVALIDATE_SECRET` |
 | `GOFULLBITCOIN_SANITY_PROJECT_ID` / `_DATASET` / `_READ_TOKEN` / `_WRITE_TOKEN` | same unprefixed names |
 
 ```bash
@@ -97,6 +98,7 @@ pnpm typecheck  # Type-check all apps
 | `NEXT_PUBLIC_SANITY_DATASET` | Sanity dataset (`production` or `dev`) | Yes |
 | `SANITY_API_READ_TOKEN` | Sanity read token (for server-side queries) | Recommended |
 | `SANITY_API_WRITE_TOKEN` | Sanity write token (seed script only) | For seeding |
+| `SANITY_REVALIDATE_SECRET` | Signs the Sanity publish webhook that calls `/api/revalidate` | Production |
 | `NEXT_PUBLIC_SITE_URL` | Canonical site URL | Yes |
 
 Local Doppler names are the same keys with a `GOFULLCRYPTO_` or `GOFULLBITCOIN_` prefix (and `SANITY_READ_TOKEN` / `SANITY_WRITE_TOKEN` instead of `SANITY_API_*`). Vercel keeps the unprefixed names above.
@@ -256,6 +258,12 @@ Both apps embed Sanity Studio at `/studio`. Schemas are shared from `@gofull/blo
 - `post`, `author`, `category`, `tag`
 - `country`, `partner`, `cta`
 - `siteSettings`
+
+### Publishing refreshes the sites
+
+Every Sanity fetch is tagged `sanity`. A webhook in each Sanity project (Manage > API > Webhooks, named "Revalidate Next.js cache") posts to `https://<site>/api/revalidate` on every create, update and delete in `production`. The route checks the signature against `SANITY_REVALIDATE_SECRET` and expires the tag, so pages, feeds, `llms.txt` and the sitemap show the change on their next request. The hourly revalidate is only a fallback if a webhook is missed.
+
+The secret lives in Doppler (`GOFULLCRYPTO_` / `GOFULLBITCOIN_SANITY_REVALIDATE_SECRET`) and in each Vercel project. To rotate it, set a new value in Doppler, Vercel and the webhook, then redeploy.
 
 
 ## SEO, Social Cards, Sitemap & llms.txt Standards
