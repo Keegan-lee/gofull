@@ -5,6 +5,11 @@ import { partnerBySlugQuery } from '@gofull/blog/lib/queries';
 import { resolveCountryCode } from '@gofull/blog/lib/resolveCountry';
 import { resolveGoRedirect, type IGoPartner } from '@gofull/blog/lib/partners';
 
+// partnerBySlugQuery reads $locale for translated disclosure text. The redirect
+// only needs the affiliate URL, so English is enough; omitting it makes Sanity
+// reject the query and every /go link 404s.
+const DEFAULT_GO_LOCALE = 'en';
+
 /**
  * /go/[partner] redirect route.
  * 302 to the partner's affiliate URL for the visitor's country: a country
@@ -30,7 +35,7 @@ export async function GET(
 
   const partner = await sanityFetch<
     (IGoPartner & { name: string; slug: string }) | null
-  >(partnerBySlugQuery, { slug }).catch(() => null);
+  >(partnerBySlugQuery, { slug, locale: DEFAULT_GO_LOCALE }).catch(() => null);
 
   // Same country resolution as the home page stack: post country and URL
   // prefix do not apply here, then gf_country cookie, x-vercel-ip-country, CA.
