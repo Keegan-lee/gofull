@@ -41,7 +41,7 @@ export const fr: ISiteCopy = {
   },
   comparisonsHeading: 'Choisir entre les services',
   bitcoinOnly: 'Seulement le bitcoin?',
-  stackGroups: { exchange: 'Plateforme d\u2019échange', 'hardware-wallet': 'Portefeuille matériel', 'tax-software': 'Impôts' },
+  stackGroups: { exchange: 'Plateforme d\u2019échange', 'hardware-wallet': 'Portefeuille matériel', 'tax-software': 'Impôts', fiat: 'Outils fiat' },
   riskLine: 'Le prix des cryptos peut chuter rapidement et vous pouvez perdre de l\u2019argent.',
   custodyRiskLine: 'Si vous perdez vos clés ou vos mots de récupération, vous pouvez perdre vos cryptos.',
   nav: {

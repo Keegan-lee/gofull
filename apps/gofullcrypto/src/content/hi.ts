@@ -41,7 +41,7 @@ export const hi: ISiteCopy = {
   },
   comparisonsHeading: 'सेवाओं में से चुनना',
   bitcoinOnly: 'सिर्फ़ बिटकॉइन?',
-  stackGroups: { exchange: 'एक्सचेंज', 'hardware-wallet': 'हार्डवेयर वॉलेट', 'tax-software': 'टैक्स' },
+  stackGroups: { exchange: 'एक्सचेंज', 'hardware-wallet': 'हार्डवेयर वॉलेट', 'tax-software': 'टैक्स', fiat: 'फ़िएट टूल' },
   riskLine: 'क्रिप्टो की कीमतें तेज़ी से गिर सकती हैं और आपका पैसा डूब सकता है।',
   custodyRiskLine: 'अगर आपकी चाबियाँ या रिकवरी शब्द खो जाएँ, तो आपकी क्रिप्टो भी खो सकती है।',
   nav: {

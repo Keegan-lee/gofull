@@ -52,7 +52,7 @@ export function startSteps(locale: Locale = DEFAULT_LOCALE): IStartStep[] {
 /** Partner groups for the stack, keyed by the partner `kind` field. */
 export function stackGroups(locale: Locale = DEFAULT_LOCALE): IPartnerGroup[] {
   const labels = siteCopy(locale).stackGroups;
-  return (['exchange', 'hardware-wallet', 'tax-software'] as const).map((kind) => ({ kind, label: labels[kind] }));
+  return (['exchange', 'hardware-wallet', 'tax-software', 'fiat'] as const).map((kind) => ({ kind, label: labels[kind] }));
 }
 
 export const LIFE_AREAS = lifeAreas();

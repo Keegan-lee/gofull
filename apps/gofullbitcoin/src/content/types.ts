@@ -17,7 +17,9 @@ export interface ISiteCopy {
   stageChip: (n: number, name: string) => string;
   stackHeading: string;
   stackIntro: string;
-  stackGroups: Record<'exchange' | 'hardware-wallet' | 'tax-software', { label: string; note: string }>;
+  stackGroups: Record<'exchange' | 'hardware-wallet' | 'tax-software', { label: string; note: string }> & {
+    fiat: { label: string; note?: string };
+  };
   choosingHeading: string;
   riskLine: string;
   custodyRiskLine: string;

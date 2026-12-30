@@ -41,7 +41,7 @@ export const en: ISiteCopy = {
   },
   comparisonsHeading: 'Choosing between services',
   bitcoinOnly: 'Bitcoin only?',
-  stackGroups: { exchange: 'Exchange', 'hardware-wallet': 'Hardware wallet', 'tax-software': 'Tax' },
+  stackGroups: { exchange: 'Exchange', 'hardware-wallet': 'Hardware wallet', 'tax-software': 'Tax', fiat: 'Fiat tools' },
   riskLine: 'Crypto prices can fall fast and you can lose money.',
   custodyRiskLine: 'If you lose your keys or recovery words, you can lose your crypto.',
   nav: {

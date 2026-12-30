@@ -33,7 +33,7 @@ export function pathStages(locale: Locale = DEFAULT_LOCALE): IPathStage[] {
 /** Partner groups for the stack, keyed by the partner `kind` field. */
 export function stackGroups(locale: Locale = DEFAULT_LOCALE): IPartnerGroup[] {
   const groups = siteCopy(locale).stackGroups;
-  return (['exchange', 'hardware-wallet', 'tax-software'] as const).map((kind) => ({ kind, ...groups[kind] }));
+  return (['exchange', 'hardware-wallet', 'tax-software', 'fiat'] as const).map((kind) => ({ kind, ...groups[kind] }));
 }
 
 export const PATH_STAGES = pathStages();
