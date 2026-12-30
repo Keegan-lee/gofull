@@ -30,6 +30,7 @@ export const hi: ISiteCopy = {
     exchange: { label: 'खरीदें और जमा करें', note: 'सफ़र के चरण 1 और 2' },
     'hardware-wallet': { label: 'अपनी चाबियाँ रखें', note: 'सफ़र का चरण 3' },
     'tax-software': { label: 'रिकॉर्ड रखें', note: 'सफ़र का चरण 5' },
+    fiat: { label: 'फ़िएट टूल' },
   },
   choosingHeading: 'आप क्या इस्तेमाल करेंगे, यह चुनना',
   riskLine: 'बिटकॉइन की कीमत तेज़ी से गिर सकती है और आपका पैसा डूब सकता है।',

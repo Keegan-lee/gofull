@@ -30,6 +30,7 @@ export const en: ISiteCopy = {
     exchange: { label: 'Buy and stack', note: 'Stages 1 and 2 of the path' },
     'hardware-wallet': { label: 'Hold your keys', note: 'Stage 3 of the path' },
     'tax-software': { label: 'Keep records', note: 'Stage 5 of the path' },
+    fiat: { label: 'Fiat tools' },
   },
   choosingHeading: 'Choosing what you\u2019ll use',
   riskLine: "Bitcoin's price can fall fast and you can lose money.",

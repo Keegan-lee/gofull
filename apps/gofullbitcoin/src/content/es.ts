@@ -30,6 +30,7 @@ export const es: ISiteCopy = {
     exchange: { label: 'Compra y acumula', note: 'Etapas 1 y 2 del camino' },
     'hardware-wallet': { label: 'Guarda tus llaves', note: 'Etapa 3 del camino' },
     'tax-software': { label: 'Lleva registros', note: 'Etapa 5 del camino' },
+    fiat: { label: 'Herramientas fiat' },
   },
   choosingHeading: 'Cómo elegir lo que vas a usar',
   riskLine: 'El precio del bitcoin puede caer rápido y puedes perder dinero.',

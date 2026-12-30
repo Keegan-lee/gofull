@@ -16,7 +16,7 @@ export interface ISiteCopy {
   steps: Record<'open-an-account' | 'secure-a-wallet' | 'keep-records', { name: string; description: string }>;
   comparisonsHeading: string;
   bitcoinOnly: string;
-  stackGroups: Record<'exchange' | 'hardware-wallet' | 'tax-software', string>;
+  stackGroups: Record<'exchange' | 'hardware-wallet' | 'tax-software' | 'fiat', string>;
   riskLine: string;
   custodyRiskLine: string;
   nav: {

@@ -32,6 +32,7 @@ export const partnerType = defineType({
           { title: 'Custody', value: 'custody' },
           { title: 'DeFi', value: 'defi' },
           { title: 'Education', value: 'education' },
+          { title: 'Fiat money / payments', value: 'fiat' },
           { title: 'Other', value: 'other' },
         ],
       },
