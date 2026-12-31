@@ -4,6 +4,7 @@ import type { PortableTextBlock } from 'next-sanity';
 import type { ISanityImage } from '@gofull/blog/types';
 import { GlossaryTermLink } from '@gofull/blog/components';
 import { linkGlossaryInBody } from '@gofull/blog/lib/glossary';
+import { partnerLinkRel } from '@gofull/blog/lib/partnerLinks';
 import { DEFAULT_LOCALE, type Locale } from '@gofull/blog/lib/i18n';
 import { imageFor } from '@/lib/sanity/image';
 import { glossaryFor } from '@/lib/glossary-i18n';
@@ -69,7 +70,7 @@ export function PostBody({ body, locale = DEFAULT_LOCALE }: IPostBodyProps) {
             link: ({ children, value }) => {
               const href = value?.href;
               const sponsored = value?.sponsored;
-              const rel = sponsored
+              const rel = sponsored || partnerLinkRel(href)
                 ? 'sponsored nofollow noopener'
                 : href?.startsWith('http')
                   ? 'noopener noreferrer'

@@ -1,4 +1,5 @@
 import type { ISidebarCta } from '../types';
+import { partnerLinkRel } from '../lib/partnerLinks';
 import { PartnerLogo } from './PartnerLogo';
 import { DEFAULT_LOCALE, localePath, type Locale } from '../lib/i18n';
 import { UI } from '../lib/ui';
@@ -41,6 +42,7 @@ export function PostSidebar({ cta, slug, title, siteUrl, partnerLogo, className 
           )}
           <a
             href={cta.ctaUrl}
+            rel={partnerLinkRel(cta.ctaUrl)}
             data-track-block="sidebarCta"
             data-track-id={cta.ctaUrl}
             className="btn mt-5 w-full"
@@ -50,6 +52,7 @@ export function PostSidebar({ cta, slug, title, siteUrl, partnerLogo, className 
           {cta.secondaryLabel && cta.secondaryUrl && (
             <a
               href={cta.secondaryUrl}
+              rel={partnerLinkRel(cta.secondaryUrl)}
               data-track-block="sidebarCta"
               data-track-id={cta.secondaryUrl}
               className="link mt-3 block text-center font-ui text-sm text-link"
