@@ -1,4 +1,5 @@
 import type { ICta } from '../types';
+import { partnerLinkRel } from '../lib/partnerLinks';
 import { PartnerLogo } from './PartnerLogo';
 
 interface IBlogCTAProps {
@@ -34,12 +35,13 @@ export function BlogCTA({ cta, partnerLogo, className = '' }: IBlogCTAProps) {
         <p className="mt-4 max-w-[60ch] font-serif text-lg leading-relaxed text-on-night-muted">{cta.body}</p>
       )}
       <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
-        <a href={cta.ctaUrl} data-track-block="bottomCta" data-track-id={cta.ctaUrl} className="btn">
+        <a href={cta.ctaUrl} rel={partnerLinkRel(cta.ctaUrl)} data-track-block="bottomCta" data-track-id={cta.ctaUrl} className="btn">
           {cta.ctaLabel}
         </a>
         {cta.secondaryLabel && cta.secondaryUrl && (
           <a
             href={cta.secondaryUrl}
+            rel={partnerLinkRel(cta.secondaryUrl)}
             data-track-block="bottomCta"
             data-track-id={cta.secondaryUrl}
             className="btn-ghost"
